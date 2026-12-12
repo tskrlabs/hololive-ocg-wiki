@@ -2,7 +2,11 @@
 
 **Where we are:** Phases 0–5 **and 8** are done and **deployed**. The site is live at
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
-origin (D2), against **3,067 cards** in D1 and images on R2.
+origin (D2), against **3,191 cards** in D1 and images on R2.
+
+✅ **The 3,191-card set is live** (2026-12-12) — booster hBP10 グローリー・エコー (Glory
+Echo) and 13 hPR promos: 124 new image keys, 114 new card numbers, plus 68 upstream FAQ
+edits and 13 small upstream corrections. See the run below; it changed no code.
 
 ✅ **The 3,067-card set is live** (2026-11-22) — 17 hPR promos, no new card numbers, and a
 `LIMITED：` → `LIMITED:` punctuation edit on 11 cards that `build` let through untranslated
@@ -56,6 +60,39 @@ and no crawl of the entry chunk's dep map finds it. The check that works is
 `/_nuxt/builds/latest.json`, whose `timestamp` is the build time — compare it to the merge.
 To confirm specific *copy*, read the route table out of the entry chunk to get the page
 component's real name (`changelog___en` → `5gR7uFX3.js`), then grep that.
+
+## ✅ The card set is at 3,191 — hBP10 Glory Echo, 2026-12-12
+
+124 new image keys, 3,067 → 3,191, **114 new card numbers**: 111 in the booster
+「ブースターパック グローリー・エコー」 (103 numbered hBP10, plus reprints of hBP01/03/04,
+hSD11 and the hY cheers), and 13 `P` promos in hPR.
+
+| step | result |
+|---|---|
+| `scrape` | 3,191 entries, 213 list pages, no unmapped enums |
+| `images` | 124 new, 3,070 cached; PNG 1,031 MB → WebP 265 MB |
+| `build` (step 4) | failed on **30** cards, all `Field required`: 19 new, 11 existing on `qa_items` |
+| `translate-units --dry-run --include-qa` | 392 stale units per locale (336 card text + 56 Q&A) |
+| `translate-units --include-qa --confirm` | 2,352 units / 90 calls / **322,088 tokens**, 0 rejected |
+| `normalise-cache --write` | 164 replacements |
+| `build` | 3,191 cards, 100% in all 7 locales, 28.1 MB |
+| `publish` | **133 objects**, 37.4 MB (124 images + 9 artifacts) |
+| `seed --confirm` | 205 cards (124 added, 13 edited, 68 FAQ only), **3,818 rows** against a 4,317 estimate, 28 batches |
+| D1 | now 113.1 MB |
+
+**68 FAQ cards, but only 11 failed `build`.** Every one of the 68 is a real change to the ja
+`qa_items`; the rest hit the content-addressed cache because the new FAQs are shared across
+printings. So the failing-card count under-predicts `seed`'s FAQ rows; the stale Q&A unit
+count is the better guide. The checkpoint extrapolated 2,500 to 3,500 rows from 11.
+
+**The 13 edits are upstream corrections**, each aligning a printing with its siblings
+(per-field diff against the published `cards.json` in R2): hBP07-019/048/076 SR
+`character` → `buzzCharacter`; hEB01 reprints of hBP03-050 gain `red`, of hBP01-050 a
+`green` arts cost; hBP04-091 reprinted in hBP10 with errata'd ja ability text.
+
+`fixtures/volume.sql` did not move. `make check` passed in full. `verify-images` reports 3
+orphan WebPs, unchanged. Pre-existing: 43 old cards (id ≤ 992) carry `related_cards` in ja
+Q&A but not in their legacy tc/id Q&A (224 fields); not translated text, not from this run.
 
 ## ✅ The card set is at 3,067 — hPR promos and the LIMITED colon, 2026-11-22
 
