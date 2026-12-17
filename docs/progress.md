@@ -2,7 +2,11 @@
 
 **Where we are:** Phases 0–5 **and 8** are done and **deployed**. The site is live at
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
-origin (D2), against **3,191 cards** in D1 and images on R2.
+origin (D2), against **3,318 cards** in D1 and images on R2.
+
+✅ **The 3,318-card set is live** (2026-12-18) — the hBP10 Glory Echo high rarities and
+three SR reprints in クリスマススペシャルセット2026 (`hSS01`): 127 new image keys, 6 new card
+numbers (the SY cheers). No translation spend. See the run below; it changed no code.
 
 ✅ **The 3,191-card set is live** (2026-12-12) — booster hBP10 グローリー・エコー (Glory
 Echo) and 13 hPR promos: 124 new image keys, 114 new card numbers, plus 68 upstream FAQ
@@ -60,6 +64,40 @@ and no crawl of the entry chunk's dep map finds it. The check that works is
 `/_nuxt/builds/latest.json`, whose `timestamp` is the build time — compare it to the merge.
 To confirm specific *copy*, read the route table out of the entry chunk to get the page
 component's real name (`changelog___en` → `5gR7uFX3.js`), then grep that.
+
+## ✅ The card set is at 3,318 — hBP10 high rarities and hSS01, 2026-12-18
+
+127 new image keys, 3,191 → 3,318, **6 new card numbers**: 124 printings in hBP10
+グローリー・エコー (53 S, 40 SR, 12 UR, 6 HR, 6 OUR, 6 SY, 4 SEC), posted a week after its base
+rarities, and 3 SR reprints (hBP07-065, hBP09-079, hEB01-022) in a new product,
+「クリスマススペシャルセット2026」, image folder `hSS01`. The 6 new numbers are the SY art
+cheers hY01–06, whose text matches the existing cheers. No new enum values; a new set name
+needs no code, since `card_sets` is served untranslated.
+
+| step | result |
+|---|---|
+| `scrape` | 3,318 entries, 222 list pages, no unmapped enums |
+| `images` | 127 new, 3,194 cached; PNG 1,085 MB → WebP 275 MB |
+| `build` (step 4) | **passed**, 100% in all 7 locales — correctly this time, see below |
+| `translate-units --dry-run --include-qa` | **0 stale**; nothing to translate |
+| `normalise-cache --write` | 4 replacements, one th Q&A entry from the 3,191 run, see below |
+| `build` | 3,318 cards, 29.1 MB |
+| `publish` | **136 objects**, 39.2 MB (127 images + 9 artifacts) |
+| `seed --confirm` | 128 cards (127 added, 0 edited, 1 FAQ only), **2,188 rows** against a 2,697 estimate |
+| D1 | now 115.7 MB |
+
+**A passing step 4 was trusted only after checking.** Plan at 0 stale with `--include-qa`,
+and a per-field scan of the build found no translated field null where ja is set, other
+than the 224 known `related_cards` gaps (#100).
+
+**`normalise-cache` had work with nothing translated.** The quoted-name rule builds its map
+from the *current build*, and the 3,191 run normalised before the build that introduced the
+hBP10 names. So a th FAQ question translated then kept 「ラッシュ！」 in Japanese ×4 until
+this run's build made 「รัช!」 known. Running `normalise-cache` again after the final
+`build` would have caught it the same day; it reached D1 as one FAQ-only card.
+
+`fixtures/volume.sql` did not move. `make check` passed in full. `verify-images` reports 3
+orphan WebPs, unchanged.
 
 ## ✅ The card set is at 3,191 — hBP10 Glory Echo, 2026-12-12
 
