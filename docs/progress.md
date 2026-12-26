@@ -2,7 +2,11 @@
 
 **Where we are:** Phases 0–5 **and 8** are done and **deployed**. The site is live at
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
-origin (D2), against **3,318 cards** in D1 and images on R2.
+origin (D2), against **3,337 cards** in D1 and images on R2.
+
+✅ **The 3,337-card set is live** (2026-12-26) — 19 hPR promos, no new card numbers, a new
+rules notice, and the official list **put Selection Cup back on 649 existing cards**. See the
+run below; it changed no code.
 
 ✅ **The 3,318-card set is live** (2026-12-18) — the hBP10 Glory Echo high rarities and
 three SR reprints in クリスマススペシャルセット2026 (`hSS01`): 127 new image keys, 6 new card
@@ -64,6 +68,38 @@ and no crawl of the entry chunk's dep map finds it. The check that works is
 `/_nuxt/builds/latest.json`, whose `timestamp` is the build time — compare it to the merge.
 To confirm specific *copy*, read the route table out of the entry chunk to get the page
 component's real name (`changelog___en` → `5gR7uFX3.js`), then grep that.
+
+## ✅ The card set is at 3,337 — hPR promos and the Selection Cup return, 2026-12-26
+
+19 new image keys, 3,318 → 3,337, **no** new card numbers: all `P` rarity in hPR (hBP01-054,
+hBP01-070, hBP01-079, hBP03-029, hBP06-029/059/068, hBP07-053/061,
+hBP09-010/018/028/040/072/079, hBP10-036/061, hSD06-005, hSD12-009). The 20th new entry is a
+rules notice (id 3331, `sele10_teaching`), so `notices.json` is no longer empty.
+
+| step | result |
+|---|---|
+| `scrape` | 3,338 entries, 223 list pages, no unmapped enums |
+| `images` | 20 new, 3,321 cached; PNG 1,093 MB → WebP 277 MB |
+| `build` (step 4) | **passed**, 100% in all 7 locales: reprints reuse cached strings |
+| `translate-units --dry-run --include-qa` | 1 stale unit per locale: the notice body |
+| `translate-units --include-qa --confirm` | 6 units / 7 calls / **4,572 tokens**; th rejected once (invented placeholders), then recovered |
+| `normalise-cache --write` | nothing to normalise |
+| `build` | 3,337 cards, 1 notice, 29.3 MB |
+| `publish` | **29 objects**, 31.2 MB (20 images + 9 artifacts) |
+| `seed --confirm` | 668 cards (19 added, 649 edited, 0 FAQ), **15,455 rows** against a 16,206 estimate, 99 batches |
+| D1 | now 121.1 MB |
+
+**The 649 edits are one field**, the reverse of the 3,050 run: `【使用可能カード】セレクションカップ`
+is back in `card_sets`, on fewer cards than the 1,000 that lost it. With 8 of the new promos,
+657 cards carry it, and Selection Cup returns to the set filter. A small set can therefore
+cost ~16k rows with nothing wrong.
+
+**A passing `build` does not cover the notice.** Its body was untranslated in 6 locales while
+coverage read 100%, because a notice is not a card. The plan at step 5 is what showed it.
+
+`fixtures/volume.sql` moved and shipped with `card-urls.json`. Every `make check` target
+passed; running them all at once first reproduced the two #93 timeouts in `check-web`, which
+passed alone. `verify-images` reports 3 orphan WebPs, unchanged.
 
 ## ✅ The card set is at 3,318 — hBP10 high rarities and hSS01, 2026-12-18
 
