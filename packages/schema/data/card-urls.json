@@ -10432,6 +10432,10 @@
     "card_number": "hBP01-054"
   },
   {
+    "image_key": "hPR/hBP01-054_P_02",
+    "card_number": "hBP01-054"
+  },
+  {
     "image_key": "hPR/hBP01-055_P",
     "card_number": "hBP01-055"
   },
@@ -10472,6 +10476,10 @@
     "card_number": "hBP01-070"
   },
   {
+    "image_key": "hPR/hBP01-070_P_03",
+    "card_number": "hBP01-070"
+  },
+  {
     "image_key": "hPR/hBP01-072_P",
     "card_number": "hBP01-072"
   },
@@ -10497,6 +10505,10 @@
   },
   {
     "image_key": "hPR/hBP01-079_P",
+    "card_number": "hBP01-079"
+  },
+  {
+    "image_key": "hPR/hBP01-079_P_02",
     "card_number": "hBP01-079"
   },
   {
@@ -10758,6 +10770,10 @@
   {
     "image_key": "hPR/hBP03-026_P",
     "card_number": "hBP03-026"
+  },
+  {
+    "image_key": "hPR/hBP03-029_P",
+    "card_number": "hBP03-029"
   },
   {
     "image_key": "hPR/hBP03-030_P",
@@ -11100,6 +11116,10 @@
     "card_number": "hBP06-023"
   },
   {
+    "image_key": "hPR/hBP06-029_P",
+    "card_number": "hBP06-029"
+  },
+  {
     "image_key": "hPR/hBP06-033_P",
     "card_number": "hBP06-033"
   },
@@ -11132,12 +11152,20 @@
     "card_number": "hBP06-057"
   },
   {
+    "image_key": "hPR/hBP06-059_P",
+    "card_number": "hBP06-059"
+  },
+  {
     "image_key": "hPR/hBP06-062_P",
     "card_number": "hBP06-062"
   },
   {
     "image_key": "hPR/hBP06-067_P",
     "card_number": "hBP06-067"
+  },
+  {
+    "image_key": "hPR/hBP06-068_P",
+    "card_number": "hBP06-068"
   },
   {
     "image_key": "hPR/hBP06-072_P",
@@ -11220,12 +11248,20 @@
     "card_number": "hBP07-050"
   },
   {
+    "image_key": "hPR/hBP07-053_P",
+    "card_number": "hBP07-053"
+  },
+  {
     "image_key": "hPR/hBP07-055_P",
     "card_number": "hBP07-055"
   },
   {
     "image_key": "hPR/hBP07-059_P",
     "card_number": "hBP07-059"
+  },
+  {
+    "image_key": "hPR/hBP07-061_P",
+    "card_number": "hBP07-061"
   },
   {
     "image_key": "hPR/hBP07-063_P",
@@ -11420,8 +11456,16 @@
     "card_number": "hBP09-010"
   },
   {
+    "image_key": "hPR/hBP09-010_P_02",
+    "card_number": "hBP09-010"
+  },
+  {
     "image_key": "hPR/hBP09-016_P",
     "card_number": "hBP09-016"
+  },
+  {
+    "image_key": "hPR/hBP09-018_P",
+    "card_number": "hBP09-018"
   },
   {
     "image_key": "hPR/hBP09-025_P",
@@ -11430,6 +11474,10 @@
   {
     "image_key": "hPR/hBP09-026_P",
     "card_number": "hBP09-026"
+  },
+  {
+    "image_key": "hPR/hBP09-028_P",
+    "card_number": "hBP09-028"
   },
   {
     "image_key": "hPR/hBP09-031_P",
@@ -11442,6 +11490,10 @@
   {
     "image_key": "hPR/hBP09-039_P",
     "card_number": "hBP09-039"
+  },
+  {
+    "image_key": "hPR/hBP09-040_P",
+    "card_number": "hBP09-040"
   },
   {
     "image_key": "hPR/hBP09-047_P",
@@ -11464,12 +11516,20 @@
     "card_number": "hBP09-070"
   },
   {
+    "image_key": "hPR/hBP09-072_P",
+    "card_number": "hBP09-072"
+  },
+  {
     "image_key": "hPR/hBP09-077_P",
     "card_number": "hBP09-077"
   },
   {
     "image_key": "hPR/hBP09-078_P",
     "card_number": "hBP09-078"
+  },
+  {
+    "image_key": "hPR/hBP09-079_P",
+    "card_number": "hBP09-079"
   },
   {
     "image_key": "hPR/hBP09-081_P",
@@ -11494,6 +11554,14 @@
   {
     "image_key": "hPR/hBP09-110_P",
     "card_number": "hBP09-110"
+  },
+  {
+    "image_key": "hPR/hBP10-036_P",
+    "card_number": "hBP10-036"
+  },
+  {
+    "image_key": "hPR/hBP10-061_P",
+    "card_number": "hBP10-061"
   },
   {
     "image_key": "hPR/hBP10-062_P",
@@ -11676,6 +11744,10 @@
     "card_number": "hSD06-005"
   },
   {
+    "image_key": "hPR/hSD06-005_P_02",
+    "card_number": "hSD06-005"
+  },
+  {
     "image_key": "hPR/hSD06-006_P",
     "card_number": "hSD06-006"
   },
@@ -11798,6 +11870,10 @@
   {
     "image_key": "hPR/hSD12-008_P",
     "card_number": "hSD12-008"
+  },
+  {
+    "image_key": "hPR/hSD12-009_P",
+    "card_number": "hSD12-009"
   },
   {
     "image_key": "hPR/hSD12-011_P",
