@@ -5,7 +5,7 @@
       "version": "2.5.1",
       "date": "2026-12-28",
       "title": "Character names, spelled the official way",
-      "summary": "Some character names on the cards did not match the official spelling, and a few changed from one card to the next. They are now the same everywhere: card names, card text, Q&A, filters and event rules.",
+      "summary": "Some character names on the cards did not match the official spelling, and a few changed from one card to the next. They are now corrected in card names, card text, Q&A, filters and event rules.",
       "changes": [
         {
           "kind": "fixed",
