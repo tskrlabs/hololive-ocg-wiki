@@ -2,6 +2,26 @@
   "$comment": "Player-facing release notes. Committed and imported at build time, NOT published to R2. See content/README.md for why this differs from info.json.",
   "releases": [
     {
+      "version": "2.5.0",
+      "date": "2026-12-28",
+      "title": "Event rules, including past events",
+      "summary": "Some official events, such as the Selection Cup, limit which cards you can use. You can now read those rules here, in your language and in the original Japanese, even after the official site takes them down.",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "A new Event Rules page, in the menu, with the current rules and those of past events. It starts with four: three Selection Cups and the hGS 2026 Osaka Selection Road."
+        },
+        {
+          "kind": "added",
+          "text": "When you filter by an event's usable cards, its rules appear above the results. Open them to read the full text."
+        },
+        {
+          "kind": "added",
+          "text": "Every rule is shown with the Japanese original and a link to the official site. Translations are unofficial, so check the Japanese if something matters for your deck."
+        }
+      ]
+    },
+    {
       "version": "2.4.0",
       "date": "2026-10-11",
       "title": "Oshi Stage Skills on every oshi card",
