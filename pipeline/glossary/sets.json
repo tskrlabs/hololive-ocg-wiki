@@ -93,22 +93,22 @@
     },
     "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": {
       "translations": {
-        "en": "Start Deck FLOW GLOW Oshi Tokane Hisatora",
-        "es": "Start Deck FLOW GLOW Oshi Tokane Hisatora",
-        "id": "Start Deck FLOW GLOW Oshi Tokane Hisatora",
-        "ko": "스타트 덱 FLOW GLOW 오시 토카네 히사토라",
+        "en": "Start Deck FLOW GLOW Oshi Koganei Niko",
+        "es": "Start Deck FLOW GLOW Oshi Koganei Niko",
+        "id": "Start Deck FLOW GLOW Oshi Koganei Niko",
+        "ko": "스타트 덱 FLOW GLOW 오시 코가네이 니코",
         "tc": "起始牌組 FLOW GLOW 推し 虎金妃笑虎",
-        "th": "สตาร์ทเด็ค FLOW GLOW โอชิ โทคาเนะ ฮิซาโทระ"
+        "th": "สตาร์ทเด็ค FLOW GLOW โอชิ Koganei Niko"
       }
     },
     "スタートデッキ FLOW GLOW 推し 輪堂千速": {
       "translations": {
-        "en": "Start Deck FLOW GLOW Oshi Rindou Chihaya",
-        "es": "Start Deck FLOW GLOW Oshi Rindou Chihaya",
-        "id": "Start Deck FLOW GLOW Oshi Rindou Chihaya",
+        "en": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
+        "es": "Start Deck FLOW GLOW Oshi Rindō Chihaya",
+        "id": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
         "ko": "스타트 덱 FLOW GLOW 오시 린도 치하야",
         "tc": "起始牌組 FLOW GLOW 推し 輪堂千速",
-        "th": "สตาร์ทเด็ค FLOW GLOW โอชิ รินโด ชิฮายะ"
+        "th": "สตาร์ทเด็ค FLOW GLOW โอชิ Rindo Chihaya"
       }
     },
     "スタートデッキ 推し Advent": {
@@ -233,13 +233,14 @@
     },
     "ブースターパック「アヤカシヴァーミリオン」": {
       "translations": {
-        "en": "Booster Pack \"Ayakashi Vermillion\"",
-        "es": "Booster Pack \"Ayakashi Vermillion\"",
-        "id": "Booster Pack \"Ayakashi Vermillion\"",
+        "en": "Booster Pack \"Ayakashi Vermilion\"",
+        "es": "Booster Pack \"Ayakashi Vermilion\"",
+        "id": "Booster Pack \"Ayakashi Vermilion\"",
         "ko": "부스터 팩 \"아야카시 버밀리온\"",
-        "tc": "擴充包「Ayakashi Vermillion」",
-        "th": "บูสเตอร์แพ็ค \"Ayakashi Vermillion\""
-      }
+        "tc": "擴充包「Ayakashi Vermilion」",
+        "th": "บูสเตอร์แพ็ค \"Ayakashi Vermilion\""
+      },
+      "note": "Official: https://en.hololive-official-cardgame.com/cardlist/ lists the set as Ayakashi Vermilion."
     },
     "ブースターパック「エリートスパーク」": {
       "translations": {

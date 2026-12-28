@@ -16,6 +16,7 @@ schema that parses but cannot hold a card would otherwise pass `make check`.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -23,8 +24,9 @@ from pathlib import Path
 import pytest
 
 from holo_schema import CardCollection
-from holo_schema.enums import SOURCE_LOCALE
-from holo_data import d1, seed as seed_module
+from holo_schema.enums import LOCALE_VALUES, SOURCE_LOCALE
+from holo_data import build as build_module, d1, seed as seed_module
+from holo_data.glossary import former_spellings
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_SQL = REPO_ROOT / "packages" / "schema" / "sql" / "schema.sql"
@@ -1116,3 +1118,65 @@ class TestBatching:
             assert "'" not in statement.sql or statement.sql.count("'") % 2 == 0
             payload = statement.as_payload()
             assert payload["params"] == list(statement.params)
+
+
+class TestFormerSpellings:
+    """#106: a corrected name is still found by its old spelling, which is never shown.
+
+    The fixture hSD01-016, 春先のどか, was `Harukawa Nodoka` until its reading was corrected.
+    """
+
+    FORMER = "Harukawa Nodoka"
+
+    @pytest.fixture()
+    def card(self, collection):
+        return next(c for c in collection.cards if c.card_number == "hSD01-016")
+
+    def test_the_old_spelling_finds_exactly_that_card(self, db, collection, card):
+        apply(db, [seed_module.to_row(c) for c in collection.cards])
+
+        found = db.execute(
+            "SELECT rowid FROM cards_fts WHERE cards_fts MATCH ?", (f'"{self.FORMER}"',)
+        ).fetchall()
+
+        assert found == [(int(card.id),)]
+
+    def test_it_reaches_the_search_text_and_nothing_else(self, card):
+        """Everything the API can serve comes from `columns`, the payloads or a junction."""
+        row = seed_module.to_row(card)
+
+        assert self.FORMER in row.search_text
+        served = json.dumps(
+            [row.columns, row.payload, row.qa_payload, row.junction_values, row.qa_text],
+            ensure_ascii=False,
+        )
+        assert self.FORMER not in served
+
+    def test_the_build_artifacts_never_carry_one(self, collection):
+        artifacts = [
+            build_module.filter_options(collection, locale) for locale in LOCALE_VALUES
+        ]
+        artifacts.append(build_module.card_urls(collection))
+
+        text = json.dumps(artifacts, ensure_ascii=False)
+
+        assert "Harusaki Nodoka" in text
+        for spellings in former_spellings().values():
+            assert not [spelling for spelling in spellings if spelling in text]
+
+    def test_editing_the_list_rewrites_that_card(self, card):
+        """No other hash covers the search text, so without this an edit is never written."""
+        before = seed_module.to_row(card, ("Old",))
+        after = seed_module.to_row(card, ("Old", "Older"))
+
+        assert before.content_hash != after.content_hash
+        # Not an official change, and not a FAQ one: /status must not report either.
+        assert before.source_hash == after.source_hash
+        assert before.qa_hash == after.qa_hash
+
+    def test_a_card_without_one_keeps_the_hash_it_already_has(self, card):
+        """Pinned to the formula, or adding this feature would rewrite the whole table."""
+        row = seed_module.to_row(card, ())
+        content = seed_module._canonical([list(row.columns), row.payload])
+
+        assert row.content_hash == hashlib.sha256(content.encode()).hexdigest()

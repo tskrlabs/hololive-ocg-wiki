@@ -2,6 +2,26 @@
   "$comment": "Player-facing release notes. Committed and imported at build time, NOT published to R2. See content/README.md for why this differs from info.json.",
   "releases": [
     {
+      "version": "2.5.1",
+      "date": "2026-12-28",
+      "title": "Character names, spelled the official way",
+      "summary": "Some character names on the cards did not match the official spelling, and a few changed from one card to the next. They are now corrected in card names, card text, Q&A, filters and event rules.",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "Achichi Mela, Hyakuto Kyoko, Suzuna Tsuzuri, Harusaki Nodoka, Hiodoshi Ao and Raora Panthera now use their official names. If you search for an old spelling, you still find their cards."
+        },
+        {
+          "kind": "fixed",
+          "text": "In Korean, Isaki Riona's name now follows the official reading."
+        },
+        {
+          "kind": "fixed",
+          "text": "The FLOW GLOW start decks are now listed under Koganei Niko and Rindo Chihaya, and the booster pack Ayakashi Vermilion is spelled correctly."
+        }
+      ]
+    },
+    {
       "version": "2.5.0",
       "date": "2026-12-28",
       "title": "Event rules, including past events",

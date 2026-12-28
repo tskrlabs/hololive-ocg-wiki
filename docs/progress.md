@@ -9,6 +9,24 @@ box above the results, over a committed archive of the official rules notices (#
 [ADR 0015](adr/0015-event-rules-archive.md)). Three notices the official site had removed
 were recovered, each verified against the source hash in the translation cache.
 
+🚧 **Name corrections** (prepared 2026-12-28, not live, #106) — seven characters and three set
+names now use the official spelling: 熱千めら, 百灯キョーコ, 春先のどか, 火威青,
+ラオーラ・パンテーラ, 響咲リオナ (Korean), 鈴鳴つづり, two FLOW GLOW decks and Ayakashi
+Vermilion. 132 cards change, in names, rules text and Q&A only. Their old spellings still find
+them, through `former` in the glossary. **The merge alone does not change the cards**: their
+text is in the translation cache, so this must run where that cache lives, on a checkout with
+the fix:
+
+```bash
+uv run holo-data backup-cache --remote
+uv run holo-data normalise-cache          # expect 339 replacements, 244 entries, no ⚠
+uv run holo-data normalise-cache --write
+uv run holo-data build                    # then publish and seed as in a card update
+```
+
+Expect 10 artifacts (29.6 MB), no images, and 132 cards / ~2,805 rows in D1. No translation
+spend. The set names come from the site build as well, so a deploy finishes it.
+
 ✅ **The 3,337-card set is live** (2026-12-26) — 19 hPR promos, no new card numbers, a new
 rules notice, and the official list **put Selection Cup back on 649 existing cards**. See the
 run below; it changed no code.

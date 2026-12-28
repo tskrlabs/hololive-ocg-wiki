@@ -33,6 +33,7 @@ from holo_schema.annotations import Junction
 from holo_schema.enums import LOCALE_VALUES, SOURCE_LOCALE
 
 from . import d1
+from .glossary import former_spellings
 
 
 def _junction_fields() -> list[tuple[str, str, str]]:
@@ -246,8 +247,12 @@ def source_payload(card: Card) -> str:
     return _canonical({key: value for key, value in source.items() if value is not None})
 
 
-def search_text(card: Card) -> str:
+def search_text(card: Card, former: Sequence[str] = ()) -> str:
     """What the *card* says, all 7 locales concatenated. Q&A is `qa_text`.
+
+    `former` is appended: names the card used to show and still has to be found by (#106).
+    This is the only place they go: the API selects rowids from the index and reads the
+    card from `payload`, so they cannot reach a page.
 
     One FTS row per card rather than one per card-locale: measured at 2,448 rows / 36 MB
     against 17,136 rows / 39.9 MB, and v1 searched across all locales anyway
@@ -285,6 +290,7 @@ def search_text(card: Card) -> str:
         if translation.keyword:
             parts.extend([translation.keyword.name, translation.keyword.effect])
 
+    parts.extend(former)
     return " ".join(part for part in parts if part)
 
 
@@ -338,8 +344,11 @@ class CardRow:
         return self.columns[CARD_COLUMNS.index("image_key")]
 
 
-def to_row(card: Card) -> CardRow:
+def to_row(card: Card, former: Sequence[str] | None = None) -> CardRow:
+    """`former` defaults to the committed glossary's, so that no caller can forget it."""
     payload, qa_payload = card_payloads(card)
+    if former is None:
+        former = former_spellings().get(card.translations[SOURCE_LOCALE].name, ())
 
     columns: list[Any] = []
     for name in CARD_COLUMNS:
@@ -357,9 +366,12 @@ def to_row(card: Card) -> CardRow:
     # The content hash covers the columns and the stable payload — everything except
     # Q&A. A card whose only change is a new FAQ entry keeps its content_hash, which is
     # what lets status.json separate the two and what stops a 73 KB row rewrite.
-    content_hash = hashlib.sha256(
-        _canonical([columns, payload]).encode("utf-8")
-    ).hexdigest()
+    #
+    # Former spellings reach only the search text, which no hash covers, so they are added
+    # here or an edit to them would never be written. Only when there are some: an empty
+    # list in every hash would rewrite the whole table.
+    hashed = [columns, payload, list(former)] if former else [columns, payload]
+    content_hash = hashlib.sha256(_canonical(hashed).encode("utf-8")).hexdigest()
     qa_hash = hashlib.sha256(qa_payload.encode("utf-8")).hexdigest()
     # Same `[columns, …]` pairing as content_hash, over the JP-only payload. The columns
     # are language-independent — that is why they belong in both.
@@ -379,7 +391,7 @@ def to_row(card: Card) -> CardRow:
             table: list(getattr(card, field_name) or [])
             for field_name, table, _value_column in JUNCTIONS
         },
-        search_text=search_text(card),
+        search_text=search_text(card, former),
         qa_text=qa_text(card),
     )
 

@@ -77,7 +77,7 @@ check() {
 import json, os, sys
 d = json.load(open(sys.argv[1]))
 predicate = os.environ["PREDICATE"]
-if not eval(predicate, {"__builtins__": __builtins__}, {"d": d}):
+if not eval(predicate, {"__builtins__": __builtins__, "json": json}, {"d": d}):
     raise AssertionError(f"{predicate} -> {json.dumps(d, ensure_ascii=False)[:180]}")
 ' "$body" 2>/tmp/holo-smoke-err; then
       printf '  ✗ %-52s %s\n' "$name" "$(cat /tmp/holo-smoke-err | tail -1)"
@@ -185,6 +185,18 @@ check "broad match round-trips"    200 "/api/cards/search?q=%E3%83%9B%E3%83%AD%E
   "len(d['cards']) > 20"
 check "broad match inside filter"  200 "/api/cards/filter?search=%E3%83%9B%E3%83%AD%E3%83%A1%E3%83%B3&limit=5" \
   "len(d['cards']) == 5 and d['total'] > 20"
+
+echo ""
+echo "former spellings (#106): found, never shown"
+# hSD01-016 was "Harukawa Nodoka" before its reading was corrected to "Harusaki".
+check "old name finds the card"    200 "/api/cards/search?q=Harukawa%20Nodoka&locale=en" \
+  "[c['name'] for c in d['cards']] == ['Harusaki Nodoka'] and 'Harukawa' not in json.dumps(d)"
+check "so does the filter search"  200 "/api/cards/filter?search=Harukawa&locale=en" \
+  "d['total'] == 1 and 'Harukawa' not in json.dumps(d)"
+check "same card as the new name"  200 "/api/cards/search?q=Harusaki%20Nodoka&locale=en" \
+  "[c['card_number'] for c in d['cards']] == ['hSD01-016']"
+check "not in the card itself"     200 "/api/cards/by-card-numbers/hSD01-016" \
+  "len(d['cards']) == 1 and 'Harukawa' not in json.dumps(d)"
 
 echo ""
 echo "filter"
@@ -362,6 +374,15 @@ check_html "hreflang covers x-default"  200 "/tc/card/hSD01/hSD01-001_OSR" \
   'hreflang="x-default"'
 check_html "carries JSON-LD"            200 "/tc/card/hSD01/hSD01-001_OSR" \
   'application/ld\+json'
+# A former spelling (#106) must not reach the title, the metadata or the JSON-LD.
+check_html "page uses the current name" 200 "/en/card/hSD01/hSD01-016_C" \
+  '<title>Harusaki Nodoka · hSD01-016'
+if curl -sS "${BASE}/en/card/hSD01/hSD01-016_C" | grep -q "Harukawa"; then
+  printf '  ✗ %s\n' "page shows a former spelling"
+  FAILURES=$((FAILURES + 1))
+else
+  printf '  ✓ %s\n' "page never shows a former spelling"
+fi
 # The soft-404 fix. Before this, an unmatched path served index.html with HTTP 200 —
 # verified against production — so every mistyped card URL looked like a real page.
 check_html "unknown card is a real 404" 404 "/tc/card/hSD01/NOPE"
