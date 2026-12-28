@@ -18,6 +18,7 @@ import json
 
 import pytest
 
+from holo_data.corrections import load_all as load_corrections
 from holo_data.glossary import (
     Alias,
     Entry,
@@ -293,3 +294,124 @@ class TestI18nMaps:
         maps = i18n_maps(glossaries, "en")
 
         assert maps["names"] == {"白上フブキ": "Shirakami Fubuki", "AZKi": "AZKi"}
+
+
+class TestOneSpellingPerCharacter:
+    """#106: cards, set names and event rules are three files that name the same people.
+
+    `Koganei Niko` was right on the cards while the starter deck was sold as "Tokane
+    Hisatora", because nothing compared the two.
+    """
+
+    LOCALES = ("en", "es", "id", "ko", "tc", "th")
+
+    # Older set labels that spell a character differently from the cards. Not corrected
+    # yet: remove a line when its label is.
+    KNOWN = {
+        ("ライブスタートデッキ 儒烏風亭らでん", "ko"),
+        ("ライブスタートデッキ 儒烏風亭らでん", "tc"),
+        ("ライブスタートデッキ 儒烏風亭らでん", "th"),
+        ("ライブスタートデッキ 大空スバル", "th"),
+        ("ライブスタートデッキ 星街すいせい", "th"),
+        ("ライブスタートデッキ 森カリオペ", "th"),
+    }
+
+    @staticmethod
+    def named_in(text: str, names: Glossary) -> str | None:
+        """The character a product name ends with, or a `〈…〉` citation holds."""
+        found = [n for n in names.entries if text.endswith((f" {n}", f"〈{n}〉"))]
+        return max(found, key=len, default=None)
+
+    def test_a_set_named_after_a_character_spells_them_as_the_cards_do(self):
+        names, sets = Glossary.load("names"), Glossary.load("sets")
+
+        different = {
+            (key, locale)
+            for key, entry in sets.entries.items()
+            if (name := self.named_in(key, names))
+            for locale in self.LOCALES
+            if entry.has(locale)
+            and names.display(name, locale) not in entry.display(locale)
+        }
+
+        assert different == self.KNOWN
+
+    def test_event_rules_spell_characters_as_the_cards_do(self):
+        names = Glossary.load("names")
+        checked = 0
+
+        for locale, corrections in load_corrections().items():
+            for item in corrections.items:
+                if item.kind != "ability_text" or "デッキ構築ルール" not in item.source:
+                    continue
+                source, value = item.source.split("\n"), item.value.split("\n")
+                assert len(source) == len(value)
+                for ja, shown in zip(source, value):
+                    if name := self.named_in(ja, names):
+                        assert names.display(name, locale) in shown, (locale, shown)
+                        checked += 1
+
+        assert checked
+
+
+class TestFormerSpellings:
+    """#106: names a card used to show are searched, and never shown."""
+
+    LOCALES = ("en", "es", "id", "ko", "tc", "th")
+
+    def glossary(self, former, kind="names"):
+        entry = Entry(key="火威青", translations={"en": "Hiodoshi Ao"}, former=former)
+        return Glossary(kind=kind, entries={"火威青": entry})
+
+    def test_they_survive_a_save(self, tmp_path):
+        self.glossary(["Kasei"]).save(tmp_path)
+
+        assert Glossary.load("names", tmp_path).entries["火威青"].former == ["Kasei"]
+
+    def test_nothing_displays_or_masks_them(self):
+        glossary = self.glossary(["Kasei"])
+        maps = i18n_maps({"names": glossary}, "en")
+
+        assert maps == {"names": {"火威青": "Hiodoshi Ao"}}
+        assert [text for text, _ in glossary.mask_table()] == ["火威青"]
+
+    @pytest.mark.parametrize(
+        "former",
+        [["Hiodoshi Ao"], ["火威青"], [""], [" Kasei"], ["Kasei", "Kasei"]],
+    )
+    def test_a_spelling_that_is_current_empty_or_repeated_is_refused(self, former):
+        with pytest.raises(GlossaryError):
+            self.glossary(former).validate()
+
+    def test_only_names_have_them(self):
+        """Set and tag names are not in the search text, so the list would do nothing."""
+        with pytest.raises(GlossaryError, match="only names"):
+            self.glossary(["Kasei"], kind="sets").validate()
+
+    def test_none_is_part_of_another_name(self):
+        """It would bring up that card too, and neither player nor card would say why."""
+        names = Glossary.load("names").entries
+        clashes = [
+            (former, key)
+            for owner, entry in names.items()
+            for former in entry.former
+            for key, other in names.items()
+            if key != owner
+            for shown in (key, *other.translations.values())
+            if former.casefold() in shown.casefold()
+        ]
+
+        assert clashes == []
+
+    def test_no_site_label_carries_one(self):
+        formers = {f for e in Glossary.load("names").entries.values() for f in e.former}
+        glossaries = {kind: Glossary.load(kind) for kind in ("names", "sets", "tags")}
+
+        assert formers
+        for locale in self.LOCALES:
+            labels = [
+                label
+                for labels in i18n_maps(glossaries, locale).values()
+                for label in labels.values()
+            ]
+            assert not [(f, x) for f in formers for x in labels if f in x], locale

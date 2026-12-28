@@ -42,12 +42,23 @@ against the real model turned `モココとドーナツクッキング` into "Mo
 Cooking", where the Japanese reads like a nickname and the English reads like a formal
 introduction. An alias with no decision for a locale falls back to the full name, which is
 never wrong, only stiff.
+
+## Former spellings
+
+`former` lists what cards with this name used to say, in any language, when a spelling is
+corrected (#106). The seeder adds them to those cards' search text, so a player who learned
+the old name still finds the card. **They are never shown**: `display` does not know them,
+and nothing but `former_spellings` reads them.
+
+They are not aliases. An alias is a Japanese short form that `translate` masks and restores;
+a former spelling is a translation we no longer use.
 """
 
 from __future__ import annotations
 
 import json
 import re
+from functools import lru_cache
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -185,6 +196,9 @@ class Entry:
     key: str
     translations: dict[str, str] = field(default_factory=dict)
     aliases: list[Alias] = field(default_factory=list)
+    former: list[str] = field(default_factory=list)
+    """Spellings its cards used to show. Searched, never displayed. Names only."""
+
     note: str | None = None
     review: bool = False
     """True when a model wrote these translations and nobody has checked them.
@@ -238,6 +252,8 @@ class Entry:
                 alias.to_json()
                 for alias in sorted(self.aliases, key=lambda a: a.text)
             ]
+        if self.former:
+            out["former"] = list(self.former)
         if self.note:
             out["note"] = self.note
         if self.review:
@@ -252,6 +268,7 @@ class Entry:
             key=key,
             translations={k: v for k, v in (raw.get("translations") or {}).items() if v},
             aliases=[Alias.from_json(a) for a in (raw.get("aliases") or [])],
+            former=list(raw.get("former") or []),
             note=raw.get("note"),
             review=bool(raw.get("review", False)),
         )
@@ -343,6 +360,23 @@ class Glossary:
                     )
                 seen[text] = entry.key
 
+        for entry in self.entries.values():
+            self._validate_former(entry)
+
+    def _validate_former(self, entry: Entry) -> None:
+        if not entry.former:
+            return
+        where = f"{self.kind}: entry {entry.key!r}"
+        if self.kind != "names":
+            raise GlossaryError(f"{where} has `former`, which only names support")
+        for text in entry.former:
+            if not isinstance(text, str) or not text.strip() or text != text.strip():
+                raise GlossaryError(f"{where} has an empty or padded former spelling")
+            if text in {entry.key, *entry.translations.values()}:
+                raise GlossaryError(f"{where}: {text!r} is in use, so it is not former")
+        if len(set(entry.former)) != len(entry.former):
+            raise GlossaryError(f"{where} lists a former spelling twice")
+
     def collisions(self, locale: str) -> dict[str, list[str]]:
         """Distinct keys that display identically in one locale.
 
@@ -408,6 +442,19 @@ class Glossary:
 def load_all(directory: Path | None = None) -> dict[str, Glossary]:
     """Every glossary, keyed by kind."""
     return {kind: Glossary.load(kind, directory) for kind in KINDS}
+
+
+@lru_cache(maxsize=1)
+def former_spellings() -> dict[str, tuple[str, ...]]:
+    """`{ja name: former spellings}` from the committed glossary, for the search index.
+
+    Read once per process: the seeder asks for every card.
+    """
+    return {
+        key: tuple(entry.former)
+        for key, entry in Glossary.load("names").entries.items()
+        if entry.former
+    }
 
 
 def i18n_maps(
