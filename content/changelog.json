@@ -2,6 +2,22 @@
   "$comment": "Player-facing release notes. Committed and imported at build time, NOT published to R2. See content/README.md for why this differs from info.json.",
   "releases": [
     {
+      "version": "2.5.1",
+      "date": "2026-12-28",
+      "title": "Character names, spelled the official way",
+      "summary": "Some character names on the cards did not match the official spelling, and a few changed from one card to the next. They are now the same everywhere: card names, card text, Q&A, filters and event rules.",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "Achichi Mela, Hyakuto Kyoko and Harusaki Nodoka now use their official names. Search for the new spelling: the old ones no longer find these cards."
+        },
+        {
+          "kind": "fixed",
+          "text": "The FLOW GLOW start decks are now listed under Koganei Niko and Rindo Chihaya."
+        }
+      ]
+    },
+    {
       "version": "2.5.0",
       "date": "2026-12-28",
       "title": "Event rules, including past events",
