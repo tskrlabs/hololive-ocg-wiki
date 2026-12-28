@@ -1653,13 +1653,18 @@ def normalise_cache(
                 name: names_glossary.display(name, loc)
                 for name in normalise_module.RENAMED
             },
+            former={
+                name: entry.value
+                for name in normalise_module.RENAMED
+                if (entry := entries.get(units_module.unit_key("card_name", name)))
+            },
             sources=sources,
         )
         for line in report.lines():
             typer.echo(line)
         if report.unresolved:
-            # Reported, not guessed: these cite more than one name, or the translation
-            # lost a bracket, so which one to rewrite is a person's call.
+            # Reported, not guessed: the translation lost a bracket, or it cites several
+            # names and which is whose is not certain.
             typer.echo(
                 f"  ⚠ {loc}: {len(report.unresolved)} entr(ies) cite a renamed character "
                 f"and need a correction by hand: {', '.join(report.unresolved)}",

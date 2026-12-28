@@ -233,13 +233,14 @@
     },
     "ブースターパック「アヤカシヴァーミリオン」": {
       "translations": {
-        "en": "Booster Pack \"Ayakashi Vermillion\"",
-        "es": "Booster Pack \"Ayakashi Vermillion\"",
-        "id": "Booster Pack \"Ayakashi Vermillion\"",
+        "en": "Booster Pack \"Ayakashi Vermilion\"",
+        "es": "Booster Pack \"Ayakashi Vermilion\"",
+        "id": "Booster Pack \"Ayakashi Vermilion\"",
         "ko": "부스터 팩 \"아야카시 버밀리온\"",
-        "tc": "擴充包「Ayakashi Vermillion」",
-        "th": "บูสเตอร์แพ็ค \"Ayakashi Vermillion\""
-      }
+        "tc": "擴充包「Ayakashi Vermilion」",
+        "th": "บูสเตอร์แพ็ค \"Ayakashi Vermilion\""
+      },
+      "note": "Official: https://en.hololive-official-cardgame.com/cardlist/ lists the set as Ayakashi Vermilion."
     },
     "ブースターパック「エリートスパーク」": {
       "translations": {

@@ -446,9 +446,14 @@ class TestRename:
     @pytest.mark.parametrize(
         ("source", "value"),
         [
-            # Which bracket is whose is not knowable: languages reorder.
+            # Two characters, and nothing says which bracket is whose: languages reorder.
             ("〈熱千めら〉か〈百灯キョーコ〉", "〈Kyoko〉 or 〈Mera〉"),
             ("〈熱千めら〉か〈大空スバル〉", "〈Oozora Subaru〉 or 〈Mera〉"),
+            # Settled for one of its two citations only.
+            (
+                "hSD21-001〈熱千めら〉と〈熱千めら〉と〈大空スバル〉",
+                "hSD21-001〈Mera〉, 〈Mera?〉, 〈Oozora Subaru〉",
+            ),
             # The translation lost or gained a citation.
             ("〈熱千めら〉", "Mera"),
             ("〈熱千めら〉", "〈Mera〉 and 〈Mera〉"),
@@ -456,6 +461,42 @@ class TestRename:
     )
     def test_an_ambiguous_unit_is_reported_not_guessed(self, source, value):
         assert rename(source, value, "art_effect", self.NAMES) == (value, 0, False)
+
+    def test_card_numbers_identify_a_citation_in_a_reordered_sentence(self):
+        """Taken from hBP08-019's Q&A, where Spanish names the holomem before the tool."""
+        text, count, settled = rename(
+            "hBP01-114〈石の斧〉が付いているhBP08-019〈ラオーラ・パンテーラ〉",
+            "hBP08-019 〈Raora?〉 con hBP01-114 〈石の斧〉",
+            "qa",
+            {"ラオーラ・パンテーラ": "Raora Panthera"},
+        )
+
+        assert text == "hBP08-019 〈Raora Panthera〉 con hBP01-114 〈石の斧〉"
+        assert (count, settled) == (1, True)
+
+    def test_the_former_spelling_identifies_a_citation_with_no_number(self):
+        text, count, settled = rename(
+            "hBP09-094〈大空警察〉で〈ラオーラ・パンテーラ〉を選ぶ",
+            "chose 〈Raora Pantera〉 with hBP09-094 〈Oozora Police〉",
+            "qa",
+            {"ラオーラ・パンテーラ": "Raora Panthera"},
+            {"ラオーラ・パンテーラ": "Raora Pantera"},
+        )
+
+        assert text == "chose 〈Raora Panthera〉 with hBP09-094 〈Oozora Police〉"
+        assert (count, settled) == (1, True)
+
+    def test_the_same_word_elsewhere_is_not_a_name(self):
+        """A real art name, `正義のピンクパンサー`: here `pantera` is just a panther."""
+        value = "La pantera rosa de la justicia"
+
+        assert rename(
+            "正義のピンクパンサー",
+            value,
+            "art_name",
+            {"ラオーラ・パンテーラ": "Raora Panthera"},
+            {"ラオーラ・パンテーラ": "Raora Pantera"},
+        ) == (value, 0, True)
 
     def test_other_names_are_left_alone(self):
         value = "〈大空スバル〉 gets +20"
