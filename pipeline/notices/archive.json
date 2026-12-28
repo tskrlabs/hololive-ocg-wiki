@@ -1,0 +1,212 @@
+{
+  "$comment": "Every rules notice the official card list has carried. Written by `holo-data build`; commit it with the card update. Entries are never deleted. Correct a translation in pipeline/corrections/, not here. See docs/adr/0015-event-rules-archive.md.",
+  "notices": [
+    {
+      "image_key": "sele08/sele08_teaching",
+      "source_image_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/sele08/sele08_teaching.png",
+      "card_sets": [
+        "【使用可能カード】セレクションカップ"
+      ],
+      "event_names": {
+        "ja": "セレクションカップ",
+        "en": "Selection Cup",
+        "tc": "Selection Cup",
+        "id": "Selection Cup",
+        "ko": "셀렉션 컵",
+        "th": "ซีเลกชันคัพ",
+        "es": "Copa de Selección"
+      },
+      "translations": {
+        "ja": {
+          "name": "デッキ構築ルール",
+          "body": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック ディーヴァフィーバー\nブースターパック バウンサーバウンド\nライブスタートデッキ 白上フブキ\nライブスタートデッキ 儒烏風亭らでん\nライブスタートデッキ さくらみこ\nライブスタートデッキ 星街すいせい\nライブスタートデッキ 森カリオペ\nライブスタートデッキ 大空スバル\n\n\n【使用できるカードの例】\nhBP01-104〈ふつうのパソコン〉\n『ライブスタートデッキ 白上フブキ』に収録しているので過去に収録した〈ふつうのパソコン〉も使用することができます。\nhBP03-025〈さくらみこ〉\n『ブースターパック ディーヴァフィーバー』に収録しているので『ブースターパック エリートスパーク』に収録のhBP03-025〈さくらみこ〉も使用することができます。\nhSD01-016〈春先のどか〉\n対象の商品に収録していないので使用することはできません。"
+        },
+        "en": {
+          "name": "Deck Construction Rules",
+          "body": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru\n\n\n[Examples of cards you can use]\nhBP01-104〈Regular PC〉\nBecause it is included in \"Live Start Deck Shirakami Fubuki\", earlier printings of 〈Regular PC〉 can also be used.\nhBP03-025〈Sakura Miko〉\nBecause it is included in \"Booster Pack Diva Fever\", hBP03-025〈Sakura Miko〉 from \"Booster Pack Elite Spark\" can also be used.\nhSD01-016〈Harukawa Nodoka〉\nIt is not included in any of the products listed, so it cannot be used."
+        },
+        "es": {
+          "name": "Reglas de construcción de mazo",
+          "body": "※Esta carta explicativa no puede registrarse en el mazo.\n\n【Reglas de construcción de mazo】\nPara la carta de Oshi Holomem y las cartas del mazo principal, solo pueden usarse cartas con el mismo número de carta que las incluidas en los productos indicados a continuación.\n\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru\n\n\n【Ejemplos de cartas que se pueden usar】\nhBP01-104〈Regular PC〉\nComo está incluida en «Live Start Deck Shirakami Fubuki», también se pueden usar las ediciones anteriores de 〈Regular PC〉.\nhBP03-025〈Sakura Miko〉\nComo está incluida en «Booster Pack Diva Fever», también se puede usar hBP03-025〈Sakura Miko〉 de «Booster Pack Elite Spark».\nhSD01-016〈Harukawa Nodoka〉\nNo está incluida en los productos indicados, por lo que no se puede usar."
+        },
+        "id": {
+          "name": "Aturan Penyusunan Deck",
+          "body": "※Kartu penjelasan ini tidak dapat didaftarkan ke dalam deck.\n\n【Aturan Penyusunan Deck】\nUntuk Kartu Oshi Holomem dan kartu di Main Deck, hanya kartu dengan nomor kartu yang sama dengan kartu dari produk di bawah ini yang dapat digunakan.\n\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru\n\n\n【Contoh kartu yang dapat digunakan】\nhBP01-104〈PC Biasa〉\nKarena termasuk dalam \"Live Start Deck Shirakami Fubuki\", 〈PC Biasa〉 dari rilisan sebelumnya juga dapat digunakan.\nhBP03-025〈Sakura Miko〉\nKarena termasuk dalam \"Booster Pack Diva Fever\", hBP03-025〈Sakura Miko〉 dari \"Booster Pack Elite Spark\" juga dapat digunakan.\nhSD01-016〈Harukawa Nodoka〉\nKarena tidak termasuk dalam produk yang dimaksud, kartu ini tidak dapat digunakan."
+        },
+        "ko": {
+          "name": "덱 구축 룰",
+          "body": "※이 설명용 카드는 덱에 등록할 수 없습니다.\n\n【덱 구축 룰】\n「오시 홀로멘 카드」와 메인 덱의 카드는 아래 상품에 수록된 카드와 카드 넘버가 같은 카드만 사용할 수 있습니다.\n\n부스터 팩 디바 피버\n부스터 팩 바운서 바운드\n라이브 스타트 덱 시라카미 후부키\n라이브 스타트 덱 쥬우후우테이 라덴\n라이브 스타트 덱 사쿠라 미코\n라이브 스타트 덱 호시마치 스이세이\n라이브 스타트 덱 모리 칼리오페\n라이브 스타트 덱 오오조라 스바루\n\n\n【사용할 수 있는 카드의 예】\nhBP01-104〈평범한 PC〉\n『라이브 스타트 덱 시라카미 후부키』에 수록되어 있으므로 과거에 수록된 〈평범한 PC〉도 사용할 수 있습니다.\nhBP03-025〈사쿠라 미코〉\n『부스터 팩 디바 피버』에 수록되어 있으므로 『부스터 팩 엘리트 스파크』에 수록된 hBP03-025〈사쿠라 미코〉도 사용할 수 있습니다.\nhSD01-016〈하루사키 노도카〉\n대상 상품에 수록되어 있지 않으므로 사용할 수 없습니다."
+        },
+        "tc": {
+          "name": "牌組構築規則",
+          "body": "※本說明用卡片無法登錄至牌組。\n\n【牌組構築規則】\n「推しHolo成員卡」與主牌組的卡片，僅可使用與下列商品收錄卡片相同卡片編號的卡片。\n\n補充包 Diva Fever\n補充包 Bouncer Bound\nLive起始牌組 白上吹雪\nLive起始牌組 儒烏風亭らでん\nLive起始牌組 櫻巫女\nLive起始牌組 星街彗星\nLive起始牌組 森美聲\nLive起始牌組 大空昴\n\n\n【可使用卡片範例】\nhBP01-104〈普通電腦〉\n由於收錄於『Live起始牌組 白上吹雪』，過去收錄的〈普通電腦〉也可以使用。\nhBP03-025〈櫻巫女〉\n由於收錄於『補充包 Diva Fever』，收錄於『補充包 Elite Spark』的hBP03-025〈櫻巫女〉也可以使用。\nhSD01-016〈春先野花〉\n由於未收錄於對象商品，因此無法使用。"
+        },
+        "th": {
+          "name": "กฎการสร้างเด็ค",
+          "body": "※การ์ดสำหรับคำอธิบายใบนี้ไม่สามารถลงทะเบียนในเด็คได้\n\n【กฎการสร้างเด็ค】\nการ์ด「โอชิ โฮโลเมม」และการ์ดในเมนเด็ค สามารถใช้ได้เฉพาะการ์ดที่มีหมายเลขการ์ดเดียวกันกับการ์ดที่บรรจุอยู่ในสินค้าด้านล่างเท่านั้น\n\nบูสเตอร์แพ็ก Diva Fever\nบูสเตอร์แพ็ก Bouncer Bound\nไลฟ์สตาร์ทเด็ค ชิรากามิ ฟุบุกิ\nไลฟ์สตาร์ทเด็ค จูอูฟุเทย ราเด็ง\nไลฟ์สตาร์ทเด็ค ซากุระ มิโกะ\nไลฟ์สตาร์ทเด็ค โฮชิมาชิ สุยเซย\nไลฟ์สตาร์ทเด็ค โมริ คาลลิโอเป\nไลฟ์สตาร์ทเด็ค โอโซระ สุบารุ\n\n\n【ตัวอย่างการ์ดที่สามารถใช้ได้】\nhBP01-104〈พีซีธรรมดา〉\nเนื่องจากบรรจุอยู่ใน『ไลฟ์สตาร์ทเด็ค ชิรากามิ ฟุบุกิ』จึงสามารถใช้〈พีซีธรรมดา〉ที่เคยบรรจุในอดีตได้ด้วย\nhBP03-025〈ซากุระ มิโกะ〉\nเนื่องจากบรรจุอยู่ใน『บูสเตอร์แพ็ก Diva Fever』จึงสามารถใช้ hBP03-025〈ซากุระ มิโกะ〉 ที่บรรจุอยู่ใน『บูสเตอร์แพ็ก Elite Spark』ได้ด้วย\nhSD01-016〈ฮารุซากิ โนโดกะ〉\nไม่สามารถใช้ได้ เนื่องจากไม่ได้บรรจุอยู่ในสินค้าที่กำหนด"
+        }
+      },
+      "key": "sele08_teaching",
+      "official_ids": [
+        "2459"
+      ],
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-07-28",
+      "ended_on": "2026-08-19"
+    },
+    {
+      "image_key": "selehGS26/selehGS26_teaching",
+      "source_image_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/selehGS26/selehGS26_teaching.png",
+      "card_sets": [
+        "【使用可能カード】hGS 2026 大阪 セレクションロード"
+      ],
+      "event_names": {
+        "ja": "hGS 2026 大阪 セレクションロード",
+        "en": "hGS 2026 Osaka Selection Road",
+        "tc": "hGS 2026 大阪 Selection Road",
+        "id": "hGS 2026 Osaka Selection Road",
+        "ko": "hGS 2026 오사카 셀렉션 로드",
+        "th": "hGS 2026 Osaka Selection Road",
+        "es": "hGS 2026 Osaka Selection Road"
+      },
+      "translations": {
+        "ja": {
+          "name": "デッキ構築ルール",
+          "body": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック エンチャントレガリア\nブースターパック アヤカシヴァーミリオン\nブースターパック ディーヴァフィーバー\nブースターパック バウンサーバウンド\nエクストラブースター サマー・ホログラム\nスタートデッキ FLOW GLOW 推し 輪堂千速\nスタートデッキ FLOW GLOW 推し 虎金妃笑虎\nスタートデッキ 推し Advent\nスタートデッキ 推し Justice\nライブスタートデッキ 白上フブキ\nライブスタートデッキ 儒烏風亭らでん\nライブスタートデッキ さくらみこ\nライブスタートデッキ 星街すいせい\nライブスタートデッキ 森カリオペ\nライブスタートデッキ 大空スバル"
+        },
+        "en": {
+          "name": "Deck Construction Rules",
+          "body": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Enchant Regalia\nBooster Pack Ayakashi Vermillion\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nStart Deck FLOW GLOW Oshi Rindo Chihaya\nStart Deck FLOW GLOW Oshi Koganei Niko\nStart Deck Oshi Advent\nStart Deck Oshi Justice\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru"
+        },
+        "es": {
+          "name": "Reglas de construcción de mazo",
+          "body": "※Esta carta explicativa no puede registrarse en el mazo.\n\n【Reglas de construcción de mazo】\nPara la carta de Oshi Holomem y las cartas del mazo principal, solo pueden usarse cartas con el mismo número de carta que las incluidas en los productos indicados a continuación.\n\nBooster Pack Enchant Regalia\nBooster Pack Ayakashi Vermillion\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nStart Deck FLOW GLOW Oshi Rindō Chihaya\nStart Deck FLOW GLOW Oshi Koganei Niko\nStart Deck Oshi Advent\nStart Deck Oshi Justice\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru"
+        },
+        "id": {
+          "name": "Aturan Penyusunan Deck",
+          "body": "※Kartu penjelasan ini tidak dapat didaftarkan ke dalam deck.\n\n【Aturan Penyusunan Deck】\nUntuk Kartu Oshi Holomem dan kartu di Main Deck, hanya kartu dengan nomor kartu yang sama dengan kartu dari produk di bawah ini yang dapat digunakan.\n\nBooster Pack Enchant Regalia\nBooster Pack Ayakashi Vermillion\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nStart Deck FLOW GLOW Oshi Rindo Chihaya\nStart Deck FLOW GLOW Oshi Koganei Niko\nStart Deck Oshi Advent\nStart Deck Oshi Justice\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru"
+        },
+        "ko": {
+          "name": "덱 구축 룰",
+          "body": "※이 설명용 카드는 덱에 등록할 수 없습니다.\n\n【덱 구축 룰】\n「오시 홀로멘 카드」와 메인 덱의 카드는 아래 상품에 수록된 카드와 카드 넘버가 같은 카드만 사용할 수 있습니다.\n\n부스터 팩 인챈트 레갈리아\n부스터 팩 아야카시 버밀리온\n부스터 팩 디바 피버\n부스터 팩 바운서 바운드\n엑스트라 부스터 서머 홀로그램\n스타트 덱 FLOW GLOW 오시 린도 치하야\n스타트 덱 FLOW GLOW 오시 코가네이 니코\n스타트 덱 오시 Advent\n스타트 덱 오시 Justice\n라이브 스타트 덱 시라카미 후부키\n라이브 스타트 덱 쥬우후우테이 라덴\n라이브 스타트 덱 사쿠라 미코\n라이브 스타트 덱 호시마치 스이세이\n라이브 스타트 덱 모리 칼리오페\n라이브 스타트 덱 오오조라 스바루"
+        },
+        "tc": {
+          "name": "牌組構築規則",
+          "body": "※本說明用卡片無法登錄至牌組。\n\n【牌組構築規則】\n「推しHolo成員卡」與主牌組的卡片，僅可使用與下列商品收錄卡片相同卡片編號的卡片。\n\n補充包 Enchant Regalia\n補充包 Ayakashi Vermillion\n補充包 Diva Fever\n補充包 Bouncer Bound\n額外補充包 Summer Hologram\n起始牌組 FLOW GLOW 推し 輪堂千速\n起始牌組 FLOW GLOW 推し 虎金妃笑虎\n起始牌組 推し Advent\n起始牌組 推し Justice\nLive起始牌組 白上吹雪\nLive起始牌組 儒烏風亭らでん\nLive起始牌組 櫻巫女\nLive起始牌組 星街彗星\nLive起始牌組 森美聲\nLive起始牌組 大空昴"
+        },
+        "th": {
+          "name": "กฎการสร้างเด็ค",
+          "body": "※การ์ดสำหรับคำอธิบายใบนี้ไม่สามารถลงทะเบียนในเด็คได้\n\n【กฎการสร้างเด็ค】\nการ์ด「โอชิ โฮโลเมม」และการ์ดในเมนเด็ค สามารถใช้ได้เฉพาะการ์ดที่มีหมายเลขการ์ดเดียวกันกับการ์ดที่บรรจุอยู่ในสินค้าด้านล่างเท่านั้น\n\nบูสเตอร์แพ็ก Enchant Regalia\nบูสเตอร์แพ็ก Ayakashi Vermillion\nบูสเตอร์แพ็ก Diva Fever\nบูสเตอร์แพ็ก Bouncer Bound\nเอ็กซ์ตร้าบูสเตอร์ Summer Hologram\nสตาร์ทเด็ค FLOW GLOW โอชิ Rindo Chihaya\nสตาร์ทเด็ค FLOW GLOW โอชิ Koganei Niko\nสตาร์ทเด็ค โอชิ Advent\nสตาร์ทเด็ค โอชิ Justice\nไลฟ์สตาร์ทเด็ค ชิรากามิ ฟุบุกิ\nไลฟ์สตาร์ทเด็ค จูอูฟุเทย ราเด็ง\nไลฟ์สตาร์ทเด็ค ซากุระ มิโกะ\nไลฟ์สตาร์ทเด็ค โฮชิมาชิ สุยเซย\nไลฟ์สตาร์ทเด็ค โมริ คาลลิโอเป\nไลฟ์สตาร์ทเด็ค โอโซระ สุบารุ"
+        }
+      },
+      "key": "selehGS26_teaching",
+      "official_ids": [],
+      "first_seen": "2026-08-21",
+      "last_seen": "2026-08-26",
+      "ended_on": "2026-09-13"
+    },
+    {
+      "image_key": "sele09/sele09_teaching",
+      "source_image_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/sele09/sele09_teaching.png",
+      "card_sets": [
+        "【使用可能カード】セレクションカップ"
+      ],
+      "event_names": {
+        "ja": "セレクションカップ",
+        "en": "Selection Cup",
+        "tc": "Selection Cup",
+        "id": "Selection Cup",
+        "ko": "셀렉션 컵",
+        "th": "ซีเลกชันคัพ",
+        "es": "Copa de Selección"
+      },
+      "translations": {
+        "ja": {
+          "name": "デッキ構築ルール",
+          "body": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック バウンサーバウンド\nエクストラブースター サマー・ホログラム\nブースターパック ボリュームヴォルテックス"
+        },
+        "en": {
+          "name": "Deck Construction Rules",
+          "body": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nBooster Pack Volume Vortex"
+        },
+        "es": {
+          "name": "Reglas de construcción de mazo",
+          "body": "※Esta carta explicativa no puede registrarse en el mazo.\n\n【Reglas de construcción de mazo】\nPara la carta de Oshi Holomem y las cartas del mazo principal, solo pueden usarse cartas con el mismo número de carta que las incluidas en los productos indicados a continuación.\n\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nBooster Pack Volume Vortex"
+        },
+        "id": {
+          "name": "Aturan Penyusunan Deck",
+          "body": "※Kartu penjelasan ini tidak dapat didaftarkan ke dalam deck.\n\n【Aturan Penyusunan Deck】\nUntuk Kartu Oshi Holomem dan kartu di Main Deck, hanya kartu dengan nomor kartu yang sama dengan kartu dari produk di bawah ini yang dapat digunakan.\n\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nBooster Pack Volume Vortex"
+        },
+        "ko": {
+          "name": "덱 구축 룰",
+          "body": "※이 설명용 카드는 덱에 등록할 수 없습니다.\n\n【덱 구축 룰】\n「오시 홀로멘 카드」와 메인 덱의 카드는 아래 상품에 수록된 카드와 카드 넘버가 같은 카드만 사용할 수 있습니다.\n\n부스터 팩 바운서 바운드\n엑스트라 부스터 서머 홀로그램\n부스터 팩 볼륨 볼텍스"
+        },
+        "tc": {
+          "name": "牌組構築規則",
+          "body": "※本說明用卡片無法登錄至牌組。\n\n【牌組構築規則】\n「推しHolo成員卡」與主牌組的卡片，僅可使用與下列商品收錄卡片相同卡片編號的卡片。\n\n補充包 Bouncer Bound\n額外補充包 Summer Hologram\n補充包 Volume Vortex"
+        },
+        "th": {
+          "name": "กฎการสร้างเด็ค",
+          "body": "※การ์ดสำหรับคำอธิบายใบนี้ไม่สามารถลงทะเบียนในเด็คได้\n\n【กฎการสร้างเด็ค】\nการ์ด「โอชิ โฮโลเมม」และการ์ดในเมนเด็ค สามารถใช้ได้เฉพาะการ์ดที่มีหมายเลขการ์ดเดียวกันกับการ์ดที่บรรจุอยู่ในสินค้าด้านล่างเท่านั้น\n\nบูสเตอร์แพ็ก Bouncer Bound\nเอ็กซ์ตร้าบูสเตอร์ Summer Hologram\nบูสเตอร์แพ็ก Volume Vortex"
+        }
+      },
+      "key": "sele09_teaching",
+      "official_ids": [],
+      "first_seen": "2026-09-18",
+      "last_seen": "2026-10-24",
+      "ended_on": "2026-11-18"
+    },
+    {
+      "image_key": "sele10/sele10_teaching",
+      "source_image_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/sele10/sele10_teaching.png",
+      "card_sets": [
+        "【使用可能カード】セレクションカップ"
+      ],
+      "event_names": {
+        "ja": "セレクションカップ",
+        "en": "Selection Cup",
+        "tc": "Selection Cup",
+        "id": "Selection Cup",
+        "ko": "셀렉션 컵",
+        "th": "ซีเลกชันคัพ",
+        "es": "Copa de Selección"
+      },
+      "translations": {
+        "ja": {
+          "name": "デッキ構築ルール",
+          "body": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記収録のカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック ボリュームヴォルテックス\nスタートデッキ アソビ★まわり隊！ 推し 百灯キョーコ\nスタートデッキ アソビ★まわり隊！ 推し 熱千めら\nブースターパック グローリー・エコー"
+        },
+        "en": {
+          "name": "Deck Construction Rules",
+          "body": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Volume Vortex\nStart Deck ASOBI★MAWARI-TAI! Oshi Hyakuto Kyoko\nStart Deck ASOBI★MAWARI-TAI! Oshi Achichi Mela\nBooster Pack Glory Echo"
+        },
+        "es": {
+          "name": "Reglas de construcción de mazo",
+          "body": "※Esta carta explicativa no puede registrarse en el mazo.\n\n【Reglas de construcción de mazo】\nPara la carta de Oshi Holomem y las cartas del mazo principal, solo pueden usarse cartas con el mismo número de carta que las incluidas en los productos indicados a continuación.\n\nBooster Pack Volume Vortex\nStart Deck ASOBI★MAWARI-TAI! Oshi Hyakuto Kyoko\nStart Deck ASOBI★MAWARI-TAI! Oshi Achichi Mela\nBooster Pack Glory Echo"
+        },
+        "id": {
+          "name": "Aturan Penyusunan Deck",
+          "body": "※Kartu penjelasan ini tidak dapat didaftarkan ke dalam deck.\n\n【Aturan Penyusunan Deck】\nUntuk Kartu Oshi Holomem dan kartu di Main Deck, hanya kartu dengan nomor kartu yang sama dengan kartu dari produk di bawah ini yang dapat digunakan.\n\nBooster Pack Volume Vortex\nStart Deck ASOBI★MAWARI-TAI! Oshi Hyakuto Kyoko\nStart Deck ASOBI★MAWARI-TAI! Oshi Achichi Mela\nBooster Pack Glory Echo"
+        },
+        "ko": {
+          "name": "덱 구축 룰",
+          "body": "※이 설명용 카드는 덱에 등록할 수 없습니다.\n\n【덱 구축 룰】\n「오시 홀로멘 카드」와 메인 덱의 카드는 아래 상품에 수록된 카드와 카드 넘버가 같은 카드만 사용할 수 있습니다.\n\n부스터 팩 볼륨 볼텍스\n스타트 덱 ASOBI★MAWARI-TAI! 오시 햐쿠토 쿄코\n스타트 덱 ASOBI★MAWARI-TAI! 오시 아치치 메라\n부스터 팩 글로리 에코"
+        },
+        "tc": {
+          "name": "牌組構築規則",
+          "body": "※本說明用卡片無法登錄至牌組。\n\n【牌組構築規則】\n「推しHolo成員卡」與主牌組的卡片，僅可使用與下列商品收錄卡片相同卡片編號的卡片。\n\n補充包 Volume Vortex\n起始牌組 ASOBI★MAWARI-TAI! 推し Hyakuto Kyoko\n起始牌組 ASOBI★MAWARI-TAI! 推し Achichi Mela\n補充包 Glory Echo"
+        },
+        "th": {
+          "name": "กฎการสร้างเด็ค",
+          "body": "※การ์ดสำหรับคำอธิบายใบนี้ไม่สามารถลงทะเบียนในเด็คได้\n\n【กฎการสร้างเด็ค】\nการ์ด「โอชิ โฮโลเมม」และการ์ดในเมนเด็ค สามารถใช้ได้เฉพาะการ์ดที่มีหมายเลขการ์ดเดียวกันกับการ์ดที่บรรจุอยู่ในสินค้าด้านล่างเท่านั้น\n\nบูสเตอร์แพ็ก Volume Vortex\nสตาร์ทเด็ค ASOBI★MAWARI-TAI! โอชิ Hyakuto Kyoko\nสตาร์ทเด็ค ASOBI★MAWARI-TAI! โอชิ Achichi Mela\nบูสเตอร์แพ็ก Glory Echo"
+        }
+      },
+      "key": "sele10_teaching",
+      "official_ids": [
+        "3331"
+      ],
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26"
+    }
+  ]
+}

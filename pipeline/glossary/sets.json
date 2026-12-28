@@ -51,6 +51,16 @@
         "th": "[สินค้าขายในงานอีเวนต์/เฉพาะ hololive production OFFICIAL SHOP] คอลเลกชั่นโฮโลคาอย่างเป็นทางการ -ชุดพีซี-"
       }
     },
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": {
+      "translations": {
+        "en": "[Usable Cards] hGS 2026 Osaka Selection Road",
+        "es": "【Cartas permitidas】hGS 2026 Osaka Selection Road",
+        "id": "【Kartu yang Dapat Digunakan】hGS 2026 Osaka Selection Road",
+        "ko": "【사용 가능 카드】hGS 2026 오사카 셀렉션 로드",
+        "tc": "【可使用卡牌】hGS 2026 大阪 Selection Road",
+        "th": "【การ์ดที่สามารถใช้ได้】hGS 2026 Osaka Selection Road"
+      }
+    },
     "【使用可能カード】セレクションカップ": {
       "translations": {
         "en": "[Usable Cards] Selection Cup",

@@ -2,6 +2,30 @@
   "locale": "en",
   "corrections": [
     {
+      "kind": "ability_text",
+      "source": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック エンチャントレガリア\nブースターパック アヤカシヴァーミリオン\nブースターパック ディーヴァフィーバー\nブースターパック バウンサーバウンド\nエクストラブースター サマー・ホログラム\nスタートデッキ FLOW GLOW 推し 輪堂千速\nスタートデッキ FLOW GLOW 推し 虎金妃笑虎\nスタートデッキ 推し Advent\nスタートデッキ 推し Justice\nライブスタートデッキ 白上フブキ\nライブスタートデッキ 儒烏風亭らでん\nライブスタートデッキ さくらみこ\nライブスタートデッキ 星街すいせい\nライブスタートデッキ 森カリオペ\nライブスタートデッキ 大空スバル",
+      "value": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Enchant Regalia\nBooster Pack Ayakashi Vermillion\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nStart Deck FLOW GLOW Oshi Rindo Chihaya\nStart Deck FLOW GLOW Oshi Koganei Niko\nStart Deck Oshi Advent\nStart Deck Oshi Justice\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru",
+      "note": "hGS 2026 Osaka Selection Road: names per glossary, one wording across notices."
+    },
+    {
+      "kind": "ability_text",
+      "source": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック ディーヴァフィーバー\nブースターパック バウンサーバウンド\nライブスタートデッキ 白上フブキ\nライブスタートデッキ 儒烏風亭らでん\nライブスタートデッキ さくらみこ\nライブスタートデッキ 星街すいせい\nライブスタートデッキ 森カリオペ\nライブスタートデッキ 大空スバル\n\n\n【使用できるカードの例】\nhBP01-104〈ふつうのパソコン〉\n『ライブスタートデッキ 白上フブキ』に収録しているので過去に収録した〈ふつうのパソコン〉も使用することができます。\nhBP03-025〈さくらみこ〉\n『ブースターパック ディーヴァフィーバー』に収録しているので『ブースターパック エリートスパーク』に収録のhBP03-025〈さくらみこ〉も使用することができます。\nhSD01-016〈春先のどか〉\n対象の商品に収録していないので使用することはできません。",
+      "value": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Diva Fever\nBooster Pack Bouncer Bound\nLive Start Deck Shirakami Fubuki\nLive Start Deck Juufuutei Raden\nLive Start Deck Sakura Miko\nLive Start Deck Hoshimachi Suisei\nLive Start Deck Mori Calliope\nLive Start Deck Oozora Subaru\n\n\n[Examples of cards you can use]\nhBP01-104〈Regular PC〉\nBecause it is included in \"Live Start Deck Shirakami Fubuki\", earlier printings of 〈Regular PC〉 can also be used.\nhBP03-025〈Sakura Miko〉\nBecause it is included in \"Booster Pack Diva Fever\", hBP03-025〈Sakura Miko〉 from \"Booster Pack Elite Spark\" can also be used.\nhSD01-016〈Harukawa Nodoka〉\nIt is not included in any of the products listed, so it cannot be used.",
+      "note": "Selection Cup, July 2026: product and character names were left in Japanese."
+    },
+    {
+      "kind": "ability_text",
+      "source": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記に収録するカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック バウンサーバウンド\nエクストラブースター サマー・ホログラム\nブースターパック ボリュームヴォルテックス",
+      "value": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Bouncer Bound\nExtra Booster Summer Hologram\nBooster Pack Volume Vortex",
+      "note": "Selection Cup, September 2026: one wording across notices."
+    },
+    {
+      "kind": "ability_text",
+      "source": "※本説明用カードはデッキ登録できません。\n\n【デッキ構築ルール】\n「推しホロメンカード」とメインデッキのカードは下記収録のカードと同じカードナンバーのカードのみ使用できます。\n\nブースターパック ボリュームヴォルテックス\nスタートデッキ アソビ★まわり隊！ 推し 百灯キョーコ\nスタートデッキ アソビ★まわり隊！ 推し 熱千めら\nブースターパック グローリー・エコー",
+      "value": "*This explanatory card cannot be registered in a deck.\n\n[Deck Construction Rules]\nFor your Oshi Holomem card and Main Deck cards, you may only use cards with the same card number as cards included in the products listed below.\n\nBooster Pack Volume Vortex\nStart Deck ASOBI★MAWARI-TAI! Oshi Hyakuto Kyoko\nStart Deck ASOBI★MAWARI-TAI! Oshi Achichi Mela\nBooster Pack Glory Echo",
+      "note": "Selection Cup, December 2026: names not in the glossary use the official romanisation (Hyakuto Kyoko, Achichi Mela, ASOBI★MAWARI-TAI!, Volume Vortex)."
+    },
+    {
       "kind": "keyword_effect",
       "source": "[コラボポジション限定]相手のターンで、自分のホロメンがダウンした時、自分のライフが相手以下なら、自分のアーカイブのカード名に「パソコン」を含むアイテム1枚を手札に戻せる。",
       "value": "[Collab Position only] When your holomem is Downed during your opponent's turn, if your Life is less than or equal to your opponent's, you may return 1 Item with \"PC\" in its card name from your Archive to your hand.",

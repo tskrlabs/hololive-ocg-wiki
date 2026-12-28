@@ -190,9 +190,22 @@ write fails at backup time rather than at the restore nobody rehearsed.
 To restore, put a snapshot back at `locales/translation-cache.json`. `holo-data status`
 will then report the entry counts, which is the check that it worked.
 
+## `notices/` is the record of official event rules
+
+The official card list also carries rules notices, and removes each one when its event ends.
+`pipeline/notices/archive.json` keeps them all. `build` maintains it; **commit it with the
+card update**, because nothing can rebuild it. See
+[ADR 0015](../docs/adr/0015-event-rules-archive.md).
+
+- A notice is marked ended only when `scrape` read the whole official list.
+- Correct a translation in `corrections/` (kind `ability_text`), not in the archive. The next
+  `build` carries it across, for ended notices too.
+- An entry with no card number that is not a known notice is left out, listed, and written to
+  `build/set-aside.json` for review. An entry *with* a number still stops the build.
+
 ## Working state
 
-Everything else under `pipeline/` except `corrections/` is gitignored working state,
+Everything else under `pipeline/` except `corrections/` and `notices/` is gitignored working state,
 genuinely reproducible by re-running:
 
 ```

@@ -10,7 +10,8 @@ Outputs, all committed to git:
 
     json-schema/card.schema.json            the canonical card collection
     json-schema/localized-card.schema.json  the API response shape
-    dist/card.d.ts                          TypeScript types
+    json-schema/{notice,past-notice}.schema.json   rules notices, current and ended
+    dist/{card,…}.d.ts                      TypeScript types, one file per schema
     dist/enums.ts                           runtime enum arrays for filter UIs
 
 Committing generated output is a deliberate trade (see docs/adr/0001): it means a
@@ -51,6 +52,8 @@ from holo_schema import (
     YELL_CARD_TYPES,
     CardCollection,
     LocalizedCard,
+    NoticeCollection,
+    PastNoticeCollection,
 )
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +64,8 @@ DIST_DIR = PACKAGE_ROOT / "dist"
 MODELS: list[tuple[type[BaseModel], str]] = [
     (CardCollection, "card"),
     (LocalizedCard, "localized-card"),
+    (NoticeCollection, "notice"),
+    (PastNoticeCollection, "past-notice"),
 ]
 
 JSTT_VERSION = "15.0.4"
@@ -297,6 +302,10 @@ def collect_outputs() -> dict[Path, str]:
             "  LocalizedOshiSkill,",
             "  LocalizedOshiStageSkill,",
             "} from './localized-card.d.ts';",
+            "",
+            "// Rules notices: not cards, served by /api/notices and /api/notices/past.",
+            "export type { Notice, NoticeCollection, NoticeTranslation } from './notice.d.ts';",
+            "export type { ArchivedNotice, PastNoticeCollection } from './past-notice.d.ts';",
             "",
             "// Enum types and their runtime values.",
             "export * from './enums.ts';",

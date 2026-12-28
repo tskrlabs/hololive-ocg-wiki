@@ -31,7 +31,7 @@ from typing import Callable
 import requests
 
 from . import paths
-from .build import load as load_build, load_notices
+from .build import load as load_build, load_notices, load_past_notices
 
 
 @dataclass
@@ -81,6 +81,11 @@ def check_coverage() -> CoverageReport:
             report.missing_png.append(entry.image_key)
         if not paths.webp_path_for_key(entry.image_key).exists():
             report.missing_webp.append(entry.image_key)
+
+    # Ended notices are referenced, so their images are not orphans. They are not *missing*
+    # either when absent here: the site has removed them and the bucket keeps them, which
+    # `publish` checks.
+    expected.update(notice.image_key for notice in load_past_notices())
 
     if paths.WEBP_DIR.exists():
         for path in paths.WEBP_DIR.rglob("*.webp"):

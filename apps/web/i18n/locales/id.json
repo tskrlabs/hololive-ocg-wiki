@@ -481,6 +481,7 @@
     "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[Eksklusif hololive production OFFICIAL SHOP] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
     "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Produk Eksklusif Merchandise Event] Set Starter Deck-2025 Holo Summer Paradise ver.",
     "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Merchandise Event/Produk Eksklusif hololive production OFFICIAL SHOP] Koleksi HoloCa Resmi -Set PC-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【Kartu yang Dapat Digunakan】hGS 2026 Osaka Selection Road",
     "【使用可能カード】セレクションカップ": "【Kartu yang Dapat Digunakan】Selection Cup",
     "オフィシャルホロカコレクション-2025ライブセット-": "Koleksi HoloKa Resmi -Set Live 2025-",
     "スタートエールセット": "Set Yell Starter",
@@ -657,5 +658,23 @@
       "changed": "Diubah",
       "fixed": "Diperbaiki"
     }
+  },
+  "eventRules": {
+    "title": "Aturan Event",
+    "description": "Aturan penyusunan deck untuk event resmi Hololive OCG, yang sekarang dan yang sudah lewat.",
+    "current": "Saat ini",
+    "past": "Sebelumnya",
+    "none": "Saat ini tidak ada aturan event di daftar kartu resmi.",
+    "nonePast": "Belum ada aturan event sebelumnya.",
+    "ended": "Berakhir",
+    "original": "Teks asli bahasa Jepang",
+    "translation": "Terjemahan",
+    "unofficial": "Terjemahan ini tidak resmi. Teks bahasa Jepang adalah aturan yang berlaku.",
+    "untranslated": "Belum diterjemahkan. Ini teks asli bahasa Jepang.",
+    "seen": "Terlihat di daftar kartu resmi: {dates}",
+    "datesNote": "Tanggal menunjukkan kapan wiki ini melihat aturan di daftar kartu resmi, bukan tanggal event.",
+    "show": "Tampilkan aturan",
+    "all": "Semua aturan event",
+    "error": "Aturan event tidak dapat dimuat."
   }
 }
