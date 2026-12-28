@@ -75,29 +75,41 @@ artifacts.get("/status", (c) =>
 );
 
 /**
- * `/api/notices` — the non-card entries the official site publishes into its card list.
+ * A list of rules notices, or an empty one when the artifact is absent.
  *
- * Currently one: a Selection Cup format-legality notice stating which products are legal
- * and how card-number matching works across reprints. It is the legend for the
- * `card_sets` value the same update added to ~660 cards.
+ * Empty rather than a 404: "no notices published" and "no notices exist" are the same
+ * answer to a caller, and a site that renders a notices section should not have to treat a
+ * 404 as success.
  *
  * Served from R2 rather than D1 for the `filter-options` reason (ADR 0004): a handful of
- * records, the same answer for every user until the next pipeline run, nothing that
- * needs an index. Keeping them out of `cards` also avoids dropping `NOT NULL` from
- * `card_number` and `rarity_code` on a populated table — see `holo_schema.notice`.
- *
- * Absent artifact returns an empty collection rather than a 404: "no notices published"
- * and "no notices exist" are the same answer to a caller, and a site that renders a
- * notices section should not have to treat a 404 as success.
+ * records, the same answer for every user until the next pipeline run, nothing that needs
+ * an index. Keeping them out of `cards` also avoids dropping `NOT NULL` from `card_number`
+ * and `rarity_code` on a populated table — see `holo_schema.notice`.
  */
-artifacts.get("/notices", async (c) => {
-  const object = await c.env.ARTIFACTS.get("notices.json");
-  if (!object) {
-    c.header("Cache-Control", `public, max-age=${NOTICES_TTL}`);
-    return c.json({ generated_at: null, schema_version: 1, notices: [] });
-  }
-
+async function noticeList(c: Context<{ Bindings: Env }>, key: string): Promise<Response> {
+  const object = await c.env.ARTIFACTS.get(key);
   c.header("Cache-Control", `public, max-age=${NOTICES_TTL}`);
+  if (!object) return c.json({ generated_at: null, schema_version: 1, notices: [] });
+
   c.header("Content-Type", "application/json; charset=utf-8");
   return c.body(object.body);
-});
+}
+
+/**
+ * `/api/notices` — rules notices that are on the official card list **now**.
+ *
+ * ⚠️ **The length of `notices` is a contract.** An external count adds it to
+ * `/api/status`'s `counts.total` and compares the sum with the official list, so it must
+ * hold one entry per official entry and never an ended notice. Those are at
+ * `/api/notices/past`. Pinned by `tests/notices.test.ts`.
+ */
+artifacts.get("/notices", (c) => noticeList(c, "notices.json"));
+
+/**
+ * `/api/notices/past` — notices the official site has removed (ADR 0015).
+ *
+ * A separate object as well as a separate path. `/api/notices` streams its object without
+ * reading it, so an ended notice inside `notices.json` would reach every caller, whichever
+ * version of this Worker was deployed.
+ */
+artifacts.get("/notices/past", (c) => noticeList(c, "past-notices.json"));
