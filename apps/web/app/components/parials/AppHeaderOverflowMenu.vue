@@ -22,7 +22,7 @@
  * — re-adding one for a monetisation ask would reverse that on the surface D21 was about.
  * It is last, under the separator, so it reads as an aside rather than an interruption.
  */
-import { Database, Ellipsis, Heart, Info, Sparkles } from "lucide-vue-next";
+import { Database, Ellipsis, Heart, Info, ScrollText, Sparkles } from "lucide-vue-next";
 
 const localePath = useLocalePath();
 
@@ -50,6 +50,13 @@ const discordInviteUrl = computed(() => info.value?.["discord-invite-url"] ?? ""
     </DropdownMenuTrigger>
 
     <DropdownMenuContent align="end">
+      <!-- First: the only item here a player needs before building a deck. -->
+      <DropdownMenuItem as-child>
+        <NuxtLink :to="localePath('/event-rules')">
+          <ScrollText aria-hidden="true" /> {{ $t("eventRules.title") }}
+        </NuxtLink>
+      </DropdownMenuItem>
+
       <!--
         `localePath`, not a bare `/status`. `strategy: "prefix"` gives every locale its own
         prefixed route, so the unprefixed path this used to carry is not a route in any
