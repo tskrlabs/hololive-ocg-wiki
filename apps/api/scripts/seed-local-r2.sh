@@ -10,6 +10,7 @@
 #   filter-options/{locale}.json   fixtures/artifacts/ — generated from the 34 cards
 #   status.json                    fixtures/artifacts/ — a synthesised seeder report
 #   info.json                      content/ — the real committed editorial copy
+#   notices.json, past-notices.json   split from pipeline/notices/archive.json, committed
 #
 # **Everything uploaded here is committed**, so this needs `wrangler` and nothing else.
 # It used to generate the artifacts on the fly with Python, which put `uv sync`, a venv
@@ -37,4 +38,13 @@ done
 npx wrangler r2 object put "$BUCKET/status.json" --local --file="$ARTIFACTS/status.json" >/dev/null
 npx wrangler r2 object put "$BUCKET/info.json" --local --file=../../content/info.json >/dev/null
 
-echo "✓ local R2 seeded — 7 filter-options, info.json, status.json"
+# Split here rather than committed as two more fixtures: the archive changes on every card
+# update, and a derived copy would be one more generated file to go stale each time.
+NOTICES_DIR="$(mktemp -d -t holo-notices)"
+node scripts/split-notices.mjs ../../pipeline/notices/archive.json "$NOTICES_DIR"
+for file in notices.json past-notices.json; do
+  npx wrangler r2 object put "$BUCKET/$file" --local --file="$NOTICES_DIR/$file" >/dev/null
+done
+rm -rf "$NOTICES_DIR"
+
+echo "✓ local R2 seeded — 7 filter-options, info.json, status.json, 2 notice lists"

@@ -30,5 +30,9 @@ export type {
   LocalizedOshiStageSkill,
 } from './localized-card.d.ts';
 
+// Rules notices: not cards, served by /api/notices and /api/notices/past.
+export type { Notice, NoticeCollection, NoticeTranslation } from './notice.d.ts';
+export type { ArchivedNotice, PastNoticeCollection } from './past-notice.d.ts';
+
 // Enum types and their runtime values.
 export * from './enums.ts';

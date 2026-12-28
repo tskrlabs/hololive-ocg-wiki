@@ -252,6 +252,7 @@ check "status before publish"      404 "/api/status"
 # published" and "no notices exist" are the same answer to a caller, and a site
 # rendering a notices section should not have to treat a 404 as success.
 check "notices before publish"     200 "/api/notices" "d['notices'] == []"
+check "past notices before publish" 200 "/api/notices/past" "d['notices'] == []"
 
 # `content/info.json` is the real committed artifact, not a stand-in — the same bytes
 # `holo-data publish` uploads. `status.json` has no committed copy (it is written by
@@ -293,6 +294,11 @@ printf '{"generated_at":"2026-07-28T00:00:00Z","schema_version":1,"notices":[{"i
 npx wrangler r2 object put "hololive-ocg-wiki-artifacts/notices.json" \
   --local --file="$NOTICES_FILE" >/dev/null
 rm -f "$NOTICES_FILE"
+PAST_FILE="$(mktemp -t holo-past-notices).json"
+printf '{"generated_at":"2026-07-28T00:00:00Z","schema_version":1,"notices":[{"key":"ended_teaching","official_ids":["2001"],"first_seen":"2026-01-01","last_seen":"2026-02-01","ended_on":"2026-02-08","image_key":"sele07/ended_teaching","source_image_url":"https://example.invalid/ended_teaching.png","card_sets":["【使用可能カード】セレクションカップ"],"translations":{"ja":{"name":"デッキ構築ルール","body":"※終了"}}}]}' >"$PAST_FILE"
+npx wrangler r2 object put "hololive-ocg-wiki-artifacts/past-notices.json" \
+  --local --file="$PAST_FILE" >/dev/null
+rm -f "$PAST_FILE"
 
 check "notices served from R2"     200 "/api/notices" \
   "len(d['notices']) == 1 and d['notices'][0]['id'] == '2459'"
@@ -300,6 +306,14 @@ check "a notice has no card_number" 200 "/api/notices" \
   "'card_number' not in d['notices'][0] and 'rarity_code' not in d['notices'][0]"
 check "a notice carries its rule"  200 "/api/notices" \
   "'デッキ登録できません' in d['notices'][0]['translations']['ja']['body']"
+# An external count depends on `notices` holding only what the official list holds now.
+check "ended notices stay out of notices" 200 "/api/notices" \
+  "len(d['notices']) == 1 and not any('ended_on' in n for n in d['notices'])"
+check "ended notices served separately" 200 "/api/notices/past" \
+  "[n['key'] for n in d['notices']] == ['ended_teaching']"
+check "a notice is not a card"     404 "/api/cards/2459"
+check "a notice is not in search"  200 "/api/cards/search?q=デッキ構築ルール" \
+  "not any(c['id'] == '2459' for c in d['cards'])"
 
 echo ""
 echo "caching"
@@ -327,6 +341,7 @@ done <<'PATHS'
 /api/info 3600
 /api/filter-options?locale=en 86400
 /api/notices 86400
+/api/notices/past 86400
 PATHS
 
 echo ""

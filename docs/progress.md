@@ -4,6 +4,11 @@
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
 origin (D2), against **3,337 cards** in D1 and images on R2.
 
+🚧 **v2.5.0: event rules** (built 2026-12-28, not deployed) — an "Event rules" page and a
+box above the results, over a committed archive of the official rules notices (#103,
+[ADR 0015](adr/0015-event-rules-archive.md)). Three notices the official site had removed
+were recovered, each verified against the source hash in the translation cache.
+
 ✅ **The 3,337-card set is live** (2026-12-26) — 19 hPR promos, no new card numbers, a new
 rules notice, and the official list **put Selection Cup back on 649 existing cards**. See the
 run below; it changed no code.

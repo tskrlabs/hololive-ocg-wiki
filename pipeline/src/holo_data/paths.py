@@ -4,7 +4,8 @@ v1's scripts hardcoded `./data/...` relative to the current directory, so they o
 correctly from the pipeline folder. Paths are resolved from the package location here
 instead, so `holo-data` works from anywhere.
 
-Everything under `PIPELINE_ROOT` except `corrections/` is working state: gitignored,
+Everything under `PIPELINE_ROOT` except `corrections/`, `glossary/` and `notices/` is
+working state: gitignored,
 reproducible by re-running, and never published. Per D1 the published artifacts live in
 R2, not git.
 """
@@ -44,6 +45,10 @@ WEBP_DIR = IMAGES_DIR / "webp"
 
 # Manual translation corrections. Committed — this is source, not working state.
 CORRECTIONS_DIR = _env_path("HOLO_CORRECTIONS_DIR", PIPELINE_ROOT / "corrections")
+
+# The kept record of every rules notice. Committed: the official site removes a notice when
+# its event ends, so nothing else could rebuild this (ADR 0015).
+NOTICES_DIR = _env_path("HOLO_NOTICES_DIR", PIPELINE_ROOT / "notices")
 
 # Build output: the canonical cards.json that Phase 2 publishes and Phase 3 seeds.
 BUILD_DIR = _env_path("HOLO_BUILD_DIR", PIPELINE_ROOT / "build")
@@ -87,6 +92,11 @@ def structured_file() -> Path:
     return DATA_DIR / SOURCE_SUBDIR / "cards_structured.json"
 
 
+def scrape_report_file() -> Path:
+    """Whether the last `scrape` read the whole official list. See `scrape/report.py`."""
+    return DATA_DIR / SOURCE_SUBDIR / "scrape_report.json"
+
+
 def i18n_file() -> Path:
     return DATA_DIR / SOURCE_SUBDIR / "cards_i18n.json"
 
@@ -118,6 +128,21 @@ def notices_json() -> Path:
     the populated production database. See `holo_schema.notice`.
     """
     return BUILD_DIR / "notices.json"
+
+
+def past_notices_json() -> Path:
+    """Ended notices. Its own artifact, so `notices.json` can stay "on the list now"."""
+    return BUILD_DIR / "past-notices.json"
+
+
+def set_aside_json() -> Path:
+    """Entries `build` could not classify, for review. Local only; never published."""
+    return BUILD_DIR / "set-aside.json"
+
+
+def notice_archive_json() -> Path:
+    """The committed archive that both notice artifacts are written from."""
+    return NOTICES_DIR / "archive.json"
 
 
 FILTER_OPTIONS_PREFIX = "filter-options"

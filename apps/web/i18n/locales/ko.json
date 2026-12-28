@@ -481,6 +481,7 @@
     "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[hololive production OFFICIAL SHOP 한정] hololive OFFICIAL CARD GAME 1주년 기념 세트",
     "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[이벤트 굿즈 한정 상품] 스타트 덱 세트-2025 홀로여름파라다이스ver.",
     "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[이벤트 굿즈/hololive production OFFICIAL SHOP 한정 상품] 오피셜 홀로카 컬렉션 -PC세트-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【사용 가능 카드】hGS 2026 오사카 셀렉션 로드",
     "【使用可能カード】セレクションカップ": "【사용 가능 카드】셀렉션 컵",
     "オフィシャルホロカコレクション-2025ライブセット-": "오피셜 홀로카 컬렉션 -2025 라이브 세트-",
     "スタートエールセット": "스타트 옐 세트",
@@ -657,5 +658,23 @@
       "changed": "변경",
       "fixed": "수정"
     }
+  },
+  "eventRules": {
+    "title": "이벤트 룰",
+    "description": "Hololive OCG 공식 이벤트의 덱 구축 룰. 현재와 지난 이벤트를 볼 수 있습니다.",
+    "current": "현재 룰",
+    "past": "지난 룰",
+    "none": "현재 공식 카드 리스트에 이벤트 룰이 없습니다.",
+    "nonePast": "아직 지난 이벤트 룰이 없습니다.",
+    "ended": "종료",
+    "original": "일본어 원문",
+    "translation": "번역",
+    "unofficial": "번역은 비공식입니다. 일본어 원문이 정식 룰입니다.",
+    "untranslated": "아직 번역되지 않았습니다. 일본어 원문입니다.",
+    "seen": "공식 카드 리스트에서 확인한 날짜: {dates}",
+    "datesNote": "날짜는 이 위키가 공식 카드 리스트에서 룰을 확인한 날이며, 이벤트 개최일이 아닙니다.",
+    "show": "룰 보기",
+    "all": "모든 이벤트 룰",
+    "error": "이벤트 룰을 불러오지 못했습니다."
   }
 }

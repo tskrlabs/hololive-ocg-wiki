@@ -90,8 +90,12 @@ useHead({
       observes its own width, and #43's rule turns a narrower box into fewer columns
       rather than smaller cards.
     -->
-    <main class="relative min-w-0 grow min-h-0 overflow-hidden">
-      <CardListViewAPI />
+    <main class="relative flex min-w-0 grow min-h-0 flex-col overflow-hidden">
+      <!-- Takes its height out of the list's, which measures itself and follows. -->
+      <NoticeBox />
+      <div class="min-h-0 grow">
+        <CardListViewAPI />
+      </div>
     </main>
 
     <!--

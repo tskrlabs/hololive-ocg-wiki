@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "ArchivedNotice": {
+      "additionalProperties": false,
+      "description": "The kept record of one notice, current or ended (ADR 0015).\n\nIdentity is `image_key` plus the Japanese text. Not the official id, which the site\nreuses, and not the image key alone: were the site to put new rules behind an old\npicture, that would overwrite the old rules, and the archive never deletes.",
+      "properties": {
+        "image_key": {
+          "minLength": 1,
+          "title": "Image Key",
+          "type": "string"
+        },
+        "source_image_url": {
+          "title": "Source Image Url",
+          "type": "string"
+        },
+        "card_sets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Card Sets",
+          "type": "array"
+        },
+        "event_names": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "ja",
+              "en",
+              "tc",
+              "id",
+              "ko",
+              "th",
+              "es"
+            ]
+          },
+          "title": "Event Names",
+          "type": "object"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NoticeTranslation"
+          },
+          "propertyNames": {
+            "enum": [
+              "ja",
+              "en",
+              "tc",
+              "id",
+              "ko",
+              "th",
+              "es"
+            ]
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "official_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Official Ids",
+          "type": "array"
+        },
+        "first_seen": {
+          "format": "date",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "last_seen": {
+          "format": "date",
+          "title": "Last Seen",
+          "type": "string"
+        },
+        "ended_on": {
+          "title": "Ended On",
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_key",
+        "source_image_url",
+        "translations",
+        "key",
+        "first_seen",
+        "last_seen"
+      ],
+      "title": "ArchivedNotice",
+      "type": "object"
+    },
+    "NoticeTranslation": {
+      "additionalProperties": false,
+      "description": "One locale's rendering of a notice.\n\n`body` is the notice's rules text — the same source field a card's `ability_text`\ncomes from, so it translates through the existing cache with no new machinery.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "NoticeTranslation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What `build` writes to `past-notices.json`: ended notices, newest first.",
+  "properties": {
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "notices": {
+      "items": {
+        "$ref": "#/$defs/ArchivedNotice"
+      },
+      "title": "Notices",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at"
+  ],
+  "title": "PastNoticeCollection",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
