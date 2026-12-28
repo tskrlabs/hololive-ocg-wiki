@@ -117,6 +117,8 @@ are curated proper nouns with per-locale spellings and aliases, and a name fixed
 consistent everywhere it appears, including inside rules text. Cards translated before the
 fix need one more line: add the name to `RENAMED` in
 `pipeline/src/holo_data/translate/normalise.py`, and the next card update rewrites them.
+List the old spelling under `former` in the glossary entry, so that searching it still finds
+the card; it is never shown.
 
 Bad *data* — as opposed to bad translation — is worth an issue too. Known anomalies are in
 [`docs/archive/findings.md`](docs/archive/findings.md); check there first, since several

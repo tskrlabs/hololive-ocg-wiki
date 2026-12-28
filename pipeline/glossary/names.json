@@ -99,7 +99,11 @@
         "ko": "Chattino",
         "tc": "Chattino",
         "th": "Chattino"
-      }
+      },
+      "former": [
+        "Raora Pantera"
+      ],
+      "note": "Raora Panthera's mascot: its text names her, so it was found by her former spelling too."
     },
     "Cilus": {
       "translations": {
@@ -2061,6 +2065,9 @@
         "tc": "Raora Panthera",
         "th": "ราโอระ ปันเตรา"
       },
+      "former": [
+        "Raora Pantera"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/raora-panthera/, and the English card list prints Raora Panthera. ko and th transcribe the Japanese."
     },
     "ラプラス・ダークネス": {
@@ -2662,6 +2669,9 @@
         "tc": "春先野花",
         "th": "ฮารุซากิ โนโดกะ"
       },
+      "former": [
+        "Harukawa Nodoka"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/harusaki-nodoka/, and the English card list prints hSD01-016 as Harusaki Nodoka."
     },
     "時の支配者 -Promise-": {
@@ -2802,6 +2812,11 @@
         "tc": "火威青",
         "th": "ฮิโอโดชิ อาโอะ"
       },
+      "former": [
+        "Kasei",
+        "카세이",
+        "คาเซย"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/hiodoshi-ao/, and the English card list prints Hiodoshi Ao. No official spelling outside ja/en."
     },
     "熱千めら": {
@@ -2813,6 +2828,13 @@
         "tc": "熱千梅菈",
         "th": "Achichi Mela"
       },
+      "former": [
+        "Achi Mela",
+        "Mera Acchi",
+        "Hyakusen Mera",
+        "아치 메라",
+        "อัตสึจิ เมระ"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/achichi-mela/ (read あちち めら). No official spelling outside ja/en: es, id and th use the official romanisation, ko transcribes the reading, tc keeps the wiki's own rendering."
     },
     "熱千めらの拍子木": {
@@ -2823,7 +2845,14 @@
         "ko": "아치치 메라의 박자목",
         "tc": "熱千梅菈的拍子木",
         "th": "ไม้เคาะของ Achichi Mela"
-      }
+      },
+      "former": [
+        "Achi Mela's Wooden Clappers",
+        "Claves de madera de Mera Acchi",
+        "Hyakusen Mera no Hyoushigi",
+        "아치 메라의 박자목",
+        "ไม้เคาะของอัตสึจิ เมระ"
+      ]
     },
     "爆発の魔法": {
       "translations": {
@@ -3008,6 +3037,11 @@
         "tc": "百燈京子",
         "th": "Hyakuto Kyoko"
       },
+      "former": [
+        "Hyakutou Kyoko",
+        "Kyoko Hyakutou",
+        "ฮิยาเคียว เคียวโกะ"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/hyakuto-kyoko/ (read ひゃくとう きょーこ). No official spelling outside ja/en: es, id and th use the official romanisation, ko transcribes the reading, tc keeps the wiki's own rendering."
     },
     "百灯キョーコの拡声器": {
@@ -3018,7 +3052,13 @@
         "ko": "햐쿠토 쿄코의 확성기",
         "tc": "百燈京子的擴音器",
         "th": "โทรโข่งของ Hyakuto Kyoko"
-      }
+      },
+      "former": [
+        "Hyakutou Kyoko's Megaphone",
+        "Megáfono de Kyoko Hyakutou",
+        "Pengeras Suara Milik Hyakutou Kyoko",
+        "โทรโข่งของฮิยาเคียว เคียวโกะ"
+      ]
     },
     "百鬼あやめ": {
       "translations": {
@@ -3266,6 +3306,41 @@
         "th": "จะทุบด้วยอาวุธทื่อ!"
       }
     },
+    "鈴鳴つづり": {
+      "translations": {
+        "en": "Suzuna Tsuzuri",
+        "es": "Suzuna Tsuzuri",
+        "id": "Suzuna Tsuzuri",
+        "ko": "스즈나 츠즈리",
+        "tc": "鈴鳴つづり",
+        "th": "Suzuna Tsuzuri"
+      },
+      "former": [
+        "Suzu Nari Tsuzuri",
+        "Suzu Naru Tsuzuri",
+        "Suzunari Tsuzuri",
+        "스즈나리 츠즈리",
+        "ซูซึนาริ สึซึริ"
+      ],
+      "note": "Official: https://hololive.hololivepro.com/en/talents/suzuna-tsuzuri/ (read すずな つづり). No official spelling outside ja/en: es, id and th use the official romanisation, ko transcribes the reading, tc keeps the wiki's own rendering."
+    },
+    "鈴鳴つづりのライフル": {
+      "translations": {
+        "en": "Suzuna Tsuzuri's Rifle",
+        "es": "Rifle de Suzuna Tsuzuri",
+        "id": "Senapan milik Suzuna Tsuzuri",
+        "ko": "스즈나 츠즈리의 라이플",
+        "tc": "鈴鳴つづり的步槍",
+        "th": "ไรเฟิลของ Suzuna Tsuzuri"
+      },
+      "former": [
+        "Suzu Nari Tsuzuri's Rifle",
+        "Rifle de Suzu Naru Tsuzuri",
+        "Senapan milik Suzunari Tsuzuri",
+        "스즈나리 츠즈리의 라이플",
+        "ไรเฟิล ของ ซูซึนาริ สึซึริ"
+      ]
+    },
     "鍛冶ハンマー": {
       "translations": {
         "en": "Forging Hammer",
@@ -3381,6 +3456,9 @@
         "tc": "響咲莉歐娜",
         "th": "Isaki Riona"
       },
+      "former": [
+        "히비사키 리오나"
+      ],
       "note": "Official: https://hololive.hololivepro.com/en/talents/isaki-riona/. 響咲 is read Isaki, not Hibisaki."
     },
     "風真いろは": {

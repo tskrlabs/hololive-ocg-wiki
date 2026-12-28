@@ -136,6 +136,11 @@ display text (`"#0期生"`) — keying on the prefix is what made the tag filter
 They are masked longest-first, and an alias claimed by two characters is rejected outright
 rather than silently resolving to whichever was matched first.
 
+**Former spellings** (`former`, names only) are what cards used to show before a correction.
+`seed` adds them to those cards' search text, so an old name still finds the card. They are
+never displayed, and they are part of `content_hash` for the cards that have one, so an edit
+to the list reaches the database on the next seed.
+
 ## Masking: names are removed, not asked about
 
 `translate` does not ask the model to leave names alone — it takes them out first:

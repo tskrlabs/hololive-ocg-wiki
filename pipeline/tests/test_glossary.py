@@ -352,3 +352,66 @@ class TestOneSpellingPerCharacter:
                         checked += 1
 
         assert checked
+
+
+class TestFormerSpellings:
+    """#106: names a card used to show are searched, and never shown."""
+
+    LOCALES = ("en", "es", "id", "ko", "tc", "th")
+
+    def glossary(self, former, kind="names"):
+        entry = Entry(key="火威青", translations={"en": "Hiodoshi Ao"}, former=former)
+        return Glossary(kind=kind, entries={"火威青": entry})
+
+    def test_they_survive_a_save(self, tmp_path):
+        self.glossary(["Kasei"]).save(tmp_path)
+
+        assert Glossary.load("names", tmp_path).entries["火威青"].former == ["Kasei"]
+
+    def test_nothing_displays_or_masks_them(self):
+        glossary = self.glossary(["Kasei"])
+        maps = i18n_maps({"names": glossary}, "en")
+
+        assert maps == {"names": {"火威青": "Hiodoshi Ao"}}
+        assert [text for text, _ in glossary.mask_table()] == ["火威青"]
+
+    @pytest.mark.parametrize(
+        "former",
+        [["Hiodoshi Ao"], ["火威青"], [""], [" Kasei"], ["Kasei", "Kasei"]],
+    )
+    def test_a_spelling_that_is_current_empty_or_repeated_is_refused(self, former):
+        with pytest.raises(GlossaryError):
+            self.glossary(former).validate()
+
+    def test_only_names_have_them(self):
+        """Set and tag names are not in the search text, so the list would do nothing."""
+        with pytest.raises(GlossaryError, match="only names"):
+            self.glossary(["Kasei"], kind="sets").validate()
+
+    def test_none_is_part_of_another_name(self):
+        """It would bring up that card too, and neither player nor card would say why."""
+        names = Glossary.load("names").entries
+        clashes = [
+            (former, key)
+            for owner, entry in names.items()
+            for former in entry.former
+            for key, other in names.items()
+            if key != owner
+            for shown in (key, *other.translations.values())
+            if former.casefold() in shown.casefold()
+        ]
+
+        assert clashes == []
+
+    def test_no_site_label_carries_one(self):
+        formers = {f for e in Glossary.load("names").entries.values() for f in e.former}
+        glossaries = {kind: Glossary.load(kind) for kind in ("names", "sets", "tags")}
+
+        assert formers
+        for locale in self.LOCALES:
+            labels = [
+                label
+                for labels in i18n_maps(glossaries, locale).values()
+                for label in labels.values()
+            ]
+            assert not [(f, x) for f in formers for x in labels if f in x], locale
