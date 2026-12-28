@@ -32,7 +32,7 @@ short one first would leave `ล์` or `ール` stranded, producing a *fifth* v
 than fixing the four. Longest-first is the same rule `mask_table` uses, for the same
 reason.
 
-## Three kinds of rule, and why they are separate
+## Four kinds of rule, and why they are separate
 
 `RULES` is per-locale literal substitution — one word spelled several ways, where the right
 answer is a constant.
@@ -49,6 +49,12 @@ quotes another card's skill or art name in `「…」`, and the model sometimes 
 Japanese while the same string has a canonical translation one entry away. The fix is to look
 that answer up rather than to hard-code it, so it lives in `substitute_quotes` and takes the
 unit map as an argument.
+
+`RENAMED` is names whose glossary spelling was decided *after* cards printing them had been
+translated (#106). The glossary only acts at translation time, so without this a new
+decision never reaches text already in the cache. It needs the Japanese source as well as
+the translation, because the wrong spellings are unbounded: `〈熱千めら〉` had come back as
+seven different names in English alone. See `rename`.
 
 ## The guard that matters
 
@@ -127,6 +133,24 @@ GLOBAL_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
     ),
 )
 
+#: Names (glossary keys) whose cached translations predate their glossary spelling.
+#:
+#: **A list, not "every name in the glossary", on purpose.** About a thousand `〈…〉` names per
+#: locale are still in Japanese in older rules text. Rewriting those is a decision about
+#: thousands of rows, not a side effect of correcting two characters.
+#:
+#: An entry can stay once applied: the pass finds nothing to change the second time.
+RENAMED: tuple[str, ...] = (
+    "春先のどか",
+    "熱千めら",
+    "熱千めらの拍子木",
+    "百灯キョーコ",
+    "百灯キョーコの拡声器",
+)
+
+#: How a card name is cited in rules text, in the source and in every translation.
+_CITED = re.compile(r"〈([^〈〉]+)〉")
+
 #: The bracket a card reference is written with in the source, and the only correct one.
 QUOTE_OPEN, QUOTE_CLOSE = "「", "」"
 
@@ -145,6 +169,8 @@ class NormaliseReport:
     #: report says which rule fired rather than only that something changed.
     replacements: dict[tuple[str, str], int] = field(default_factory=dict)
     examples: list[tuple[str, str]] = field(default_factory=list)
+    #: Keys that cite a renamed character but could not be rewritten safely.
+    unresolved: list[str] = field(default_factory=list)
 
     @property
     def total_replacements(self) -> int:
@@ -251,6 +277,58 @@ def substitute_quotes(
     return pattern.sub(replace, text), count
 
 
+#: Label a rename reports under.
+RENAME_LABEL = "a renamed character -> the glossary spelling"
+
+
+def rename(
+    source: Any, value: Any, kind: str, names: dict[str, str]
+) -> tuple[Any, int, bool]:
+    """Give one cached translation the glossary spelling of the names its source cites.
+
+    `names` maps the Japanese name to this locale's spelling. A `card_name` unit *is* the
+    name, so it is replaced whole. Anywhere else only what stands inside `〈…〉` changes, and
+    only when that is unambiguous: the source cites one name and nothing else, and the
+    translation has the same number of citations. Otherwise there is no telling which
+    bracket is whose, and a guess would put the wrong character in a card's rules.
+
+    Returns the value, the number of names changed, and whether every citation of a renamed
+    character was settled.
+    """
+    if kind == "card_name":
+        spelling = names.get(source)
+        if spelling is None or spelling == value:
+            return value, 0, True
+        return spelling, 1, True
+
+    if isinstance(source, dict) and isinstance(value, dict):
+        out, total, settled = dict(value), 0, True
+        for name in PROSE_FIELDS:
+            out_field, count, ok = rename(source.get(name), value.get(name), kind, names)
+            if count:
+                out[name] = out_field
+            total += count
+            settled = settled and ok
+        return out, total, settled
+
+    if not isinstance(source, str):
+        return value, 0, True
+
+    cited = _CITED.findall(source)
+    if not any(name in names for name in cited):
+        return value, 0, True
+    if (
+        not isinstance(value, str)
+        or len(set(cited)) != 1
+        or len(_CITED.findall(value)) != len(cited)
+    ):
+        return value, 0, False
+
+    spelling = names[cited[0]]
+    count = sum(found != spelling for found in _CITED.findall(value))
+    return _CITED.sub(lambda _: f"〈{spelling}〉", value), count, True
+
+
 def _normalise_value(
     value: Any, locale: str, quotes: dict[str, str] | None = None
 ) -> tuple[Any, dict[tuple[str, str], int]]:
@@ -296,9 +374,17 @@ def _count(value: Any, needle: str) -> int:
 
 
 def normalise_locale(
-    entries: dict[str, Any], locale: str, quotes: dict[str, str] | None = None
+    entries: dict[str, Any],
+    locale: str,
+    quotes: dict[str, str] | None = None,
+    *,
+    names: dict[str, str] | None = None,
+    sources: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], NormaliseReport]:
     """Rewrite every entry of one locale, returning the new values and a report.
+
+    `names` is this locale's spelling of each `RENAMED` name and `sources` the Japanese
+    behind each cache key. Without both, the rename rule does not run.
 
     Only changed entries appear in the returned mapping, so a caller can write exactly
     those back and leave every other entry's `source` and hash alone.
@@ -320,6 +406,13 @@ def normalise_locale(
             before_counts[phrase] += _count(value, phrase)
 
         new_value, counts = _normalise_value(value, locale, quotes)
+        if names and sources and key in sources:
+            kind = key.split(":", 1)[0]
+            new_value, renamed, settled = rename(sources[key], new_value, kind, names)
+            if renamed:
+                counts = {**counts, (RENAME_LABEL, ""): renamed}
+            if not settled:
+                report.unresolved.append(key)
 
         for phrase in protected:
             after_counts[phrase] += _count(new_value, phrase)

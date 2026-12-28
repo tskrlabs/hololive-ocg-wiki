@@ -2401,7 +2401,7 @@
           "ability_text": "從自己的牌庫抽3張牌。\n\nLIMITED：每回合只能使用1張。"
         },
         "en": {
-          "name": "Harukawa Nodoka",
+          "name": "Harusaki Nodoka",
           "ability_text": "Draw 3 cards from your deck.\n\nLIMITED: You may play only 1 per turn."
         },
         "ko": {
@@ -2409,7 +2409,7 @@
           "ability_text": "자신의 덱을 3장 뽑는다.\n\nLIMITED: 턴에 1장만 사용할 수 있다."
         },
         "id": {
-          "name": "Harukawa Nodoka",
+          "name": "Harusaki Nodoka",
           "ability_text": "Tarik 3 kartu dari deck Anda.\n\nLIMITED: Hanya 1 kartu yang bisa digunakan per turn."
         },
         "th": {
@@ -2417,7 +2417,7 @@
           "ability_text": "จั่วเด็คของคุณ 3 ใบ\n\nLIMITED: ใช้ได้เพียง 1 ใบต่อเทิร์น"
         },
         "es": {
-          "name": "Harukawa Nodoka",
+          "name": "Harusaki Nodoka",
           "ability_text": "Roba 3 cartas de tu mazo.\n\nLIMITED: Solo puedes usar 1 carta por turno."
         }
       }

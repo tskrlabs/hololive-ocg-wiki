@@ -114,7 +114,9 @@ asks for the card number (e.g. `hBP01-028`), the locale, the field, and what it 
 
 **Character and set names are a different file** — `pipeline/glossary/names.json`. Those
 are curated proper nouns with per-locale spellings and aliases, and a name fixed there is
-consistent everywhere it appears, including inside rules text.
+consistent everywhere it appears, including inside rules text. Cards translated before the
+fix need one more line: add the name to `RENAMED` in
+`pipeline/src/holo_data/translate/normalise.py`, and the next card update rewrites them.
 
 Bad *data* — as opposed to bad translation — is worth an issue too. Known anomalies are in
 [`docs/archive/findings.md`](docs/archive/findings.md); check there first, since several

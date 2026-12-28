@@ -18,6 +18,7 @@ import json
 
 import pytest
 
+from holo_data.corrections import load_all as load_corrections
 from holo_data.glossary import (
     Alias,
     Entry,
@@ -293,3 +294,61 @@ class TestI18nMaps:
         maps = i18n_maps(glossaries, "en")
 
         assert maps["names"] == {"白上フブキ": "Shirakami Fubuki", "AZKi": "AZKi"}
+
+
+class TestOneSpellingPerCharacter:
+    """#106: cards, set names and event rules are three files that name the same people.
+
+    `Koganei Niko` was right on the cards while the starter deck was sold as "Tokane
+    Hisatora", because nothing compared the two.
+    """
+
+    LOCALES = ("en", "es", "id", "ko", "tc", "th")
+
+    # Older set labels that spell a character differently from the cards. Not corrected
+    # yet: remove a line when its label is.
+    KNOWN = {
+        ("ライブスタートデッキ 儒烏風亭らでん", "ko"),
+        ("ライブスタートデッキ 儒烏風亭らでん", "tc"),
+        ("ライブスタートデッキ 儒烏風亭らでん", "th"),
+        ("ライブスタートデッキ 大空スバル", "th"),
+        ("ライブスタートデッキ 星街すいせい", "th"),
+        ("ライブスタートデッキ 森カリオペ", "th"),
+    }
+
+    @staticmethod
+    def named_in(text: str, names: Glossary) -> str | None:
+        """The character a product name ends with, or a `〈…〉` citation holds."""
+        found = [n for n in names.entries if text.endswith((f" {n}", f"〈{n}〉"))]
+        return max(found, key=len, default=None)
+
+    def test_a_set_named_after_a_character_spells_them_as_the_cards_do(self):
+        names, sets = Glossary.load("names"), Glossary.load("sets")
+
+        different = {
+            (key, locale)
+            for key, entry in sets.entries.items()
+            if (name := self.named_in(key, names))
+            for locale in self.LOCALES
+            if entry.has(locale)
+            and names.display(name, locale) not in entry.display(locale)
+        }
+
+        assert different == self.KNOWN
+
+    def test_event_rules_spell_characters_as_the_cards_do(self):
+        names = Glossary.load("names")
+        checked = 0
+
+        for locale, corrections in load_corrections().items():
+            for item in corrections.items:
+                if item.kind != "ability_text" or "デッキ構築ルール" not in item.source:
+                    continue
+                source, value = item.source.split("\n"), item.value.split("\n")
+                assert len(source) == len(value)
+                for ja, shown in zip(source, value):
+                    if name := self.named_in(ja, names):
+                        assert names.display(name, locale) in shown, (locale, shown)
+                        checked += 1
+
+        assert checked

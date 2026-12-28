@@ -18,12 +18,15 @@ from __future__ import annotations
 
 import pytest
 
+from holo_data.glossary import Glossary
 from holo_data.translate.normalise import (
     PROTECTED,
+    RENAMED,
     RULES,
     normalise_locale,
     normalise_text,
     remaining,
+    rename,
     substitute_quotes,
 )
 
@@ -403,3 +406,103 @@ class TestTheManualEntryBlindSpot:
         for locale, corrections in C.load_all().items():
             entries = {c.key: c.value for c in corrections.items}
             assert remaining(entries, locale) == {}, locale
+
+
+class TestRename:
+    """#106: a glossary spelling decided after the cards were already translated.
+
+    The model had spelled 熱千めら seven ways in English, so there is no list of wrong
+    strings to replace. The Japanese source says which citation is whose instead, and the
+    risk moves to putting the wrong character into a card's rules.
+    """
+
+    NAMES = {"熱千めら": "Achichi Mela", "百灯キョーコ": "Hyakuto Kyoko"}
+
+    def test_a_card_name_is_replaced_whole(self):
+        assert rename("熱千めら", "Achi Mela", "card_name", self.NAMES) == (
+            "Achichi Mela",
+            1,
+            True,
+        )
+
+    def test_every_citation_changes_whatever_it_was_spelled_as(self):
+        text, count, settled = rename(
+            "〈熱千めら〉と〈熱千めら〉",
+            "〈Nekosei Mera〉 and 〈熱千めら〉",
+            "keyword_effect",
+            self.NAMES,
+        )
+
+        assert text == "〈Achichi Mela〉 and 〈Achichi Mela〉"
+        assert (count, settled) == (2, True)
+
+    def test_text_outside_the_brackets_is_untouched(self):
+        text, _, _ = rename(
+            "〈熱千めら〉のアーツ+20", "Mera: 〈Mera〉 Arts +20", "ability_text", self.NAMES
+        )
+
+        assert text == "Mera: 〈Achichi Mela〉 Arts +20"
+
+    @pytest.mark.parametrize(
+        ("source", "value"),
+        [
+            # Which bracket is whose is not knowable: languages reorder.
+            ("〈熱千めら〉か〈百灯キョーコ〉", "〈Kyoko〉 or 〈Mera〉"),
+            ("〈熱千めら〉か〈大空スバル〉", "〈Oozora Subaru〉 or 〈Mera〉"),
+            # The translation lost or gained a citation.
+            ("〈熱千めら〉", "Mera"),
+            ("〈熱千めら〉", "〈Mera〉 and 〈Mera〉"),
+        ],
+    )
+    def test_an_ambiguous_unit_is_reported_not_guessed(self, source, value):
+        assert rename(source, value, "art_effect", self.NAMES) == (value, 0, False)
+
+    def test_other_names_are_left_alone(self):
+        value = "〈大空スバル〉 gets +20"
+
+        assert rename("〈大空スバル〉は+20", value, "art_effect", self.NAMES) == (
+            value,
+            0,
+            True,
+        )
+
+    def test_qa_changes_only_question_and_answer(self):
+        """`related_cards.raw_html` is source markup, and its Japanese is data."""
+        markup = {"card_number": ["hSD21-001"], "raw_html": "[hSD21-001 ： 熱千めら]"}
+        source = {"question": "〈熱千めら〉は？", "answer": "はい", "related_cards": markup}
+        value = {"question": "〈Mera〉?", "answer": "Yes", "related_cards": markup}
+
+        out, count, settled = rename(source, value, "qa", self.NAMES)
+
+        assert out == {**value, "question": "〈Achichi Mela〉?"}
+        assert (count, settled) == (1, True)
+
+    def test_the_pass_applies_it_reports_leftovers_and_is_idempotent(self):
+        entries = {
+            "card_name:a": "Achi Mela",
+            "art_effect:b": "〈Kyoko〉 or 〈Mera〉",
+            "art_effect:not-in-the-build": "〈Mera〉",
+        }
+        sources = {
+            "card_name:a": "熱千めら",
+            "art_effect:b": "〈熱千めら〉か〈百灯キョーコ〉",
+        }
+
+        changed, report = normalise_locale(
+            entries, "en", names=self.NAMES, sources=sources
+        )
+        again, _ = normalise_locale(
+            {**entries, **changed}, "en", names=self.NAMES, sources=sources
+        )
+
+        assert changed == {"card_name:a": "Achichi Mela"}
+        assert report.unresolved == ["art_effect:b"]
+        assert again == {}
+
+    def test_every_renamed_name_is_decided_in_the_glossary(self):
+        """An undecided name displays as Japanese, so listing one would undo a translation."""
+        entries = Glossary.load("names").entries
+
+        for name in RENAMED:
+            for locale in ("en", "es", "id", "ko", "tc", "th"):
+                assert name in entries and entries[name].has(locale), (name, locale)

@@ -40,7 +40,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 import typer
 from dotenv import load_dotenv
@@ -1569,7 +1569,7 @@ def normalise_cache(
 ) -> None:
     """Apply deterministic fixes to cached translations. Spends nothing.
 
-    Three kinds of defect, none of them a translation *judgement*:
+    Four kinds of defect, none of them a translation *judgement*:
 
     **One word spelled several ways** — #28's `エール`, which came back from the Thai run
     as four different strings, one of them (`เอール`) Thai `เอ` followed by katakana
@@ -1583,6 +1583,10 @@ def normalise_cache(
     **A quoted name left in Japanese** — #27, where the canonical translation is already
     one entry away in the same cache and nothing was looking it up. Needs a build, since
     that is where the source-string-to-unit map comes from; skipped without one.
+
+    **A character whose glossary spelling was decided later** — #106. The glossary acts when
+    a string is translated, so text already in the cache keeps the old spelling. Applies to
+    the names in `normalise.RENAMED`, and needs a build for the same reason.
 
     A re-translation would cost money and would not fix any of them: the model produced
     the inconsistency, and nothing about a second run makes it pick one answer. This is
@@ -1604,16 +1608,19 @@ def normalise_cache(
     # every unit the build contains. Without a build there is no way to know which
     # quoted strings are names, so that rule is skipped rather than guessed at.
     quotes_by_locale: dict[str, dict[str, str]] = {}
+    sources: dict[str, Any] = {}
+    names_glossary = glossary_module.Glossary.load("names")
     collection = build_module.load()
     if collection is None:
         typer.echo(
-            "no build found — the quoted-name rule needs one and will be skipped "
+            "no build found — the quoted-name and rename rules need one and will be skipped "
             "(`holo-data build` to enable it)",
             err=True,
         )
     else:
         cards = collection.model_dump(mode="json", exclude_none=True)["cards"]
         all_units = units_module.collect(cards)
+        sources = {key: unit.value for key, unit in all_units.items()}
         for loc in locales:
             quotes_by_locale[loc] = {
                 unit.value: entry.value
@@ -1639,10 +1646,25 @@ def normalise_cache(
         }
 
         changed, report = normalise_module.normalise_locale(
-            editable, loc, quotes=quotes_by_locale.get(loc)
+            editable,
+            loc,
+            quotes=quotes_by_locale.get(loc),
+            names={
+                name: names_glossary.display(name, loc)
+                for name in normalise_module.RENAMED
+            },
+            sources=sources,
         )
         for line in report.lines():
             typer.echo(line)
+        if report.unresolved:
+            # Reported, not guessed: these cite more than one name, or the translation
+            # lost a bracket, so which one to rewrite is a person's call.
+            typer.echo(
+                f"  ⚠ {loc}: {len(report.unresolved)} entr(ies) cite a renamed character "
+                f"and need a correction by hand: {', '.join(report.unresolved)}",
+                err=True,
+            )
 
         left = normalise_module.remaining({**editable, **changed}, loc)
         if left:

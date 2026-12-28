@@ -2654,13 +2654,14 @@
     },
     "春先のどか": {
       "translations": {
-        "en": "Harukawa Nodoka",
-        "es": "Harukawa Nodoka",
-        "id": "Harukawa Nodoka",
+        "en": "Harusaki Nodoka",
+        "es": "Harusaki Nodoka",
+        "id": "Harusaki Nodoka",
         "ko": "하루사키 노도카",
         "tc": "春先野花",
         "th": "ฮารุซากิ โนโดกะ"
-      }
+      },
+      "note": "Official: https://hololive.hololivepro.com/en/talents/harusaki-nodoka/, and the English card list prints hSD01-016 as Harusaki Nodoka."
     },
     "時の支配者 -Promise-": {
       "translations": {
@@ -2799,6 +2800,27 @@
         "ko": "카세이",
         "tc": "火威青",
         "th": "คาเซย"
+      }
+    },
+    "熱千めら": {
+      "translations": {
+        "en": "Achichi Mela",
+        "es": "Achichi Mela",
+        "id": "Achichi Mela",
+        "ko": "아치치 메라",
+        "tc": "熱千梅菈",
+        "th": "Achichi Mela"
+      },
+      "note": "Official: https://hololive.hololivepro.com/en/talents/achichi-mela/ (read あちち めら). No official spelling outside ja/en: es, id and th use the official romanisation, ko transcribes the reading, tc keeps the wiki's own rendering."
+    },
+    "熱千めらの拍子木": {
+      "translations": {
+        "en": "Achichi Mela's Wooden Clappers",
+        "es": "Claves de madera de Achichi Mela",
+        "id": "Achichi Mela no Hyoushigi",
+        "ko": "아치치 메라의 박자목",
+        "tc": "熱千梅菈的拍子木",
+        "th": "ไม้เคาะของ Achichi Mela"
       }
     },
     "爆発の魔法": {
@@ -2973,6 +2995,27 @@
         "ko": "시로가네 성기사단",
         "tc": "白銀聖騎士團",
         "th": "กองอัศวินศักดิ์สิทธิ์ชิโรกาเนะ"
+      }
+    },
+    "百灯キョーコ": {
+      "translations": {
+        "en": "Hyakuto Kyoko",
+        "es": "Hyakuto Kyoko",
+        "id": "Hyakuto Kyoko",
+        "ko": "햐쿠토 쿄코",
+        "tc": "百燈京子",
+        "th": "Hyakuto Kyoko"
+      },
+      "note": "Official: https://hololive.hololivepro.com/en/talents/hyakuto-kyoko/ (read ひゃくとう きょーこ). No official spelling outside ja/en: es, id and th use the official romanisation, ko transcribes the reading, tc keeps the wiki's own rendering."
+    },
+    "百灯キョーコの拡声器": {
+      "translations": {
+        "en": "Hyakuto Kyoko's Megaphone",
+        "es": "Megáfono de Hyakuto Kyoko",
+        "id": "Pengeras Suara Milik Hyakuto Kyoko",
+        "ko": "햐쿠토 쿄코의 확성기",
+        "tc": "百燈京子的擴音器",
+        "th": "โทรโข่งของ Hyakuto Kyoko"
       }
     },
     "百鬼あやめ": {
