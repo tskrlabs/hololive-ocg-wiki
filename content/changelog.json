@@ -9,11 +9,15 @@
       "changes": [
         {
           "kind": "fixed",
-          "text": "Achichi Mela, Hyakuto Kyoko and Harusaki Nodoka now use their official names. Search for the new spelling: the old ones no longer find these cards."
+          "text": "Achichi Mela, Hyakuto Kyoko, Harusaki Nodoka, Hiodoshi Ao and Raora Panthera now use their official names. Search for the new spelling: the old ones no longer find these cards."
         },
         {
           "kind": "fixed",
-          "text": "The FLOW GLOW start decks are now listed under Koganei Niko and Rindo Chihaya."
+          "text": "In Korean, Isaki Riona's name now follows the official reading."
+        },
+        {
+          "kind": "fixed",
+          "text": "The FLOW GLOW start decks are now listed under Koganei Niko and Rindo Chihaya, and the booster pack Ayakashi Vermilion is spelled correctly."
         }
       ]
     },
