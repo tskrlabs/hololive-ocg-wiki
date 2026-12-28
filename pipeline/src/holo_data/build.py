@@ -25,9 +25,17 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from holo_schema import Card, CardCollection, Notice, NoticeCollection
+from holo_schema import (
+    ArchivedNotice,
+    Card,
+    CardCollection,
+    Notice,
+    NoticeCollection,
+    PastNoticeCollection,
+)
 from holo_schema.enums import SOURCE_LOCALE
 
+from . import notices as notices_module
 from . import transform
 from .glossary import load_all
 from .paths import (
@@ -36,6 +44,7 @@ from .paths import (
     ensure_dirs,
     filter_options_json,
     notices_json,
+    past_notices_json,
 )
 from .translate import units
 from .translate.cache import TranslationCache, field_keys
@@ -50,6 +59,11 @@ class BuildReport:
     # cards, so folding them in would make the card count disagree with what the site
     # and `status.json` report.
     notice_count: int = 0
+    # The validated notices, kept even when a card fails: the archive must be able to
+    # record a notice on the build that stops for something else (ADR 0015).
+    notices: list[Notice] = field(default_factory=list)
+    # Entries with no card number that nothing recognises. Left out and reported.
+    set_aside: list[dict[str, Any]] = field(default_factory=list)
     errors: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
     enum_violations: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
     translation_coverage: dict[str, int] = field(default_factory=dict)
@@ -201,6 +215,7 @@ def build(
     locales: list[str],
     allow_unknown_enums: bool = False,
     cache_v2: TranslationCacheV2 | None = None,
+    known_card_keys: frozenset[str] = frozenset(),
 ) -> tuple[CardCollection | None, NoticeCollection | None, BuildReport]:
     """Merge translations, validate every entry, and assemble both collections.
 
@@ -208,12 +223,21 @@ def build(
     treats them as cards — they are scraped, extracted, transformed and translated
     identically — so the split happens at the one place that knows about the contract.
     See `holo_schema.notice` for why they are not `Card`s.
-    """
-    entries = cards
-    cards = [entry for entry in entries if not transform.is_notice(entry)]
-    notice_entries = [entry for entry in entries if transform.is_notice(entry)]
 
-    report = BuildReport(total=len(cards), notice_count=len(notice_entries))
+    An entry with a card number is always a card here, whatever its type says, so one we
+    cannot validate stops the build. An entry with no number that nothing recognises is
+    set aside: it cannot be a card we already publish, and holding up every real card for
+    it would let one new notice format block an update.
+    """
+    entries = notices_module.classify(cards, known_card_keys)
+    cards = entries.cards
+    notice_entries = entries.notices
+
+    report = BuildReport(
+        total=len(cards),
+        notice_count=len(notice_entries),
+        set_aside=entries.set_aside,
+    )
     validated: list[Card] = []
 
     for raw in cards:
@@ -230,9 +254,12 @@ def build(
                 message = f"{location}: {error['msg']}"
                 report.add_error(str(raw.get("id")), message, is_enum=is_enum)
 
-    validated_notices: list[Notice] = []
+    validated_notices = report.notices
+    # No per-card fallback cache for notices: it is keyed on the official id alone, and
+    # the site hands old ids to new entries (#78, #83).
+    no_fallback = TranslationCache()
     for raw in notice_entries:
-        merged = apply_translations(dict(raw), cache, locales, cache_v2)
+        merged = apply_translations(dict(raw), no_fallback, locales, cache_v2)
         try:
             validated_notices.append(Notice.model_validate(transform.to_notice(merged)))
         except ValidationError as exc:
@@ -299,6 +326,15 @@ def save_notices(collection: NoticeCollection) -> int:
     payload = collection.model_dump(mode="json", exclude_none=True)
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     notices_json().write_text(text, encoding="utf-8")
+    return len(text.encode("utf-8"))
+
+
+def save_past_notices(collection: PastNoticeCollection) -> int:
+    """Write `past-notices.json`, returning the byte size. Always written, as above."""
+    ensure_dirs()
+    payload = collection.model_dump(mode="json", exclude_none=True)
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    past_notices_json().write_text(text, encoding="utf-8")
     return len(text.encode("utf-8"))
 
 
@@ -511,5 +547,15 @@ def load_notices() -> list[Notice]:
     if not path.exists():
         return []
     return NoticeCollection.model_validate_json(
+        path.read_text(encoding="utf-8")
+    ).notices
+
+
+def load_past_notices() -> list[ArchivedNotice]:
+    """The built past notices, or none if this working directory predates them."""
+    path = past_notices_json()
+    if not path.exists():
+        return []
+    return PastNoticeCollection.model_validate_json(
         path.read_text(encoding="utf-8")
     ).notices

@@ -481,6 +481,7 @@
     "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[hololive production OFFICIAL SHOP Exclusive] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
     "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Event Merchandise Exclusive] Start Deck Set - 2025 Holo Summer Paradise ver.",
     "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Event Merchandise/hololive production OFFICIAL SHOP Exclusive] Official HoloCa Collection -PC Set-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【Cartas permitidas】hGS 2026 Osaka Selection Road",
     "【使用可能カード】セレクションカップ": "【Cartas permitidas】Copa de Selección",
     "オフィシャルホロカコレクション-2025ライブセット-": "Colección Oficial de HoloCa - Set de Directos 2025 -",
     "スタートエールセット": "Start Cheer Set",
@@ -657,5 +658,23 @@
       "changed": "Cambiado",
       "fixed": "Corregido"
     }
+  },
+  "eventRules": {
+    "title": "Reglas de eventos",
+    "description": "Reglas de construcción de mazo para los eventos oficiales de Hololive OCG, actuales y pasados.",
+    "current": "Actuales",
+    "past": "Anteriores",
+    "none": "Ahora mismo la lista oficial de cartas no tiene reglas de eventos.",
+    "nonePast": "Todavía no hay reglas de eventos anteriores.",
+    "ended": "Finalizado",
+    "original": "Original en japonés",
+    "translation": "Traducción",
+    "unofficial": "Las traducciones no son oficiales. La regla es el texto en japonés.",
+    "untranslated": "Aún sin traducir. Este es el original en japonés.",
+    "seen": "Visto en la lista oficial de cartas: {dates}",
+    "datesNote": "Las fechas indican cuándo vio este wiki las reglas en la lista oficial de cartas, no las fechas del evento.",
+    "show": "Mostrar las reglas",
+    "all": "Todas las reglas de eventos",
+    "error": "No se pudieron cargar las reglas de eventos."
   }
 }

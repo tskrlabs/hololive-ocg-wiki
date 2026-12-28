@@ -57,7 +57,13 @@ from .localized import (
     LocalizedOshiSkill,
     LocalizedOshiStageSkill,
 )
-from .notice import Notice, NoticeCollection, NoticeTranslation
+from .notice import (
+    ArchivedNotice,
+    Notice,
+    NoticeCollection,
+    NoticeTranslation,
+    PastNoticeCollection,
+)
 
 SCHEMA_VERSION = 1
 """Bumped when the card shape changes in a way that breaks a consumer."""
@@ -77,9 +83,11 @@ __all__ = [
     "TranslatedOshiSkill",
     "Translation",
     # Non-card entries from the card list (R2 artifact, not D1)
+    "ArchivedNotice",
     "Notice",
     "NoticeCollection",
     "NoticeTranslation",
+    "PastNoticeCollection",
     # API projection
     "LocalizedArt",
     "LocalizedCard",

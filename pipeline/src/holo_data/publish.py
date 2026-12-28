@@ -31,8 +31,9 @@ from pathlib import Path
 
 from holo_schema import CardCollection
 
+from . import notices as notices_module
 from . import paths, r2
-from .build import load as load_build, load_notices
+from .build import load as load_build, load_notices, load_past_notices
 
 
 @dataclass
@@ -77,6 +78,13 @@ class PublishPlan:
     artifacts_unchanged: int = 0
     missing_images: list[str] = field(default_factory=list)
     orphan_images: list[str] = field(default_factory=list)
+
+    # cards + current notices + set aside is what the official list should add up to.
+    cards: int = 0
+    current_notices: int = 0
+    past_notices: int = 0
+    set_aside: int = 0
+    untranslated_notices: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def total_uploads(self) -> int:
@@ -132,6 +140,30 @@ def check_dropped(collection: CardCollection) -> str | None:
     )
 
 
+def check_archived() -> str | None:
+    """Is every built notice in the committed archive? The refusal message, or None.
+
+    `build` writes both, so this only fires when the archive was reverted or left behind
+    on another branch. Publishing then would put a notice on the site that nothing keeps.
+    """
+    archived = {
+        (n.image_key, n.translations["ja"].body) for n in notices_module.load_archive()
+    }
+    missing = sorted(
+        {
+            n.image_key
+            for n in (*load_notices(), *load_past_notices())
+            if (n.image_key, n.translations["ja"].body) not in archived
+        }
+    )
+    if not missing:
+        return None
+    return (
+        f"{len(missing)} notice(s) are not in {paths.notice_archive_json()}: "
+        f"{', '.join(missing)}. Run `holo-data build` and commit the archive."
+    )
+
+
 def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
     """Diff local state against both buckets without uploading anything."""
     plan = PublishPlan()
@@ -146,14 +178,40 @@ def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
     if dropped:
         raise r2.R2Error(dropped)
 
+    unarchived = check_archived()
+    if unarchived:
+        raise r2.R2Error(unarchived)
+
     local = r2.local_images(paths.WEBP_DIR)
     # Notices have images too, and they are referenced by `notices.json` rather than by
     # any card. Without them here a notice's artwork is treated as an orphan and never
     # uploaded, so anything rendering the notice shows a broken image — the site-facing
     # half of the F-020 split.
     card_keys = [card.image_key for card in collection.cards]
-    referenced = card_keys + [notice.image_key for notice in load_notices()]
-    plan.missing_images, plan.orphan_images = check_coverage(referenced, local)
+    current, past = load_notices(), load_past_notices()
+    notice_keys = {notice.image_key for notice in (*current, *past)}
+    referenced = [*card_keys, *sorted(notice_keys)]
+
+    set_aside = notices_module.load_set_aside()
+    plan.cards = len(card_keys)
+    plan.current_notices = len(current)
+    plan.past_notices = len(past)
+    plan.set_aside = len(set_aside)
+    plan.untranslated_notices = notices_module.untranslated([*current, *past])
+
+    remote_images = r2.list_objects(s3, config.images_bucket)
+    missing, orphans = check_coverage(referenced, local)
+    # A notice image counts as covered if it is already in the bucket. The official site
+    # removes it with the notice, so a fresh clone cannot scrape it again; `publish` never
+    # deletes, so the bucket is where it lives (ADR 0015).
+    plan.missing_images = [
+        key
+        for key in missing
+        if not (key in notice_keys and f"{key}.webp" in remote_images)
+    ]
+    # A set-aside entry's image was scraped but is not published; it is not a leftover.
+    aside_images = {f"{entry.get('image_key')}.webp" for entry in set_aside}
+    plan.orphan_images = [key for key in orphans if key not in aside_images]
 
     # Only publish images the build actually references. An orphan is dead weight in
     # the bucket and, unlike a local file, it is not free to leave lying around: it is
@@ -162,7 +220,6 @@ def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
         key: path for key, path in local.items() if key in {f"{k}.webp" for k in referenced}
     }
 
-    remote_images = r2.list_objects(s3, config.images_bucket)
     plan.image_uploads, plan.images_unchanged = r2.diff(publishable, remote_images, force)
 
     artifacts: dict[str, Path] = {"cards.json": paths.cards_json()}
@@ -176,6 +233,12 @@ def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
     notices = paths.notices_json()
     if notices.exists():
         artifacts["notices.json"] = notices
+
+    # Ended notices, served by /api/notices/past. A separate object so that nothing ended
+    # can appear in `notices.json`, including through a Worker deployed before this.
+    past_notices = paths.past_notices_json()
+    if past_notices.exists():
+        artifacts["past-notices.json"] = past_notices
 
     # Per-locale dropdown values, read by /api/filter-options straight from R2. Written
     # by `build`, so they are absent on a working directory built before Phase 4 — the

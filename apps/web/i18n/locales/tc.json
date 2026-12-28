@@ -482,6 +482,7 @@
     "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1週年紀念套組",
     "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "【活動販售限定商品】起始牌組套組-2025 Holo夏日樂園ver.",
     "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "【活動販售／hololive production OFFICIAL SHOP限定商品】官方HoloCa收藏 -PC套組-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【可使用卡牌】hGS 2026 大阪 Selection Road",
     "【使用可能カード】セレクションカップ": "【可使用卡牌】Selection Cup",
     "オフィシャルホロカコレクション-2025ライブセット-": "官方holoca收藏-2025演唱會套組-",
     "スタートエールセット": "起始應援套組",
@@ -658,5 +659,23 @@
       "changed": "變更",
       "fixed": "修正"
     }
+  },
+  "eventRules": {
+    "title": "活動規則",
+    "description": "Hololive OCG 官方活動的牌組構築規則，包括目前及過去的活動。",
+    "current": "目前的規則",
+    "past": "過去的規則",
+    "none": "官方卡片列表目前沒有活動規則。",
+    "nonePast": "尚無過去的活動規則。",
+    "ended": "已結束",
+    "original": "日文原文",
+    "translation": "翻譯",
+    "unofficial": "翻譯並非官方版本，規則以日文原文為準。",
+    "untranslated": "尚未翻譯，以下為日文原文。",
+    "seen": "在官方卡片列表上看到的日期：{dates}",
+    "datesNote": "日期是本站在官方卡片列表上看到規則的日子，並非活動舉行日期。",
+    "show": "顯示規則",
+    "all": "所有活動規則",
+    "error": "無法載入活動規則。"
   }
 }

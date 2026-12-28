@@ -45,7 +45,7 @@ from typing import Optional
 import typer
 from dotenv import load_dotenv
 
-from holo_schema import SCHEMA_VERSION
+from holo_schema import SCHEMA_VERSION, NoticeCollection, PastNoticeCollection
 from holo_schema.enums import SOURCE_LOCALE
 
 from . import build as build_module
@@ -53,10 +53,12 @@ from . import corrections as corrections_module
 from . import glossary as glossary_module
 from . import images as images_module
 from . import migrate_images as migrate_module
+from . import notices as notices_module
 from . import paths, r2, transform, verify as verify_module
 from . import publish as publish_module
 from . import verify_images as verify_images_module
 from .scrape import card_list, extract, fetch
+from .scrape import report as scrape_report
 from .translate import backup, batcher, mask_table, masking, poe, runner
 from .translate import normalise as normalise_module
 from .translate import units as units_module
@@ -102,11 +104,23 @@ def scrape(
     if skip_ids:
         card_ids = card_list.load_card_ids()
         typer.echo(f"→ reusing {len(card_ids)} card ids")
+        listing = scrape_report.load()
+        # The record describes one id list. If this is not that list, it proves nothing.
+        if listing is not None and listing.listed != len(set(card_ids)):
+            listing = None
     else:
         typer.echo("→ fetching card id list")
-        card_ids = card_list.fetch_card_ids(on_progress=_progress("pages"))
+        card_ids, listing = card_list.fetch_card_ids(on_progress=_progress("pages"))
         card_list.save_card_ids(card_ids)
         typer.echo(f"  {len(card_ids)} card ids")
+
+    # Saved before the long part, so `--skip-ids` can pick a dead scrape up with its
+    # listing intact. Removed rather than left when there is none: a record from an older
+    # scrape beside a newer one is the one way this could claim something false.
+    paths.scrape_report_file().unlink(missing_ok=True)
+    if listing is not None:
+        listing.fetched, listing.unread = None, []
+        scrape_report.save(listing)
 
     if not card_ids:
         typer.echo("no card ids — aborting", err=True)
@@ -121,6 +135,9 @@ def scrape(
         card_ids, download_images=not skip_images, on_progress=_progress("cards")
     )
     fetch.save_raw(raw)
+    if listing is not None:
+        scrape_report.record_pages(listing, card_list.load_card_ids(), raw)
+        scrape_report.save(listing)
 
     typer.echo("→ extracting structured data")
     structured = extract.extract_cards(raw, on_progress=_progress("cards"))
@@ -133,6 +150,17 @@ def scrape(
     transform.save_i18n(cards)
 
     typer.echo(f"✓ scraped {len(cards)} cards")
+    problems = (
+        listing.problems() if listing else ["the id list has no record of being complete"]
+    )
+    if problems:
+        typer.echo(
+            "⚠ this scrape may have missed entries, so `build` will not mark any rules "
+            "notice as ended:",
+            err=True,
+        )
+        for problem in problems:
+            typer.echo(f"    {problem}", err=True)
     _report_unmapped(unmapped)
 
 
@@ -165,7 +193,8 @@ def _report_unmapped(report: transform.UnmappedReport) -> None:
     typer.echo(
         "  Add the missing entries to `mappings.py`. Until then `build` fails on these "
         "cards — which is deliberate; a card the site prints and we cannot classify "
-        "should not ship unannounced (issue #19).",
+        "should not ship unannounced (issue #19). An entry with no card number is set "
+        "aside instead, and `build` lists it for review.",
         err=True,
     )
 
@@ -283,6 +312,15 @@ def translate_units(
         typer.echo("no cards found — run `holo-data scrape` first", err=True)
         raise typer.Exit(1)
 
+    # A set-aside entry does not ship, so it is not worth paying to translate.
+    publishable = notices_module.without_set_aside(cards)
+    if len(publishable) != len(cards):
+        typer.echo(
+            f"⚠ {len(cards) - len(publishable)} unrecognised entry(ies) left out — "
+            "`holo-data build` lists them for review"
+        )
+    cards = publishable
+
     all_units = units_module.collect(cards)
     work = [
         unit
@@ -301,6 +339,8 @@ def translate_units(
     typer.echo(f"→ {len(work)} translatable units, {len(locales)} locale(s)")
     typer.echo(f"  mask table: {len(table)} entries")
 
+    notice_units = units_module.collect([c for c in cards if transform.is_notice(c)])
+
     plans = {}
     total_calls = total_units = 0
     for loc in locales:
@@ -314,6 +354,11 @@ def translate_units(
             f"  {loc}: {len(stale)} stale units in {len(batches)} call(s), "
             f"{fresh} already current"
         )
+        # Named because nothing downstream would stop for it: `build` passes with a
+        # notice left in Japanese.
+        in_notices = sum(1 for unit in stale if unit.key in notice_units)
+        if in_notices:
+            typer.echo(f"      {in_notices} of them in a rules notice")
 
     skipped_qa = 0 if include_qa else _stale_qa_count(cache, all_units, locales)
     if skipped_qa:
@@ -394,7 +439,7 @@ def translate(
     for context, but only stale fields are read out of the reply — which is what keeps
     manual corrections from being overwritten.
     """
-    cards = transform.load_i18n()
+    cards = notices_module.without_set_aside(transform.load_i18n())
     if not cards:
         typer.echo("no cards found — run `holo-data scrape` first", err=True)
         raise typer.Exit(1)
@@ -478,7 +523,21 @@ def build(
     collection, notices, report = build_module.build(
         cards, cache, locales,
         allow_unknown_enums=allow_unknown_enums, cache_v2=cache_v2,
+        known_card_keys=notices_module.known_card_keys(),
     )
+    # Before anything can fail: a notice seen once must be on record even if this build
+    # stops on a card. `sync` ends nothing when the build did not pass.
+    synced = notices_module.sync(
+        notices_module.load_archive(),
+        report.notices,
+        scrape_report.load(),
+        set_aside=len(report.set_aside),
+        build_ok=collection is not None,
+        cache=cache_v2,
+    )
+    archive_changed = notices_module.save_archive(synced.archive)
+    notices_module.save_set_aside(report.set_aside)
+
     if report.notice_count:
         typer.echo(
             f"  {report.notice_count} rules notice(s) split out — not cards, "
@@ -489,6 +548,9 @@ def build(
     for locale, count in report.translation_coverage.items():
         pct = 100 * count / report.total if report.total else 0
         typer.echo(f"    {locale}: {count}/{report.total} ({pct:.0f}%)")
+
+    _report_notices(synced, archive_changed)
+    _report_set_aside(report.set_aside)
 
     if report.enum_violations:
         typer.echo("")
@@ -516,7 +578,11 @@ def build(
 
     if collection is None:
         typer.echo("")
-        typer.echo("✗ build failed — nothing written", err=True)
+        typer.echo(
+            "✗ build failed — nothing written, except the notice archive if it says so "
+            "above",
+            err=True,
+        )
         raise typer.Exit(1)
 
     size = build_module.save(collection)
@@ -538,10 +604,22 @@ def build(
             err=True,
         )
 
-    notices_size = build_module.save_notices(notices)
+    # Written from the archive rather than from `notices`, which knows only this scrape:
+    # it adds the dates, and keeps a notice listed when the scrape was incomplete.
+    stamp = collection.generated_at
+    notices_size = build_module.save_notices(
+        NoticeCollection(generated_at=stamp, notices=synced.current)
+    )
+    past_size = build_module.save_past_notices(
+        PastNoticeCollection(generated_at=stamp, notices=synced.past)
+    )
     typer.echo(
-        f"✓ wrote {paths.notices_json()} — {len(notices.notices)} notice(s), "
+        f"✓ wrote {paths.notices_json()} — {len(synced.current)} current notice(s), "
         f"{notices_size / 1024:.1f} KB"
+    )
+    typer.echo(
+        f"✓ wrote {paths.past_notices_json()} — {len(synced.past)} past notice(s), "
+        f"{past_size / 1024:.1f} KB"
     )
 
     # The dropdown values for /api/filter-options. Built here, beside the data they
@@ -562,6 +640,58 @@ def build(
         f"{urls_size / 1024:.0f} KB"
     )
     typer.echo("  commit it — `make check` fails if it is stale")
+
+
+def _report_notices(synced: notices_module.SyncReport, archive_changed: bool) -> None:
+    """What happened to the rules notices, including what a reader will see untranslated."""
+    typer.echo(
+        f"  rules notices: {len(synced.current)} current, {len(synced.past)} past"
+    )
+    for label, keys in (
+        ("new", synced.added),
+        ("back on the official list", synced.returned),
+        ("ended", synced.ended),
+    ):
+        if keys:
+            typer.echo(f"    {label}: {', '.join(keys)}")
+    if synced.kept:
+        typer.echo(
+            f"    ⚠ not in this scrape, still shown as current: {', '.join(synced.kept)}",
+            err=True,
+        )
+        for reason in synced.held_because:
+            typer.echo(f"        {reason}", err=True)
+
+    missing = notices_module.untranslated(synced.archive)
+    if missing:
+        typer.echo("    ⚠ notice text with no translation, shown in Japanese:", err=True)
+        for key, gaps in missing.items():
+            typer.echo(f"        {key}: {', '.join(gaps)}", err=True)
+
+    if archive_changed:
+        typer.echo(f"  ✓ updated {paths.notice_archive_json()} — commit it")
+
+
+def _report_set_aside(entries: list[dict]) -> None:
+    if not entries:
+        return
+    typer.echo("")
+    typer.echo(
+        f"⚠ {len(entries)} entry(ies) with no card number were not recognised. They are "
+        "left out of the build and need a review:",
+        err=True,
+    )
+    for entry in entries:
+        source = entry["translations"][SOURCE_LOCALE]
+        text = " ".join((source.get("ability_text") or source.get("extra") or "").split())
+        typer.echo(
+            f"    id {entry.get('id')}  {source.get('name')}  "
+            f"[{entry.get('image_key', 'no image')}]",
+            err=True,
+        )
+        if text:
+            typer.echo(f"        {text[:120]}", err=True)
+    typer.echo(f"  full entries: {paths.set_aside_json()}", err=True)
 
 
 # --- verify ------------------------------------------------------------------
@@ -664,11 +794,27 @@ def publish(
         typer.echo(f"✗ {exc}", err=True)
         raise typer.Exit(1)
 
+    typer.echo(
+        f"  entries:   {plan.cards} cards, {plan.current_notices} current notice(s), "
+        f"{plan.set_aside} set aside for review"
+    )
+    typer.echo(f"             {plan.past_notices} past notice(s), no longer listed")
+    if plan.set_aside:
+        typer.echo(
+            f"  ⚠ the {plan.set_aside} set aside are on the official list and not on the "
+            f"site — see {paths.set_aside_json()}",
+            err=True,
+        )
+    if plan.untranslated_notices:
+        typer.echo("  ⚠ notice text with no translation, shown in Japanese:", err=True)
+        for key, gaps in plan.untranslated_notices.items():
+            typer.echo(f"      {key}: {', '.join(gaps)}", err=True)
+
     # Coverage: a card with no image renders as a broken tile. Hard failure.
     if plan.missing_images:
         typer.echo("", err=True)
         typer.echo(
-            f"✗ {len(plan.missing_images)} card(s) have no local WebP:", err=True
+            f"✗ {len(plan.missing_images)} image(s) have no local WebP:", err=True
         )
         for key in plan.missing_images[:10]:
             typer.echo(f"    {key}", err=True)
@@ -1316,6 +1462,8 @@ def corrections_(
         )
     else:
         cards = collection.model_dump(mode="json", exclude_none=True)["cards"]
+        # Ended notices too: the archive is the only thing that still prints their text.
+        cards += notices_module.as_entries(notices_module.load_archive())
         units = units_module.collect(cards).values()
 
     failed = False
@@ -1830,6 +1978,7 @@ def status() -> None:
     describe(paths.i18n_file(), "contract shape")
     describe(paths.cache_file(), "translation cache")
     describe(paths.cards_json(), "cards.json")
+    describe(paths.notice_archive_json(), "notice archive")
 
     # rglob — the trees are nested by set (`{set}/{stem}.png`).
     png = len(list(paths.PNG_DIR.rglob("*.png")))
