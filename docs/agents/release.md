@@ -35,8 +35,10 @@ duplicate that and drift apart. One skill with two modes keeps the shared part s
 
 ## The judgement calls, and why they went that way
 
-**One approval checkpoint, not three.** The pipeline has three gated steps — translation
-spend, R2 publish, D1 writes. D10 made each explicit on purpose, and a skill that types
+**One approval checkpoint, not three.** The pipeline had three gated steps — translation
+spend, R2 publish, D1 writes. Translation has cost nothing since ADR 0016, unless it falls
+back to Poe; its line is now the number of texts per language, which is the size of the job and how
+much new text goes live. D10 made each explicit on purpose, and a skill that types
 `--confirm` unattended defeats the design. But stopping three times is friction that
 encourages approving unread, which is the failure D10 was actually guarding against. So
 everything free runs unattended, and the three numbers are presented together, once.

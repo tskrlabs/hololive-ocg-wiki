@@ -53,10 +53,14 @@ where it is** and start from the first step with work to do:
 
 ```bash
 uv run holo-data status                 # what is on disk
-uv run holo-data translate-units --dry-run --include-qa
+uv run holo-data export-translations --dry-run   # texts still waiting, per language
 uv run holo-data publish --dry-run
 uv run holo-data seed --dry
 ```
+
+A translation job is the one thing that lives in a folder of its own. If texts are waiting,
+look for an unfinished one in `~/.holo-data/translation-jobs/` before exporting again: its
+replies can still be imported, as often as you like.
 
 A state file is a second source of truth that can disagree with the filesystem. D1 is its
 own diff baseline for exactly this reason (ADR 0004); follow that.
@@ -101,14 +105,17 @@ uv run holo-data images
 # 4. build — EXPECTED TO FAIL on a new set, see below
 uv run holo-data build
 
-# 5. translation plan (spends nothing) — --include-qa, always; see below
-uv run holo-data translate-units --dry-run --include-qa
+# 5. export the texts to translate (free); prints the count per language and the folder
+uv run holo-data export-translations
 
 # --- CHECKPOINT: one approval, see below ---
 
-# 6. translate, normalise, then build for real
-uv run holo-data translate-units --include-qa --confirm
+# 6. translate (see "Translating"), import, then build for real
+#    ... a fresh translator works in <folder>/job ...
+uv run holo-data import-translations <folder> --model <model>
+uv run holo-data export-translations --retry <folder>   # only if some were rejected
 uv run holo-data normalise-cache --write
+uv run holo-data check-terms --job <folder>             # repeat --job for each retry
 uv run holo-data build
 
 # 7. publish and seed
@@ -127,7 +134,7 @@ translations, so `build` refuses to write. Read the coverage lines it prints, co
 failures are all `Field required` on the new cards, and continue to step 5. If it fails for
 any *other* reason, stop.
 
-`translate-units` reads the **scrape** (`transform.load_i18n()`), not `cards.json`. It has
+The export reads the **scrape** (`transform.load_i18n()`), not `cards.json`. It has
 to: `build` refuses to write a new set, so the built artifact is the *previous* set, the one
 place the new strings are provably absent. Guarded by a test; do not "fix" it back.
 
@@ -136,23 +143,56 @@ rules (`pipeline/notices/archive.json`, ADR 0015) with no step of its own, but t
 lines need a person:
 
 - **notice text with no translation**: a passing `build` does not cover notices. Translate
-  before publishing; the plan in step 5 says how many stale units are in a notice.
+  before publishing; step 5 says how many of the texts are in a notice.
 - **not in this scrape, still shown as current**: the scrape could not prove the notice is
   gone. The reasons are listed. A complete scrape settles it.
 - **entries not recognised**: something new on the official list with no card number. The
   cards are fine to ship. Put the entries in the checkpoint, and keep
   `pipeline/build/set-aside.json` until they are reviewed: the next `build` replaces it.
 
-**Always pass `--include-qa`.** Without it `translate-units` skips the `qa` kind entirely, so
-a run whose only new strings are FAQs reports `0 stale` while `build` keeps failing on
-`qa_items`: the loop between steps 4 and 5 never converges. That happened on the 3,050 run,
-where the official site inserted new FAQs on 21 existing cards. The flag does not
-re-translate the ~590 migrated `legacy` Q&A units; those still count as current. The
-default exists for the one-off cold run (#23 D6), not for card updates.
+**A passing step 4 with texts waiting in step 5 means translate anyway.** `build` does not
+fail on every missing text, and would ship it as a gap (#91).
 
 **`normalise-cache --write` is part of translating**, not a separate cleanup: a fresh
 translation reintroduces the deterministic defects it fixes (non-canonical names, Thai
-`เอล` → `เยล`). The `translate-units` output says so itself.
+`เอล` → `เยล`).
+
+## Translating
+
+Claude Code translates, from files (ADR 0016). No key and no bill. Step 5 wrote a folder with
+`job/`, which is the translator's, and `manifest.json`, which is not.
+
+1. **Start a fresh translator in `<folder>/job`**, a new session with that as its working
+   directory. Tell it: *Read INSTRUCTIONS.md and do what it says.* Not this session and not
+   one in the repo: whoever has seen the existing translations copies them. For a large set,
+   start one per language and add *Translate only `prompts/tc/`*, and so on.
+2. **Leave the scrape, the glossary and the term list alone until the import.** It refuses
+   replies to prompts that no longer match, and then the work has to be done again.
+3. **Import** with the model the translator actually ran on. It is recorded on every entry,
+   and nothing can check it.
+4. **Retry the rejects.** The import lists each rejected or missing text with the reason.
+   `export-translations --retry <folder>` writes a new job with only those: repeat from 1. If
+   the translator just stopped early, let it finish and import the same folder again.
+5. **Read `check-terms`** after `normalise-cache`. "Other wording" lines are usually a slip:
+   correct one in `pipeline/corrections/` if it matters. "Not found" is usually fine. It is a
+   report and never a reason to stop. Put the count in the run's entry in `docs/progress.md`.
+
+### The fallback: Poe
+
+Only when no translator can be started, and **only with the user's OK for the spend**:
+
+```bash
+uv run holo-data translate-units --dry-run --include-qa    # calls and texts
+uv run holo-data translate-units --include-qa --confirm    # costs money
+```
+
+It needs `POE_API_KEY`, sends the same prompts, and replaces the export, the translator and
+the import in step 6. The rest is unchanged. For scale: the full cold run was 204 calls /
+1,493,321 tokens, a booster 90 calls / 322k, and 16 new FAQs 12 calls / 44k. The term list has
+made each call longer since.
+
+**Always pass `--include-qa`** here. Without it the `qa` kind is skipped, so a run whose only
+new strings are FAQs reports `0 stale` while `build` keeps failing on `qa_items`.
 
 **`make volume` is part of the run.** `fixtures/volume.sql` is selected from `build` output,
 so a new set usually moves it and `make check` fails with `Generated SQL is out of date`
@@ -160,13 +200,12 @@ until it is regenerated. It is generated data, like `card-urls.json`, and commit
 
 ## The one checkpoint
 
-Everything through step 5 is free, local and reversible. Steps 6 and 7 spend money and write
-to production. Present **one** combined checkpoint and wait for approval:
+Everything through step 5 is free, local and reversible. Step 6 costs nothing
+either, but what it writes is what goes live; step 7 writes to production. Present **one** combined checkpoint and wait for approval:
 
-- **Translation spend** — calls, units and locales from
-  `translate-units --dry-run --include-qa`. For scale: the full cold run was 204 calls /
-  1,493,321 tokens; a ~96-card set was 48 calls / ~87k tokens. Q&A is long: 16 new FAQs
-  were 12 calls / 44k tokens, so do not scale an FAQ-heavy plan from unit counts.
+- **Texts to translate, per language** — from step 5. Say that Claude Code does it and that
+  it costs nothing. If it has to be Poe, give calls and texts from its dry run instead and ask
+  for that spend by name: an OK for the update is not an OK for Poe.
 - **Publish** — object count and MB from `publish --dry-run`.
 - **D1 writes** — the estimate from `seed --dry`, against the 100k/day free tier.
 - **Event rules** — any notice that is new, returned or ended, and anything set aside.
@@ -176,6 +215,9 @@ new set is after translation. So the checkpoint can only *extrapolate* those two
 last run in `docs/progress.md`; say so. Run both for real before `publish`, and if either
 comes in far over what was approved, stop and present it again rather than proceeding.
 
+**The OK before publishing and database writes is not optional**, even when there is nothing
+to translate.
+
 Never type `--confirm` on the user's behalf without that approval. D10 made these gates
 explicit on purpose, and a skill that auto-confirms defeats the design.
 
@@ -184,10 +226,12 @@ explicit on purpose, and a skill that auto-confirms defeats the design.
 | observation | verdict |
 |---|---|
 | `build` fails before translation, `Field required` on new cards | **normal** — that is step 4 |
-| `build` fails on `qa_items` of **existing** cards | **normal** — new official FAQs. Translated by `--include-qa` |
-| `build` fails but `translate-units --dry-run` says `0 stale` | **you dropped `--include-qa`.** Re-run the plan with it |
+| `build` fails on `qa_items` of **existing** cards | **normal** — new official FAQs. The export includes them |
+| `build` fails but the Poe plan says `0 stale` | **you dropped `--include-qa`.** Re-run the plan with it |
+| the import refuses: "nothing was written" | the scrape, glossary, term list or prompts changed since the export. Undo that, or export and translate again. Never edit the manifest |
+| the import says "this is the reply to …" | two reply files were swapped. Put them right and import again, or retry |
 | `seed --dry` reports hundreds of `edited` on a small set | **investigate before approving.** Diff the published `cards.json` in R2 against the build per field. On the 3,050 run it was one real upstream change: Selection Cup removed from `card_sets` on 1,000 cards (~23k rows). Real is fine; present it as its own decision, since it changes what players see |
-| a few units rejected: "the model invented N placeholder(s)" | **normal** — the mask guard working. They stay stale; re-run `translate-units --locale <loc> --confirm` to retry just those |
+| a few texts rejected: "the model dropped/invented N placeholder(s)" | **normal** — the mask guard working. They stay untranslated; retry just those |
 | `verify-images` reports orphan WebP | **normal** if a card left the official list; `publish` only uploads referenced keys |
 | `notices.json` empty / 0 current notices | **normal** — the official list may carry no rules notice. The ended ones are in `past-notices.json` |
 | the official total is higher than cards + current notices | **expected if entries were set aside**: `build` and `publish` print the count. Otherwise investigate |

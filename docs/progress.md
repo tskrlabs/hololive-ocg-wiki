@@ -27,6 +27,14 @@ uv run holo-data build                    # then publish and seed as in a card u
 Expect 10 artifacts (29.6 MB), no images, and 132 cards / ~2,805 rows in D1. No translation
 spend. The set names come from the site build as well, so a deploy finishes it.
 
+🚧 **Claude Code translates card updates** (built 2027-01-02, not used for an update yet) —
+prompts go out as files and replies come back through the same checks as before; no key, no
+bill. New text follows a committed list of 37 game terms per language, and each new cache
+entry records its model. Poe stays as the fallback.
+[ADR 0016](adr/0016-translating-from-files.md); the steps are in the `release` skill. Existing
+cards are unchanged. **Run the pipeline from a checkout that has this**: an older one drops
+the recorded model when it saves the cache.
+
 ✅ **The 3,337-card set is live** (2026-12-26) — 19 hPR promos, no new card numbers, a new
 rules notice, and the official list **put Selection Cup back on 649 existing cards**. See the
 run below; it changed no code.

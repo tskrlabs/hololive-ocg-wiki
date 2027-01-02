@@ -2051,8 +2051,8 @@ def evict(
     if not write:
         typer.echo(
             f"\nWould drop {len(doomed)} entr(ies) — re-run with --write to apply.\n"
-            "  then: `holo-data translate-units --include-qa --dry-run` to price the "
-            "re-translation"
+            "  then: `holo-data export-translations --dry-run` to count what would be "
+            "translated again"
         )
         return
 
@@ -2062,7 +2062,7 @@ def evict(
     typer.echo(f"\n✓ dropped {len(doomed)} entr(ies)")
     typer.echo(
         "  the cache no longer has an answer for these — `build` will fall back or "
-        "leave them untranslated until `translate-units` runs"
+        "leave them untranslated until they are translated again"
     )
 
 
