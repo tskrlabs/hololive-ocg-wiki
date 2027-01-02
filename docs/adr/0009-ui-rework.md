@@ -2,6 +2,8 @@
 
 **Status:** accepted
 **Date:** 2026-07-31 · **D18 amended 2026-08-01** · **D25–D26 added 2026-08-02**
+**Amended by:** [ADR 0017](0017-spotlight.md) (Spotlight) — D23 now, and several more in its
+second step
 **Amends:** [ADR 0006](0006-website.md)'s D13 — deliberately, not as a correction
 **Blocks:** Phase 7 (launch)
 **Tracked in:** [#31](https://github.com/tskrlabs/hololive-ocg-wiki/issues/31) — the
@@ -419,6 +421,9 @@ stack is the entire strategy.
 **D23. Grid updates do not animate.** `RecycleScroller` recycles DOM nodes, so a list
 transition animates a node into a different card's content. The unused `list` transition is
 deleted. `prefers-reduced-motion` gets one global rule.
+
+*Amended by [ADR 0017](0017-spotlight.md) D2: one tile is animated, when it is opened or closed.
+Updates to the grid still are not.*
 
 **D24. Mount where a value crosses a boundary; no headless browser.** Every bug this map
 found — F-019, #45, #49 — is a wiring bug that pure-function tests structurally cannot see.
