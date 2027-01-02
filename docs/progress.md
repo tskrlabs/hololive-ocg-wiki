@@ -4,12 +4,12 @@
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
 origin (D2), against **3,337 cards** in D1 and images on R2.
 
-🚧 **v2.5.0: event rules** (built 2026-12-28, not deployed) — an "Event rules" page and a
+✅ **v2.5.0: event rules** (live 2026-12-28) — an "Event rules" page and a
 box above the results, over a committed archive of the official rules notices (#103,
 [ADR 0015](adr/0015-event-rules-archive.md)). Three notices the official site had removed
 were recovered, each verified against the source hash in the translation cache.
 
-🚧 **The old Q&A, re-translated** (prepared 2027-01-02, not live, #81) — the 586 `legacy`
+✅ **The old Q&A, re-translated, is live** (2027-01-02, #81, PR #110) — the 586 `legacy`
 Q&A entries in each of `id`, `tc`, `es`, `en` and `ko`, done over under the current prompt:
 232 calls, 1,150,458 tokens. `th` was the pilot and is unchanged. Two passes over the result
 cost nothing and are in this change:
@@ -28,37 +28,43 @@ cost nothing and are in this change:
 | units leaking kana, of 723 | 317 → 6 | 201 → 5 | 181 → 1 | 142 → 0 | 56 → 4 |
 | quoted skills named as on the card, of 492 | 159 → 481 | 362 → 490 | 143 → 485 | 173 → 487 | 344 → 492 |
 
-Only Q&A text changes. Expect 10 artifacts (29.6 MB), no images, and 1,114 cards / ~23,448
-rows in D1. **One seed covers all five locales**: a card's Q&A row holds every language, so
-splitting them over days writes the same rows again each time. The text is in the translation
-cache, so the merge alone changes nothing on the site; `publish` and `seed` must run where that
-cache lives.
+Only Q&A text changed: 10 artifacts (29.6 MB), no images, and 1,114 cards / 23,448 rows in D1
+against an estimate of 23,448, with 2,223 cards unchanged. Seeded `2027-01-02T08:59:21Z`.
+**One seed covers all five locales**: a card's Q&A row holds every language, so splitting them
+over days writes the same rows again each time.
 
-🚧 **Name corrections** (prepared 2026-12-28, not live, #106) — seven characters and three set
+✅ **v2.5.1: character names** (live 2026-12-28, #106) — seven characters and three set
 names now use the official spelling: 熱千めら, 百灯キョーコ, 春先のどか, 火威青,
 ラオーラ・パンテーラ, 響咲リオナ (Korean), 鈴鳴つづり, two FLOW GLOW decks and Ayakashi
-Vermilion. 132 cards change, in names, rules text and Q&A only. Their old spellings still find
-them, through `former` in the glossary. **The merge alone does not change the cards**: their
-text is in the translation cache, so this must run where that cache lives, on a checkout with
-the fix:
-
-```bash
-uv run holo-data backup-cache --remote
-uv run holo-data normalise-cache          # expect 339 replacements, 244 entries, no ⚠
-uv run holo-data normalise-cache --write
-uv run holo-data build                    # then publish and seed as in a card update
-```
-
-Expect 10 artifacts (29.6 MB), no images, and 132 cards / ~2,805 rows in D1. No translation
-spend. The set names come from the site build as well, so a deploy finishes it.
+Vermilion. 132 cards changed, in names, rules text and Q&A only: 10 artifacts (29.6 MB), no
+images, 2,805 rows in D1, no translation spend. Their old spellings still find them, through
+`former` in the glossary. The text came from `normalise-cache`, since a merge alone does not
+reach the translation cache.
 
 🚧 **Claude Code translates card updates** (built 2027-01-02, not used for an update yet) —
 prompts go out as files and replies come back through the same checks as before; no key, no
-bill. New text follows a committed list of 37 game terms per language, and each new cache
-entry records its model. Poe stays as the fallback.
-[ADR 0016](adr/0016-translating-from-files.md); the steps are in the `release` skill. Existing
-cards are unchanged. **Run the pipeline from a checkout that has this**: an older one drops
-the recorded model when it saves the cache.
+bill. New text follows a committed list of 37 game terms per language, each new cache entry
+records its model, and Korean particles are fitted to the name as it goes back in. Poe stays as
+the fallback. [ADR 0016](adr/0016-translating-from-files.md); the steps are in the `release`
+skill. Existing cards are unchanged. **Run the pipeline from a checkout that has this**: an
+older one drops the recorded model when it saves the cache.
+
+The proof, on the rules text and Q&A of 30 cards: 336 texts, 0 rejected, and every one of the
+37 terms follows the list in all six languages. Without the list, 2 (`en`) to 20 (`tc`) of them
+differed from the main live wording. Then a blind comparison against the live text, identical
+texts left out. **The comparers were the same model as the translator, and no native speaker
+took part**:
+
+| | tc | en | ko | th | id | es |
+|---|---:|---:|---:|---:|---:|---:|
+| new text better | 33 | 24 | 22 | 34 | 23 | 28 |
+| live text better | 1 | 3 | 1 | 1 | 7 | 0 |
+| equal | 20 | 25 | 30 | 21 | 22 | 23 |
+| serious errors, new / live | 0 / 4 | 0 / 2 | 0 / 0 | 0 / 2 | 0 / 4 | 0 / 1 |
+| minor errors, new / live | 12 / 55 | 3 / 25 | 4 / 29 | 3 / 41 | 14 / 30 | 8 / 33 |
+
+The compared text was from before the Korean particles were fitted. Afterwards all 22 places
+where the translator had written both forms were right.
 
 ✅ **The 3,337-card set is live** (2026-12-26) — 19 hPR promos, no new card numbers, a new
 rules notice, and the official list **put Selection Cup back on 649 existing cards**. See the
