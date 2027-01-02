@@ -58,6 +58,7 @@ export default defineNuxtPlugin(() => {
 
     const mode = morphMode({
       uaTransition,
+      touch: !window.matchMedia("(hover: hover) and (pointer: fine)").matches,
       reducedMotion: calm.value,
       viewTransitions: typeof document.startViewTransition === "function",
     });

@@ -50,13 +50,18 @@ export function morphKind(navigation: {
  *
  * `uaTransition` wins over everything: on a back swipe the browser has already slid the old
  * page away, and animating again plays the same move twice.
+ *
+ * `touch`: nothing travels on a phone or tablet. The owner tried it on one and wanted it gone:
+ * the card covers most of the screen there, so its way is short and the page around it jumps.
+ * The page fades in instead (`card-effects.css`).
  */
 export function morphMode(env: {
   uaTransition: boolean;
+  touch: boolean;
   reducedMotion: boolean;
   viewTransitions: boolean;
 }): MorphMode {
-  if (env.uaTransition) return "instant";
+  if (env.uaTransition || env.touch) return "instant";
   if (env.reducedMotion) return env.viewTransitions ? "calm" : "instant";
   return env.viewTransitions ? "transition" : "flight";
 }
@@ -78,17 +83,18 @@ export function visibleShare(box: Box, frame: Box): number {
 }
 
 /**
- * Below this the card cross-fades instead of moving.
+ * Below this the card fades instead of moving.
  *
- * A card scrolled almost off the screen would otherwise travel from a place nobody was looking.
+ * A card that is mostly off the screen would otherwise travel to a place nobody can see.
  */
-const ENOUGH_VISIBLE = 0.35;
+const ENOUGH_VISIBLE = 0.6;
 
+/** What can be seen: a tile under the bar at the bottom is not on the screen. */
 const screenBox = (): Box => ({
   left: 0,
   top: 0,
   right: window.innerWidth,
-  bottom: window.innerHeight,
+  bottom: document.querySelector("[data-bar]")?.getBoundingClientRect().top || window.innerHeight,
 });
 
 const onScreen = (element: HTMLElement): boolean =>

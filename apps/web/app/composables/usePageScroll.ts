@@ -13,6 +13,29 @@
 const places = new Map<number, number>();
 let at = 0;
 
+/**
+ * Go on scrolling while the page is still too short for where it was: a card's versions and Q&A
+ * may have to be fetched again. Ends when it arrives, after 3 s, or as soon as the reader does
+ * anything, because from then on the place is theirs.
+ */
+let stopFollowing = () => {};
+function follow(top: number) {
+  const theirs = ["pointerdown", "wheel", "keydown", "touchstart"] as const;
+  const grown = new ResizeObserver(() => {
+    window.scrollTo({ top, behavior: "instant" });
+    if (window.scrollY >= top - 1) stopFollowing();
+  });
+  const timer = setTimeout(() => stopFollowing(), 3000);
+  stopFollowing = () => {
+    clearTimeout(timer);
+    grown.disconnect();
+    for (const type of theirs) window.removeEventListener(type, stopFollowing, true);
+    stopFollowing = () => {};
+  };
+  for (const type of theirs) window.addEventListener(type, stopFollowing, true);
+  grown.observe(document.body);
+}
+
 const position = (): number =>
   Number((window.history.state as { position?: unknown } | null)?.position ?? 0);
 
@@ -25,6 +48,7 @@ export const usePageScroll = () => {
 
     /** Called as a navigation is about to change the page. */
     leave: () => {
+      stopFollowing();
       places.set(at, window.scrollY);
     },
 
@@ -37,7 +61,9 @@ export const usePageScroll = () => {
     /** Called once the new page is in the document. */
     settle: () => {
       if (pending.value === null) return;
-      window.scrollTo({ top: pending.value, behavior: "instant" });
+      const top = pending.value;
+      window.scrollTo({ top, behavior: "instant" });
+      if (window.scrollY < top - 1) follow(top);
       pending.value = null;
       // The browser reports a scroll with the next frame, and the card list must know now.
       window.dispatchEvent(new Event("scroll"));

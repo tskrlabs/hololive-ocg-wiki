@@ -278,8 +278,9 @@
 
   /* Thai stacks diacritics above *and* below the baseline, and has the longest median
      card name of any locale (16.6 width units against Latin's 13, measured in #37). The
-     default leading collides. */
-  :lang(th) {
+     default leading collides. On the body and not on every element, or a heading that sets its
+     own would be overruled by the spans inside it. */
+  body:lang(th) {
     line-height: 1.75;
   }
 

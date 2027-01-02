@@ -10,8 +10,10 @@
  * page and does nothing.
  *
  * - A dialog opened from a dialog takes its place, so Back does not walk through menus.
- * - A dialog that leads to a page is replaced by it (`go`), so Back from that page does not
- *   reopen the menu.
+ * - A dialog that leads to a page closes first, and the page is opened after that (`closeThen`),
+ *   so Back from that page does not reopen the menu. ⚠️ Not by putting the page in the dialog's
+ *   place: vue-router would give it the number of the entry before, and the two pages would
+ *   share one scroll position.
  * - `leaving` holds a second close until the first has arrived. A double tap on X would go back
  *   twice otherwise, and the second one is the page.
  */
@@ -76,10 +78,15 @@ export const useDialogs = () => {
     window.history.back();
   };
 
-  /** Run something after the dialog is gone from the history. */
+  /**
+   * Run something after the dialog is gone from the history.
+   *
+   * One task later: vue-router sees the same Back, and a navigation started before it has dealt
+   * with that would be cancelled by it.
+   */
   const closeThen = (then: () => void) => {
-    if (!current.value) return then();
-    queued = then;
+    if (!current.value && !leaving) return then();
+    queued = () => setTimeout(then);
     close();
   };
 
@@ -93,12 +100,7 @@ export const useDialogs = () => {
     next?.();
   };
 
-  /** Close without touching the history. For a navigation that replaces the entry. */
-  const forget = () => {
-    current.value = null;
-  };
-
-  return { current, open, close, closeThen, arrived, forget, hasEntry: () => entryDialog() !== null };
+  return { current, open, close, closeThen, arrived };
 };
 
 /** For tests: nothing may leak from one to the next. */

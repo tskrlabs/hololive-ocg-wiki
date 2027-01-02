@@ -194,6 +194,18 @@
 
 /* ---------------------------------------------------------------- the morph */
 
+/* Touch screens: no travelling card (`morphMode`), only a short fade. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .card-page {
+    animation: page-in 0.16s ease-out;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The page underneath is live and correct already. This is not enough for a tap to reach it:
    see `passTapsThrough` in `cardMorph.ts`. */
 ::view-transition {

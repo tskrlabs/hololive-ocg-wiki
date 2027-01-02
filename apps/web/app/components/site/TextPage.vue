@@ -12,7 +12,6 @@ watch(
 
 <template>
   <div class="page">
-    <PageClose />
     <div class="page-text">
       <h1 class="page-title">{{ title }}</h1>
       <slot />

@@ -345,7 +345,8 @@
     "oshi": "Oshi",
     "main": "Principal",
     "yell": "Cheer",
-    "foldHand": "Mostrar u ocultar las cartas del mazo"
+    "foldHand": "Mostrar u ocultar las cartas del mazo",
+    "back": "Volver"
   },
   "card": {
     "copy": "Copiar",

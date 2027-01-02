@@ -73,7 +73,6 @@ const openMine = () => {
 
 <template>
   <div class="page">
-    <PageClose />
     <template v-if="deck">
       <p><span class="state">{{ $t("deck.shared") }}</span></p>
       <h1 class="page-title mt-2">{{ deckName(deck) }}</h1>

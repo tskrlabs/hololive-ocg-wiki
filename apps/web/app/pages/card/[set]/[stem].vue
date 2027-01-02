@@ -115,7 +115,6 @@ watchEffect(() => {
 
 <template>
   <div v-if="status === 'ready' && card" class="card-page">
-    <PageClose />
     <div class="left">
       <div class="hold">
         <CardArt
@@ -154,7 +153,6 @@ watchEffect(() => {
   </div>
 
   <div v-else-if="status === 'loading'" class="card-page" aria-busy="true">
-    <PageClose />
     <div class="left"><div class="hold"><div class="art animate-pulse" /></div></div>
     <div class="right grid content-start gap-3">
       <div class="h-14 w-2/3 animate-pulse rounded-2xl bg-muted" />
@@ -164,7 +162,6 @@ watchEffect(() => {
 
   <!-- Gone and not coming back. The Worker answers a real 404 for it, so a crawler agrees. -->
   <div v-else class="page">
-    <PageClose />
     <template v-if="status === 'notFound'">
       <h1 class="page-title">{{ $t("Card not found") }}</h1>
       <p class="my-3">{{ $t("errors.card.notFound.detail") }}</p>
@@ -188,15 +185,10 @@ watchEffect(() => {
   margin: 0 auto;
   padding: 8px 32px calc(190px + env(safe-area-inset-bottom));
 }
-.card-page > :deep(.page-close) {
-  float: none;
-  grid-area: 1 / 2;
-  justify-self: end;
-  margin: 0;
-}
 .left {
   position: sticky;
-  top: 20px;
+  /* Below the top bar, which stays too. */
+  top: 72px;
   grid-area: 1 / 1;
 }
 .hold {
@@ -241,7 +233,7 @@ watchEffect(() => {
     padding: 0 0 calc(170px + env(safe-area-inset-bottom));
   }
   .left {
-    top: 8px;
+    top: 58px;
     padding: 0 20px;
   }
   .hold {
@@ -257,12 +249,6 @@ watchEffect(() => {
   }
   .page-title {
     font-size: clamp(32px, 10vw, 50px);
-    padding-right: 0;
-  }
-  .card-page > :deep(.page-close) {
-    position: fixed;
-    top: max(52px, env(safe-area-inset-top));
-    right: 10px;
   }
 }
 </style>

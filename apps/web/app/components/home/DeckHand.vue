@@ -394,6 +394,7 @@ const openHeld = (event: MouseEvent) => {
   position: fixed;
   z-index: 45;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   width: 236px;
   padding: 8px;
@@ -434,9 +435,7 @@ const openHeld = (event: MouseEvent) => {
 }
 .menu-name :is(b, small) {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .menu-name b {
   font-size: 14px;

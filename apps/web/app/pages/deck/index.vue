@@ -28,7 +28,6 @@ const undo = () => {
 
 <template>
   <div class="page">
-    <PageClose />
     <template v-if="deck">
       <h1 class="page-title">{{ deckName(deck) }}</h1>
       <p v-if="deck.author" class="mt-1 text-[17px] text-muted-foreground">

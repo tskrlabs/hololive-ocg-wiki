@@ -19,17 +19,15 @@ export const usePageNav = () => {
     return typeof back === "string" ? back : null;
   };
 
-  const go = (to: string, options: { replace?: boolean } = {}) => {
-    // A dialog's entry is used up by the page it leads to.
-    if (dialogs.hasEntry()) {
-      dialogs.forget();
-      if (router.currentRoute.value.fullPath === to) return dialogs.close();
-      return void router.replace(to);
-    }
+  const open = (to: string, options: { replace?: boolean }) => {
     if (router.currentRoute.value.fullPath === to) return;
     if (!options.replace && previous() === to) return router.back();
     if (options.replace) return void router.replace(to);
     return void router.push(to);
+  };
+
+  const go = (to: string, options: { replace?: boolean } = {}) => {
+    dialogs.closeThen(() => open(to, options));
   };
 
   const closePage = () => {

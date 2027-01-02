@@ -165,7 +165,6 @@
     padding: 8px 32px calc(190px + env(safe-area-inset-bottom));
   }
   .page-title {
-    padding-right: 56px;
     font-size: clamp(34px, 5vw, 68px);
     font-weight: 900;
     font-stretch: 120%;

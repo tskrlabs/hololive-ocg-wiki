@@ -345,7 +345,8 @@
     "oshi": "Oshi",
     "main": "Utama",
     "yell": "Yell",
-    "foldHand": "Tampilkan atau sembunyikan kartu deck"
+    "foldHand": "Tampilkan atau sembunyikan kartu deck",
+    "back": "Kembali"
   },
   "card": {
     "copy": "Salin",

@@ -345,7 +345,8 @@
     "oshi": "Oshi",
     "main": "Main",
     "yell": "Cheer",
-    "foldHand": "Show or hide the cards of your deck"
+    "foldHand": "Show or hide the cards of your deck",
+    "back": "Back"
   },
   "card": {
     "copy": "Copy",

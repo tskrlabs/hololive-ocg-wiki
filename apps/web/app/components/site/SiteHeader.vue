@@ -2,12 +2,32 @@
 /**
  * Brand, event rules, language, menu. Everything else is in the bar at the bottom, in reach of
  * a thumb, or in the menu (ADR 0017 D5).
+ *
+ * On every page but the card list it also has the way back, and stays at the top while the page
+ * scrolls under it. A cross floating over the page lay on the menu on a phone, and on whatever
+ * had scrolled below it.
  */
-import { Languages, Menu } from "lucide-vue-next";
+import { ArrowLeft, Languages, Menu } from "lucide-vue-next";
 
 const { locale, locales } = useI18n();
 const localePath = useLocalePath();
 const dialogs = useDialogs();
+const route = useRoute();
+const { closePage } = usePageNav();
+
+const isPage = computed(() => route.path !== localePath("/"));
+/** Something is scrolled under it, so it needs a ground of its own. */
+const over = ref(false);
+useEventListener(window, "scroll", () => { over.value = window.scrollY > 4; }, { passive: true });
+
+useEventListener(window, "keydown", (event: KeyboardEvent) => {
+  // Esc in a field clears or leaves the field. A dialog takes its own.
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  if (!isPage.value || dialogs.current.value) return;
+  if ((event.target as Element | null)?.closest?.("input, textarea, select, [role='listbox']")) return;
+  event.preventDefault();
+  closePage();
+});
 
 const languageName = computed(
   () => locales.value.find((entry) => entry.code === locale.value)?.name ?? locale.value,
@@ -15,7 +35,10 @@ const languageName = computed(
 </script>
 
 <template>
-  <header class="top">
+  <header class="top" :class="{ page: isPage, over }">
+    <button v-if="isPage" type="button" class="top-link back" :aria-label="$t('bar.back')" data-back @click="closePage">
+      <ArrowLeft class="size-6" aria-hidden="true" />
+    </button>
     <NuxtLink :to="localePath('/')" class="brand">Hololive OCG Wiki</NuxtLink>
     <NuxtLink :to="localePath('/event-rules')" class="top-link wide">
       {{ $t("eventRules.title") }}
@@ -42,6 +65,28 @@ const languageName = computed(
   gap: 2px;
   height: 60px;
   padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+}
+.top.page {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+}
+.top.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.top.page.over::before {
+  opacity: 1;
+}
+.back {
+  width: 48px;
+  margin-left: -14px;
 }
 .brand {
   display: inline-flex;

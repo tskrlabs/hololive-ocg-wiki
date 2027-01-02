@@ -38,7 +38,7 @@ describe("which navigations are a card opening or closing", () => {
 });
 
 describe("how it is shown", () => {
-  const env = { uaTransition: false, reducedMotion: false, viewTransitions: true };
+  const env = { uaTransition: false, touch: false, reducedMotion: false, viewTransitions: true };
 
   it("prefers a view transition, and falls back to a flight", () => {
     expect(morphMode(env)).toBe("transition");
@@ -48,6 +48,11 @@ describe("how it is shown", () => {
   it("does not repeat a back swipe the browser already animated", () => {
     expect(morphMode({ ...env, uaTransition: true })).toBe("instant");
     expect(morphMode({ ...env, uaTransition: true, viewTransitions: false })).toBe("instant");
+  });
+
+  it("moves nothing on a touch screen", () => {
+    expect(morphMode({ ...env, touch: true })).toBe("instant");
+    expect(morphMode({ ...env, touch: true, reducedMotion: true })).toBe("instant");
   });
 
   it("moves nothing under reduced motion", () => {

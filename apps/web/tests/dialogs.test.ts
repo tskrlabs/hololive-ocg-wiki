@@ -86,12 +86,14 @@ describe("a dialog", () => {
 });
 
 describe("going to a page", () => {
-  it("uses up the entry of the dialog it came from", () => {
+  it("closes the dialog it came from first, so each page has an entry of its own", async () => {
     useDialogs().open("menu");
+    router.push.mockImplementation(() => expect(at).toBe(0));
     usePageNav().go("/en/status");
-    expect(router.replace).toHaveBeenCalledWith("/en/status");
-    expect(router.push).not.toHaveBeenCalled();
     expect(useDialogs().current.value).toBeNull();
+    await settle();
+    expect(router.push).toHaveBeenCalledWith("/en/status");
+    expect(router.replace).not.toHaveBeenCalled();
   });
 
   it("is a step back when that is where you came from", () => {

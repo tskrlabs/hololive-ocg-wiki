@@ -42,8 +42,7 @@ await load();
 
 const pastShown = computed(() => pastOnly(past.value ?? [], current.value ?? []));
 
-// The notices arrive after the browser has tried the `#anchor`, and the scroll region is
-// this page's own element rather than the document (#44), so the jump is made here.
+// The notices arrive after the browser has tried the `#anchor`, so the jump is made here.
 const route = useRoute();
 onMounted(() => {
   const id = route.hash.slice(1);

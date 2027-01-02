@@ -79,7 +79,6 @@ const restore = async (event: Event) => {
 
 <template>
   <div class="page">
-    <PageClose />
     <h1 class="page-title">{{ $t("deck.myDecks") }}</h1>
     <div class="mt-3 flex flex-wrap gap-2">
       <button type="button" class="btn btn-primary" @click="create">{{ $t("New Deck") }}</button>
