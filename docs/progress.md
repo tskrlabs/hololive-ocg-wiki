@@ -9,6 +9,31 @@ box above the results, over a committed archive of the official rules notices (#
 [ADR 0015](adr/0015-event-rules-archive.md)). Three notices the official site had removed
 were recovered, each verified against the source hash in the translation cache.
 
+🚧 **The old Q&A, re-translated** (prepared 2027-01-02, not live, #81) — the 586 `legacy`
+Q&A entries in each of `id`, `tc`, `es`, `en` and `ko`, done over under the current prompt:
+232 calls, 1,150,458 tokens. `th` was the pilot and is unchanged. Two passes over the result
+cost nothing and are in this change:
+
+- **Rulings that said the wrong thing.** 17 Chinese answers opened 「不，可以」 ("no, you can")
+  where the Japanese says いいえ、できません. Every yes/no ruling in the five locales was then
+  compared with the Japanese, which found two more kinds: Q283 (`en`, `es`) took the Life from
+  the wrong player, and Q429 (`en`, `id`) said "or" for "and". With 17 smaller slips they are
+  38 entries in `pipeline/corrections/`.
+- **Skills under another name than their card.** The model translates a quoted skill afresh in
+  every ruling. `normalise-cache` now gives it the card's wording (`quoted_names.py`), and
+  lists the few it cannot pair safely instead of guessing.
+
+| | id | tc | es | en | ko |
+|---|---:|---:|---:|---:|---:|
+| units leaking kana, of 723 | 317 → 6 | 201 → 5 | 181 → 1 | 142 → 0 | 56 → 4 |
+| quoted skills named as on the card, of 492 | 159 → 481 | 362 → 490 | 143 → 485 | 173 → 487 | 344 → 492 |
+
+Only Q&A text changes. Expect 10 artifacts (29.6 MB), no images, and 1,114 cards / ~23,448
+rows in D1. **One seed covers all five locales**: a card's Q&A row holds every language, so
+splitting them over days writes the same rows again each time. The text is in the translation
+cache, so the merge alone changes nothing on the site; `publish` and `seed` must run where that
+cache lives.
+
 🚧 **Name corrections** (prepared 2026-12-28, not live, #106) — seven characters and three set
 names now use the official spelling: 熱千めら, 百灯キョーコ, 春先のどか, 火威青,
 ラオーラ・パンテーラ, 響咲リオナ (Korean), 鈴鳴つづり, two FLOW GLOW decks and Ayakashi

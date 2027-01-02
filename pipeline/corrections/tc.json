@@ -54,6 +54,516 @@
       "source": "[コラボポジション限定]相手のターンで、自分のホロメンがダウンした時、自分のライフが相手以下なら、自分のアーカイブのカード名に「パソコン」を含むアイテム1枚を手札に戻せる。",
       "value": "[僅限合作位]在對手的回合中，當自己的holomen倒下時，若自己的生命值不大於對手，則可以將自己存檔區中1張卡名含有「電腦」的道具返回手牌。",
       "note": "#27 — the rule matches on a card-name substring, and every locale translates those card names (Gaming PC / 電競電腦), so leaving `パソコン` here made the rule unfollowable: no card on the site displays that string."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q15（2024.09.21）",
+        "question": "hSD01-019〈スゴイパソコン〉の「このカードは、自分のエール１枚をアーカイブしなければ使えない。」とは、エールデッキにあるエールをアーカイブにすることはできますか？",
+        "answer": "いいえ、できません。能力でカード名やカードタイプのみを指定されている場合は、ステージにあるカードのみを選ぶことができます。",
+        "related_cards": {
+          "raw_html": "[hSD01-019 ： スゴイパソコン]",
+          "card_number": [
+            "hSD01-019"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q15（2024.09.21）",
+        "question": "hSD01-019〈厲害的電腦〉的「使用這張卡時，必須將自己的1張能量咭存檔。」是指可以將能量牌組中的能量存檔嗎？",
+        "answer": "不，不可以。若能力只指定卡牌名稱或卡牌類型，則只能選擇舞台上的卡牌。",
+        "related_cards": {
+          "raw_html": "[hSD01-019 ： スゴイパソコン]",
+          "card_number": [
+            "hSD01-019"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q235（2024.12.12）",
+        "question": "hBP02-004〈沙花叉クロヱ〉の推しスキル「ぽえぽえぽえ～」で公開した3枚は、アーカイブするカードとデッキの上に戻すカードを分けることができますか？",
+        "answer": "いいえ、できません。3枚全てをアーカイブするか、3枚全てをデッキの上に戻してください。",
+        "related_cards": {
+          "raw_html": "[hBP02-004 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-004"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q235（2024.12.12）",
+        "question": "使用 hBP02-004〈沙花叉克蘿耶〉的推技能「poepoepoe～」公開的3張牌，可以把要放入 Archive 的牌和要放回牌組頂的牌分開處理嗎？",
+        "answer": "不，不可以。請將3張牌全部放入 Archive，或將3張牌全部放回牌組頂。",
+        "related_cards": {
+          "raw_html": "[hBP02-004 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-004"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q292（2025.02.14）",
+        "question": "hSD07-007〈不知火フレア〉のブルームエフェクト「また一つ成長した私を」は、コラボホロメンと交代した時にもホロパワーを貯めることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hSD07-007 ： 不知火フレア]",
+          "card_number": [
+            "hSD07-007"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q292（2025.02.14）",
+        "question": "hSD07-007〈不知火芙蕾雅〉的 Bloom 效果「請看看又成長了一點的我」，在與合作 Holomen 交換時也可以累積 Holopower 嗎？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hSD07-007 ： 不知火フレア]",
+          "card_number": [
+            "hSD07-007"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q415（2025.06.20）",
+        "question": "自分の推しホロメンがhBP04-006〈大空スバル〉で、センターホロメンとバックホロメン1人がhBP04-067〈大空スバル〉の時、相手がhBP01-087〈こぼ・かなえる〉のアーツ「雨のマントラ」を使いました。バックホロメンのhBP04-067〈大空スバル〉に、能力による20ダメージが与えられる時に推しスキル「メンタル！ フィジカル！ パッション！」を使った場合、その後のセンターホロメンのhBP04-067〈大空スバル〉に与えられる40ダメージを-30することはできますか？",
+        "answer": "いいえ、できません。一度に受けるダメージを減らす能力のため、推しスキルを使ったタイミングのダメージのみしか減らせません。",
+        "related_cards": {
+          "raw_html": "[hBP01-087 ： こぼ・かなえる]\n[hBP04-006 ： 大空スバル]\n[hBP04-067 ： 大空スバル]",
+          "card_number": [
+            "hBP01-087",
+            "hBP04-006",
+            "hBP04-067"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q415（2025.06.20）",
+        "question": "當自己的推Holomen是 hBP04-006〈大空昴〉，且 Center Holomen 與 1 名 Back Holomen 都是 hBP04-067〈大空昴〉時，對手使用了 hBP01-087〈こぼ・かなえる〉的藝能「雨之真言」。此時，若在 Back Holomen 的 hBP04-067〈大空昴〉將因能力受到 20 傷害時使用推技能「精神！肉體！熱情！」，之後可以將給予 Center Holomen 的 hBP04-067〈大空昴〉的 40 傷害 -30 嗎？",
+        "answer": "不，不可以。因為這是減少一次所受傷害的能力，所以只能減少使用推技能當下的那次傷害。",
+        "related_cards": {
+          "raw_html": "[hBP01-087 ： こぼ・かなえる]\n[hBP04-006 ： 大空スバル]\n[hBP04-067 ： 大空スバル]",
+          "card_number": [
+            "hBP01-087",
+            "hBP04-006",
+            "hBP04-067"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q428（2025.08.22）",
+        "question": "自分のhBP04-037〈一条莉々華〉のアーツ「お？　喧嘩する？」の能力で、アーツのダメージ80と特殊ダメージ50と特殊ダメージ30を与えました。hBP04-006〈大空スバル〉の推しスキル「メンタル！ フィジカル！ パッション！」は、1ターンの間に、相手のホロメンからの特殊ダメージや、アーツによるダメージそれぞれに-30を割り振ることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hBP04-006 ： 大空スバル]\n[hBP04-037 ： 一条莉々華]",
+          "card_number": [
+            "hBP04-006",
+            "hBP04-037"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q428（2025.08.22）",
+        "question": "自己的hBP04-037〈一条莉莉華〉以藝能「哦？要打架嗎？」的能力，造成了藝能傷害80、特殊傷害50以及特殊傷害30。hBP04-006〈大空昴〉的推技能「精神！肉體！熱情！」，可以在1回合內，分別把來自對手Holomen的特殊傷害，以及藝能造成的傷害各分配-30嗎？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hBP04-006 ： 大空スバル]\n[hBP04-037 ： 一条莉々華]",
+          "card_number": [
+            "hBP04-006",
+            "hBP04-037"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q466（2025.09.12）",
+        "question": "マスコットが付いているhBP05-070〈白上フブキ〉がアーツ「フブキカフェにようこそ」を使いました。この場合、すでにマスコットが付いているhBP05-070〈白上フブキ〉にマスコットを付けようとすることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hBP05-070 ： 白上フブキ]",
+          "card_number": [
+            "hBP05-070"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q466（2025.09.12）",
+        "question": "帶有吉祥物的 hBP05-070〈白上吹雪〉使用了藝術技「歡迎來到吹雪咖啡廳」。在這種情況下，可以對已經帶有吉祥物的 hBP05-070〈白上吹雪〉再附上吉祥物嗎？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hBP05-070 ： 白上フブキ]",
+          "card_number": [
+            "hBP05-070"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q505（2025.12.12）",
+        "question": "hBP06-005〈ハコス・ベールズ〉のSP推しスキル「🎲ƎNOZ N∩Ⅎ ƎH⊥ O⊥ ƎWOϽ˥ƎM🎲」の能力は、サイコロを振らずに処理を終えることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hBP06-005 ： ハコス・ベールズ]",
+          "card_number": [
+            "hBP06-005"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q505（2025.12.12）",
+        "question": "hBP06-005〈哈克斯・貝爾茲〉的SP推技能「🎲ƎNOZ N∩Ⅎ ƎH⊥ O⊥ ƎWOϽ˥ƎM🎲」的能力，可以不擲骰子就結束處理嗎？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hBP06-005 ： ハコス・ベールズ]",
+          "card_number": [
+            "hBP06-005"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q516（2025.12.12）",
+        "question": "hBP06-020〈響咲リオナ〉のアーツ「レゾナンスロア」の能力は、1枚ずつアーカイブしたカードを見て、好きなタイミングで終えることはできますか？",
+        "answer": "いいえ、できません。この場合、アーカイブする枚数を宣言してからデッキをアーカイブします。",
+        "related_cards": {
+          "raw_html": "[hBP06-020 ： 響咲リオナ]",
+          "card_number": [
+            "hBP06-020"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q516（2025.12.12）",
+        "question": "hBP06-020〈響咲莉歐娜〉的藝術技「共鳴咆哮」的能力，可以一張一張查看送入 Archive 的卡，並在喜歡的時機停止嗎？",
+        "answer": "不，不可以。這種情況下，必須先宣告要送入 Archive 的張數，之後再將牌庫送入 Archive。",
+        "related_cards": {
+          "raw_html": "[hBP06-020 ： 響咲リオナ]",
+          "card_number": [
+            "hBP06-020"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q523（2025.12.12）",
+        "question": "hBP06-039〈百鬼あやめ〉のアーツ「百鬼乱舞 -朧月-」の能力は、1枚ずつアーカイブしたエールカードを見て、好きなタイミングでアーカイブを止めることはできますか？",
+        "answer": "いいえ、できません。この場合、アーカイブする枚数を宣言してからエールデッキをアーカイブします。",
+        "related_cards": {
+          "raw_html": "[hBP06-039 ： 百鬼あやめ]",
+          "card_number": [
+            "hBP06-039"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q523（2025.12.12）",
+        "question": "hBP06-039〈百鬼綾目〉的招式「百鬼亂舞 -朧月-」的能力，可以一邊逐張查看被歸檔的應援卡，一邊在自己喜歡的時機停止歸檔嗎？",
+        "answer": "不，不可以。在這種情況下，必須先宣言要歸檔的張數，之後再將應援牌組歸檔。",
+        "related_cards": {
+          "raw_html": "[hBP06-039 ： 百鬼あやめ]",
+          "card_number": [
+            "hBP06-039"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q535（2025.12.12）",
+        "question": "hBP06-096〈2人あわせてラムダック！〉は、同じhBP06-083〈ラムダック〉を2回選ぶことはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hBP06-083 ： ラムダック]\n[hBP06-096 ： 2人あわせてラムダック！]",
+          "card_number": [
+            "hBP06-083",
+            "hBP06-096"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q535（2025.12.12）",
+        "question": "hBP06-096〈兩人合起來就是拉姆達克！〉可以選擇同一張 hBP06-083〈拉姆達克〉兩次嗎？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hBP06-083 ： ラムダック]\n[hBP06-096 ： 2人あわせてラムダック！]",
+          "card_number": [
+            "hBP06-083",
+            "hBP06-096"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q560（2026.01.16）",
+        "question": "自分のステージのDebutホロメンの〈宝鐘マリン〉をhBP02-032〈宝鐘マリン〉にBloomさせました。このとき、ブルームエフェクト「宝鐘の海賊団」を使用しませんでした。その後、同ターン中にhBP06-090〈ブルームステージ〉を使用して、hBP02-032〈宝鐘マリン〉をもう一度hBP02-032〈宝鐘マリン〉にBloomさせました。この2度目のBloomで、ブルームエフェクト「宝鐘の海賊団」を使用することはできますか？",
+        "answer": "いいえ、使用できません。ブルームエフェクトはすべて強制発揮のため、すでに1度目のBloomで、ブルームエフェクト「宝鐘の海賊団」を使用している扱いとなります。そのため『自分のブルームエフェクト「宝鐘の海賊団」はターンに1回しか使えない。』が有効となっており、同じターンの間、ブルームエフェクト「宝鐘の海賊団」は使用できません。",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]\n[hBP06-090 ： ブルームステージ]",
+          "card_number": [
+            "hBP02-032",
+            "hBP06-090"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q560（2026.01.16）",
+        "question": "將自己舞台上 Debut holomen 的〈寶鐘瑪琳〉 Bloom 成 hBP02-032〈寶鐘瑪琳〉時，當下沒有使用 Bloom Effect「寶鐘的海賊團」。之後，在同一回合中使用 hBP06-090〈Bloom舞台〉，再次將 hBP02-032〈寶鐘瑪琳〉 Bloom 成另一張 hBP02-032〈寶鐘瑪琳〉。這次第2次的 Bloom，可以使用 Bloom Effect「寶鐘的海賊團」嗎？",
+        "answer": "不可以使用。由於所有 Bloom Effect 都是強制發揮，因此即使在第1次 Bloom 時沒有實際處理，也視為已經使用過 Bloom Effect「寶鐘的海賊團」。因此，「自己的 Bloom Effect『寶鐘的海賊團』一回合只能使用1次。」會生效，在同一回合中，Bloom Effect「寶鐘的海賊團」不能再次使用。",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]\n[hBP06-090 ： ブルームステージ]",
+          "card_number": [
+            "hBP02-032",
+            "hBP06-090"
+          ]
+        }
+      },
+      "note": "#81: skill name left half in Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q602（2026.03.02）",
+        "question": "自分のhSD01-013〈SorAZ〉が1人いる時、hBP07-068〈AZKi〉がコラボしました。この場合、コラボエフェクト「共に歩んできた軌跡」の能力で、hSD01-013〈SorAZ〉を〈ときのそら〉、〈SorAZ〉の2人分として数えることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hSD01-013 ： SorAZ]\n[hBP07-068 ： AZKi]",
+          "card_number": [
+            "hSD01-013",
+            "hBP07-068"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q602（2026.03.02）",
+        "question": "當自己場上有 1 張 hSD01-013〈SorAZ〉時，hBP07-068〈AZKi〉進行了合作。這種情況下，是否可以藉由合作效果「一路共同走來的軌跡」的能力，將 hSD01-013〈SorAZ〉同時作為〈時乃空〉與〈SorAZ〉兩人份來計算？",
+        "answer": "不，不可以。",
+        "related_cards": {
+          "raw_html": "[hSD01-013 ： SorAZ]\n[hBP07-068 ： AZKi]",
+          "card_number": [
+            "hSD01-013",
+            "hBP07-068"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q622（2026.04.16）",
+        "question": "hSD15-005〈儒烏風亭らでん〉が相手のターンでダウンした時、ギフト「体力作り頑張るぞー！！！！！」の能力で他のホロメンにエールを付け替えるのはいつになりますか？",
+        "answer": "hSD15-005〈儒烏風亭らでん〉のダウン処理として、「ダウンした時」の能力を先に処理します。この場合、エール1枚を他のホロメンに付け替えてから、hSD15-005〈儒烏風亭らでん〉をアーカイブし、自分のライフを1つ減らします。ライフを1枚を表向きにし、自分のステージのホロメンにそのエールを送ります。",
+        "related_cards": {
+          "raw_html": "[hSD15-005 ： 儒烏風亭らでん]",
+          "card_number": [
+            "hSD15-005"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q622（2026.04.16）",
+        "question": "當 hSD15-005〈儒烏風亭らでん〉在對手回合倒下時，Gift「要努力鍛鍊體力喔—！！！！！」的能力將應援改附到其他 holomen，會是在什麼時候進行？",
+        "answer": "作為 hSD15-005〈儒烏風亭らでん〉的倒下處理，會先處理「倒下時」的能力。此時，先將1張應援改附到其他 holomen，之後將 hSD15-005〈儒烏風亭らでん〉放入 Archive，自己的生命減少1。將1張生命牌翻為正面，並將那張應援送給自己舞台上的 holomen。",
+        "related_cards": {
+          "raw_html": "[hSD15-005 ： 儒烏風亭らでん]",
+          "card_number": [
+            "hSD15-005"
+          ]
+        }
+      },
+      "note": "#81: a Korean letter inside a Japanese word."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q657（2026.06.12）",
+        "question": "hBP08-045〈ハコス・ベールズ〉のコラボエフェクト「今年は豊作になりそうやねん！」の能力を使った後、hBP06-005〈ハコス・ベールズ〉の推しスキル「混沌の化身」の能力でサイコロを振り、6が出ました。この場合、12枚になるまでカードを引かず、6枚まで引くことはできますか？",
+        "answer": "いいえ、できません。この場合、サイコロの目の数すべてを倍として扱うため、必ず12枚になるまで引きます。",
+        "related_cards": {
+          "raw_html": "[hBP06-005 ： ハコス・ベールズ]\n[hBP08-045 ： ハコス・ベールズ]",
+          "card_number": [
+            "hBP06-005",
+            "hBP08-045"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q657（2026.06.12）",
+        "question": "在使用 hBP08-045〈哈克斯・貝爾茲〉的合作效果「今年看來會大豐收呢！」的能力後，因 hBP06-005〈哈克斯・貝爾茲〉的推技能「混沌的化身」的能力擲骰子並擲出 6。此時，可以不抽到 12 張，而只抽到 6 張嗎？",
+        "answer": "不，不可以。在此情況下，骰子的點數全部都視為加倍，因此一定要抽到 12 張為止。",
+        "related_cards": {
+          "raw_html": "[hBP06-005 ： ハコス・ベールズ]\n[hBP08-045 ： ハコス・ベールズ]",
+          "card_number": [
+            "hBP06-005",
+            "hBP08-045"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q746（2026.09.11）",
+        "question": "hBP09-102〈ばんちょーダンス〉の能力は、ホロパワーからカードを手札に加えないことはできますか？",
+        "answer": "いいえ、できません。ホロパワーが1枚以上ある場合、1枚は手札に加える必要があります。",
+        "related_cards": {
+          "raw_html": "[hBP09-102 ： ばんちょーダンス]",
+          "card_number": [
+            "hBP09-102"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q746（2026.09.11）",
+        "question": "hBP09-102〈番長舞蹈〉的能力，可以選擇不從 holo能量加入卡片到手牌嗎？",
+        "answer": "不，不可以。如果有1張以上的 holo能量，就必須將1張加入手牌。",
+        "related_cards": {
+          "raw_html": "[hBP09-102 ： ばんちょーダンス]",
+          "card_number": [
+            "hBP09-102"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q758（2026.10.23）",
+        "question": "自分のアーカイブのエールが2枚以上の場合、hSD20-011〈宙科そぴあ〉のコラボエフェクト「（自称）天才宇宙飛行士」の能力で、#アソビ★まわり隊！を持つホロメンにエールを1枚のみ送ることはできますか？",
+        "answer": "いいえ、できません。必ず2枚送ります。",
+        "related_cards": {
+          "raw_html": "[hSD20-011 ： 宙科そぴあ]",
+          "card_number": [
+            "hSD20-011"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q758（2026.10.23）",
+        "question": "當自己存檔區的 Cheer 有2張以上時，可以透過 hSD20-011〈宙科そぴあ〉的合作效果「（自稱）天才太空人」的能力，只將1張 Cheer 附給持有 #アソビ★まわり隊！ 的 holomen 嗎？",
+        "answer": "不，不可以。必須附2張。",
+        "related_cards": {
+          "raw_html": "[hSD20-011 ： 宙科そぴあ]",
+          "card_number": [
+            "hSD20-011"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q761（2026.11.13）",
+        "question": "hEB01-024〈博衣こより〉のアーツ「皆にはナイショの、特別な時間…♡」の能力で、自分のデッキの上からカードを公開し、その中にホロメンが5枚ありました。この場合、自分のホロメン5人のHPをそれぞれ20ずつ回復できますか？",
+        "answer": "いいえ、できません。この場合、hEB01-024〈博衣こより〉のアーツを+100し、自分のホロメン1人のHPを100回復させ、公開したカードをデッキに戻してシャッフルします。",
+        "related_cards": {
+          "raw_html": "[hEB01-024 ： 博衣こより]",
+          "card_number": [
+            "hEB01-024"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q761（2026.11.13）",
+        "question": "透過 hEB01-024〈博衣こより〉的 Arts「瞞著大家的，特別時光…♡」的能力，公開了自己牌庫頂部的卡牌，其中有5張 holomen。這種情況下，可以讓自己5位 holomen 的 HP 各自回復20嗎？",
+        "answer": "不，不可以。這種情況下，hEB01-024〈博衣こより〉的 Arts 增加+100，讓自己1位 holomen 的 HP 回復100，然後將公開的卡牌放回牌庫並洗牌。",
+        "related_cards": {
+          "raw_html": "[hEB01-024 ： 博衣こより]",
+          "card_number": [
+            "hEB01-024"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q765（2026.11.13）",
+        "question": "hBP09-001〈大空スバル〉の推しスキル「大空警察出動！」の能力で、自分のステージの〈大空スバル〉1人をデッキの〈大空スバル〉を使ってBloomさせることはできますか？",
+        "answer": "いいえ、できません。この能力は、Bloomさせるのではなく、選んだホロメンと同じBloomレベルの〈大空スバル〉をステージに直接出します。",
+        "related_cards": {
+          "raw_html": "[hBP09-001 ： 大空スバル]",
+          "card_number": [
+            "hBP09-001"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q765（2026.11.13）",
+        "question": "可以透過 hBP09-001〈大空昴〉的推技能「大空警察出動！」的能力，使用牌庫中的〈大空昴〉讓自己舞台上的1位〈大空昴〉進行 Bloom 嗎？",
+        "answer": "不，不可以。這個能力不是讓其進行 Bloom，而是將與所選 holomen 具有相同 Bloom 等級的〈大空昴〉直接放到舞台上。",
+        "related_cards": {
+          "raw_html": "[hBP09-001 ： 大空スバル]",
+          "card_number": [
+            "hBP09-001"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q766（2026.11.13）",
+        "question": "自分のホロパワーが10枚ある時、hBP09-022〈角巻わため〉のブルームエフェクト「わためいとの楽園」の能力で、相手のバックポジションのDebutホロメン1人を2ndホロメンにしました。この場合、選んだホロメンにhSD17-010〈ステラ〉を使うことはできますか？",
+        "answer": "いいえ、できません。hBP09-022〈角巻わため〉のブルームエフェクト「わためいとの楽園」の能力で選んだホロメンはDebutホロメンとも2ndホロメンとも扱われるため、そのホロメンにhSD17-010〈ステラ〉を使うことはできません。",
+        "related_cards": {
+          "raw_html": "[hBP09-022 ： 角巻わため]\n[hSD17-010 ： ステラ]",
+          "card_number": [
+            "hBP09-022",
+            "hSD17-010"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q766（2026.11.13）",
+        "question": "當自己的 holo Power 有10張時，透過 hBP09-022〈角卷綿芽〉的 Bloom 效果「WataMate的樂園」的能力，將對手後排位置的1位 Debut holomen 視為 2nd holomen。此時，可以對所選的 holomen 使用 hSD17-010〈Stella〉嗎？",
+        "answer": "不，不可以。由於透過 hBP09-022〈角卷綿芽〉的 Bloom 效果「WataMate的樂園」能力所選擇的 holomen，會同時視為 Debut holomen 與 2nd holomen，因此不能對那位 holomen 使用 hSD17-010〈Stella〉。",
+        "related_cards": {
+          "raw_html": "[hBP09-022 ： 角巻わため]\n[hSD17-010 ： ステラ]",
+          "card_number": [
+            "hBP09-022",
+            "hSD17-010"
+          ]
+        }
+      },
+      "note": "#81: the answer said the opposite of the Japanese."
     }
   ]
 }
