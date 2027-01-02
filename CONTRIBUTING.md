@@ -40,6 +40,7 @@ Open a PR directly. No issue needed.
 | **Site copy and its translations** | `apps/web/i18n/locales/*.json` |
 | **Card translation fixes** | `pipeline/corrections/*.json` — see [below](#fixing-card-text) |
 | **Character and set names** | `pipeline/glossary/*.json` |
+| **The wording of a game term** | `pipeline/glossary/terms.json` — see [below](#fixing-card-text) |
 | **Docs** | `README.md`, this file, `docs/` |
 | **Tests** | anywhere — a failing test that demonstrates a bug is a complete contribution on its own |
 
@@ -51,9 +52,9 @@ before you spend time:
 | | Why |
 |---|---|
 | **The card contract** (`packages/schema/`) | it generates the TS types, the D1 DDL and the fixtures; changing it is a migration, not an edit |
-| **The pipeline** (`pipeline/`) | its outputs are paid (translation) or destructive (reseed) |
+| **The pipeline** (`pipeline/`) | its outputs are expensive (translation) or destructive (reseed) |
 | **Card *data*** | scraped from the official site, not editable here — but a bad *translation* is a PR, see [below](#fixing-card-text) |
-| **Anything needing credentials** | a paid Poe key, R2 or D1 tokens, or Workers access |
+| **Anything needing credentials** | R2 or D1 tokens, a paid Poe key (the translation fallback), or Workers access |
 
 If a change needs one of those, open an issue and it will be run for you. Everything
 *before* those steps is local and reversible, and each destructive or paid step is gated
@@ -119,6 +120,10 @@ fix need one more line: add the name to `RENAMED` in
 `pipeline/src/holo_data/translate/normalise.py`, and the next card update rewrites them.
 List the old spelling under `former` in the glossary entry, so that searching it still finds
 the card; it is never shown.
+
+**Game terms have a file too** — `pipeline/glossary/terms.json` says which word new
+translations use for deck, Stage, Arts and so on in each language. Changing one affects cards
+translated from then on, not the ones already on the site.
 
 Bad *data* — as opposed to bad translation — is worth an issue too. Known anomalies are in
 [`docs/archive/findings.md`](docs/archive/findings.md); check there first, since several

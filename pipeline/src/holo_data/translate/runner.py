@@ -110,9 +110,13 @@ async def run_locale(
     model: str = DEFAULT_MODEL,
     concurrency: int = DEFAULT_CONCURRENCY,
     char_budget: int | None = None,
+    terms: list[tuple[str, str]] | None = None,
     on_progress: Callable[[int, int, str], None] | None = None,
 ) -> RunReport:
     """Translate every stale unit for one locale.
+
+    `terms` is the locale's term list. The prompt is the one the file export writes, so a
+    fallback run uses the same wordings (ADR 0016).
 
     Returns:
         A report naming what was translated, what failed, and what it cost.
@@ -134,7 +138,7 @@ async def run_locale(
         return report
 
     batches = build_batches(
-        stale, locale, table, char_budget or DEFAULT_CHAR_BUDGET
+        stale, locale, table, char_budget or DEFAULT_CHAR_BUDGET, terms=terms
     )
     client = openai.AsyncOpenAI(api_key=api_key, base_url=POE_BASE_URL)
     limiter = RateLimiter()
@@ -168,9 +172,9 @@ async def run_locale(
             # prints the string — the saving this whole rework is built on.
             by_key = {item.unit.key: item.unit for item in batch.items}
             for key, value in result.translations.items():
-                cache.put(locale, by_key[key], value)
+                cache.put(locale, by_key[key], value, model=model)
             report.units_translated += result.ok
-            report.units_failed += len(result.failures)
+            report.units_failed += len(result.rejected)
             report.failures.extend(result.failures)
 
         if on_progress:

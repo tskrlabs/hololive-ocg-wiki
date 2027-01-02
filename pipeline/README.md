@@ -12,7 +12,10 @@ site's HTML and a rewrite's best case is "works exactly as before". See
 ```bash
 holo-data scrape          # official site -> raw HTML + images   (local, free)
 holo-data images          # PNG -> WebP q90                      (local, free)
-holo-data translate       # Poe API                              ($$ — needs --confirm)
+holo-data export-translations  # waiting text -> prompt files     (local, free)
+holo-data import-translations  # replies -> the cache             (local, free)
+holo-data check-terms     # wordings outside the term list       (local, free)
+holo-data translate-units # the fallback: Poe API                ($$ — needs --confirm)
 holo-data build           # merge + validate -> cards.json       (local, free)
 holo-data verify          # diff against v1's data               (local, free)
 holo-data verify-images   # coverage; --remote re-checks bytes   (local / ~2.4k reqs)
@@ -29,8 +32,8 @@ holo-data migrate-images  # one-time: v1's flat images -> the set-scoped tree
 ```
 
 The order is D10's gated flow: everything before `publish` is local and reversible, and
-the steps that cost money or touch production are explicit. `translate` refuses to run
-without `--confirm` and reports exactly what it would spend under `--dry-run`.
+the steps that cost money or touch production are explicit. `translate-units` refuses to run
+without `--confirm` and reports exactly what it would send under `--dry-run`.
 
 **`publish` takes no `--confirm`** — uploading is cheap and idempotent, so a confirmation
 flag would only teach the habit of typing it unread before `seed` asks for it. What it
@@ -42,13 +45,42 @@ has an image. See [ADR 0003](../docs/adr/0003-r2-publish.md).
 ```bash
 make setup                      # from the repo root
 cp pipeline/.env.example pipeline/.env
-# add POE_API_KEY — only needed for `translate`
+# add POE_API_KEY — only needed for the fallback, `translate-units`
 
 uv sync --extra publish         # adds boto3 — only needed for `publish`
 ```
 
-`scrape`, `images`, `build`, `verify` and `verify-images` need no credentials.
+`scrape`, `images`, `build`, `verify`, `verify-images` and translating from files need no
+credentials.
 `publish` needs R2 credentials and `boto3`; see [`docs/infra.md`](../docs/infra.md).
+
+## Translating a card update
+
+Claude Code does the translating, from files
+([ADR 0016](../docs/adr/0016-translating-from-files.md)):
+
+```bash
+holo-data export-translations              # prints the folder; --dry-run only counts
+# start a fresh translator in <folder>/job: "Read INSTRUCTIONS.md and do what it says."
+holo-data import-translations <folder> --model claude-opus-5-6
+holo-data export-translations --retry <folder>   # only if some were rejected
+holo-data normalise-cache --write
+holo-data check-terms --job <folder>       # repeat --job for each retry
+```
+
+- **Start the translator in `job/`, never in the repo.** It must not see existing
+  translations, and `job/` holds none.
+- **Change nothing in between.** The import refuses, and writes nothing, if the strings,
+  glossary, term list or prompts are no longer those of the export.
+- **A bad reply costs only its own strings.** They are listed with the reason and stay
+  untranslated. Importing the same replies again is harmless.
+- **`--model` is recorded on each entry**, and only the translator knows it. Entries from
+  before 2027 have no model.
+- An older checkout drops the recorded model when it saves the cache.
+
+**The fallback is Poe**: `translate-units --include-qa`, which costs money and needs
+`POE_API_KEY` and `--confirm`. It sends the same prompts, term list included, and records its
+model too.
 
 ## A translation belongs to a string, not to a card
 
@@ -141,6 +173,19 @@ rather than silently resolving to whichever was matched first.
 never displayed, and they are part of `content_hash` for the cards that have one, so an edit
 to the list reaches the database on the next seed.
 
+### `terms.json`: one wording per game term
+
+Names are masked; game terms cannot be, because they inflect. `glossary/terms.json` says which
+wording new translations use for デッキ, アーツ and 35 others, per language. Each is the live
+wording that was on the most card pages (ADR 0016). Every prompt carries the list.
+
+To change one, edit `use`, and move `"listed": true` to the matching wording. If that is no
+longer the one on the most pages, add a `note` saying why: a test asks for it. Existing cards
+do not change.
+
+`check-terms` reports new text that uses another wording. It never rejects or rewrites:
+"not found" is often fine, as "draw 1 card" needs no word for deck.
+
 ## Masking: names are removed, not asked about
 
 `translate` does not ask the model to leave names alone — it takes them out first:
@@ -162,6 +207,11 @@ Three rules, each forced by the real data:
   only.
 - **One pass.** A token like `[[N0]]` is ASCII and so is a name like `35P`, so a second
   pass could match inside a token it just wrote. The masker never re-reads its own output.
+
+**Korean particles are chosen here too.** `을` or `를` depends on how the name ends, which
+nobody translating around a placeholder can know. `을(를)`, or a form that does not fit, becomes
+the right one as the name goes back in. Names in Latin letters are looked up in `READINGS` in
+`translate/particles.py`; one that is not there keeps both forms.
 
 **Failure is loud.** If the model drops, mangles or invents a placeholder, `unmask` raises
 and the unit is not cached. A half-restored string would be plausible, published, and

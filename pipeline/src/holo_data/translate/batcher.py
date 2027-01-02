@@ -27,11 +27,20 @@ is still stale. That is the same property ADR 0002 established, now at unit gran
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass, field
 from typing import Iterable
 
-from .masking import MaskError, Masked, mask, mask_fields, unmask, unmask_fields
+from .masking import (
+    MASKABLE_FIELDS,
+    MaskError,
+    Masked,
+    mask,
+    mask_fields,
+    unmask,
+    unmask_fields,
+)
 from .prompts_v2 import build_prompt, is_prose
 from .units import Unit
 
@@ -63,6 +72,16 @@ class BatchItem:
     def context(self) -> dict[str, str]:
         return self.unit.context.as_dict()
 
+    def fingerprint(self, locale: str) -> str:
+        """Short id for this text, in this locale, with these names behind its tokens."""
+        names = self.masked.tokens or {
+            token: key
+            for masked in self.field_masks.values()
+            for token, key in masked.tokens.items()
+        }
+        content = json.dumps([locale, self.unit.key, names], sort_keys=True)
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()[:8]
+
 
 @dataclass
 class Batch:
@@ -71,6 +90,10 @@ class Batch:
     kind: str
     locale: str
     items: list[BatchItem] = field(default_factory=list)
+    #: `(Japanese, wording to use)` pairs for the prompt. See `terms.TermList.pairs`.
+    terms: list[tuple[str, str]] = field(default_factory=list)
+    #: Ids that say which text they belong to. See `id_of`.
+    traceable_ids: bool = False
 
     @property
     def size(self) -> int:
@@ -84,12 +107,27 @@ class Batch:
     def has_context(self) -> bool:
         return any(item.context for item in self.items)
 
-    def payload(self) -> str:
-        """The JSON the model receives: `{id: text}`, or `{id: {text, context}}`.
+    def id_of(self, index: int) -> str:
+        """The id of one item, in the payload and in the reply.
 
-        Ids are positional strings rather than content hashes — a 64-character key
-        repeated 40 times is pure token cost, and the mapping back is positional anyway.
+        Positional by default: an API reply answers the request it came from, and a
+        64-character key repeated 40 times is pure token cost.
+
+        A reply that arrives as a *file* has no such tie. Every batch has an item `0`, so
+        two swapped files would both parse and put every text on the wrong card. With
+        `traceable_ids` the id also carries a fingerprint of its text, and a reply from
+        another batch simply does not match.
         """
+        if not self.traceable_ids:
+            return str(index)
+        return f"{index}-{self.items[index].fingerprint(self.locale)}"
+
+    @property
+    def ids(self) -> list[str]:
+        return [self.id_of(index) for index in range(self.size)]
+
+    def payload(self) -> str:
+        """The JSON the model receives: `{id: text}`, or `{id: {text, context}}`."""
         entries: dict[str, object] = {}
         for index, item in enumerate(self.items):
             if isinstance(item.unit.value, str):
@@ -104,9 +142,9 @@ class Batch:
                     else item.unit.value
                 )
             if item.context and is_prose(self.kind):
-                entries[str(index)] = {"text": value, "context": item.context}
+                entries[self.id_of(index)] = {"text": value, "context": item.context}
             else:
-                entries[str(index)] = value
+                entries[self.id_of(index)] = value
         return json.dumps(entries, ensure_ascii=False, indent=2)
 
     def prompt(self) -> str:
@@ -115,6 +153,7 @@ class Batch:
             locale=self.locale,
             payload=self.payload(),
             with_context=self.has_context and is_prose(self.kind),
+            terms=self.terms,
         )
 
 
@@ -125,7 +164,12 @@ class BatchResult:
     batch: Batch
     translations: dict[str, object] = field(default_factory=dict)
     """unit key -> translated value, for units that came back intact."""
-    failures: list[str] = field(default_factory=list)
+    rejected: dict[str, str] = field(default_factory=dict)
+    """unit key -> why its reply was not accepted."""
+
+    @property
+    def failures(self) -> list[str]:
+        return [f"{key}: {reason}" for key, reason in self.rejected.items()]
 
     @property
     def ok(self) -> int:
@@ -137,6 +181,9 @@ def build_batches(
     locale: str,
     table: list[tuple[str, str]],
     char_budget: int = DEFAULT_CHAR_BUDGET,
+    *,
+    terms: list[tuple[str, str]] | None = None,
+    traceable_ids: bool = False,
 ) -> list[Batch]:
     """Group units into per-kind batches, masking each on the way in.
 
@@ -149,9 +196,14 @@ def build_batches(
     for unit in units:
         by_kind.setdefault(unit.kind, []).append(unit)
 
+    def new_batch(kind: str) -> Batch:
+        return Batch(
+            kind=kind, locale=locale, terms=terms or [], traceable_ids=traceable_ids
+        )
+
     batches: list[Batch] = []
     for kind in sorted(by_kind):
-        current = Batch(kind=kind, locale=locale)
+        current = new_batch(kind)
         for unit in sorted(by_kind[kind], key=lambda u: u.key):
             # Both shapes are masked. A string is masked whole; a dict has its prose
             # fields masked and everything else passed through (`MASKABLE_FIELDS`).
@@ -172,7 +224,7 @@ def build_batches(
 
             if current.items and current.char_count + unit.char_count > char_budget:
                 batches.append(current)
-                current = Batch(kind=kind, locale=locale)
+                current = new_batch(kind)
             current.items.append(
                 BatchItem(
                     unit=unit,
@@ -187,6 +239,16 @@ def build_batches(
     return batches
 
 
+def _no_repeats(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """`json.loads` keeps the last of two equal keys, silently dropping a translation."""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        names = [name for name, _ in pairs]
+        repeated = sorted({name for name in names if names.count(name) > 1})
+        raise ValueError(f"the reply uses {', '.join(repeated)} more than once")
+    return out
+
+
 def parse_reply(text: str) -> dict[str, object]:
     """Pull the JSON object out of a model reply.
 
@@ -198,7 +260,34 @@ def parse_reply(text: str) -> dict[str, object]:
     end = text.rfind("}") + 1
     if start == -1 or end == 0:
         raise ValueError("no JSON object found in the reply")
-    return json.loads(text[start:end])
+    return json.loads(text[start:end], object_pairs_hook=_no_repeats)
+
+
+def _structure_problem(source: dict, raw: dict) -> str | None:
+    """Why a structured reply (Q&A) cannot be used, or None.
+
+    Every source field must come back. Masking only guards the fields it actually replaced
+    a name in, so a reply that renamed or dropped fields passed through untouched:
+    `unmask_fields` skips anything unmasked, and a unit with no maskable prose skips it
+    entirely. Six `{"text": …}` replies reached the cache that way on the 2,835-card run
+    and surfaced only at `build`, as `Extra inputs are not permitted`, after the run had
+    paid for them. A field lost here is the same defect as a lost placeholder, and it gets
+    the same verdict: drop the unit, leave it stale, retry next run.
+
+    `related_cards` is source data the site builds links from, never text.
+    """
+    if missing := source.keys() - raw.keys():
+        return f"reply is missing {', '.join(sorted(missing))}"
+    if extra := raw.keys() - source.keys():
+        return f"reply has unexpected {', '.join(sorted(extra))}"
+    if raw.get("related_cards") != source.get("related_cards"):
+        return "reply changed related_cards, which is not text"
+    for name in MASKABLE_FIELDS:
+        if source.get(name) and not isinstance(raw.get(name), str):
+            return f"expected a string in {name}, got {type(raw.get(name)).__name__}"
+        if source.get(name) and not raw[name].strip():
+            return f"{name} came back empty"
+    return None
 
 
 def collect_result(
@@ -213,61 +302,37 @@ def collect_result(
     result = BatchResult(batch=batch)
 
     for index, item in enumerate(batch.items):
-        raw = reply.get(str(index))
+        key, source = item.unit.key, item.unit.value
+        raw = reply.get(batch.id_of(index))
         if raw is None:
-            result.failures.append(f"{item.unit.key}: missing from the reply")
+            result.rejected[key] = "missing from the reply"
             continue
 
-        if not isinstance(item.unit.value, str):
-            # A structured unit: restore its masked prose fields and pass the rest
-            # through. `related_cards` and `title` were never masked, so they arrive
-            # here exactly as the model returned them.
-            if not isinstance(raw, dict):
-                result.failures.append(
-                    f"{item.unit.key}: expected an object, got {type(raw).__name__}"
-                )
-                continue
-
-            # Every source field must come back. Masking only guards the fields it
-            # actually replaced a name in, so a reply that renamed or dropped fields
-            # passed through untouched: `unmask_fields` skips anything unmasked, and a
-            # unit with no maskable prose skips it entirely. Six `{"text": …}` replies
-            # reached the cache that way on the 2,835-card run and surfaced only at
-            # `build`, as `Extra inputs are not permitted`, after the run had paid for
-            # them. A field lost here is the same defect as a lost placeholder, and it
-            # gets the same verdict: drop the unit, leave it stale, retry next run.
-            if missing := [key for key in item.unit.value if key not in raw]:
-                result.failures.append(
-                    f"{item.unit.key}: reply is missing {', '.join(sorted(missing))}"
-                )
-                continue
-
-            if not item.field_masks:
-                result.translations[item.unit.key] = raw
-                continue
-
-            try:
-                result.translations[item.unit.key] = unmask_fields(
-                    raw, item.field_masks, restorer, batch.locale
-                )
-            except MaskError as exc:
-                result.failures.append(
-                    f"{item.unit.key}: {str(exc).splitlines()[0]}"
-                )
-            continue
-
-        if not isinstance(raw, str):
-            result.failures.append(
-                f"{item.unit.key}: expected a string, got {type(raw).__name__}"
-            )
+        expected = str if isinstance(source, str) else dict
+        if not isinstance(raw, expected):
+            wanted = "a string" if expected is str else "an object"
+            result.rejected[key] = f"expected {wanted}, got {type(raw).__name__}"
             continue
 
         try:
-            result.translations[item.unit.key] = unmask(
-                raw, item.masked, restorer, batch.locale
-            )
+            if isinstance(raw, str):
+                if not raw.strip():
+                    result.rejected[key] = "came back empty"
+                    continue
+                result.translations[key] = unmask(
+                    raw, item.masked, restorer, batch.locale
+                )
+            else:
+                # A structured unit: restore its masked prose fields and pass the rest
+                # through.
+                if problem := _structure_problem(source, raw):
+                    result.rejected[key] = problem
+                    continue
+                result.translations[key] = unmask_fields(
+                    raw, item.field_masks, restorer, batch.locale
+                )
         except MaskError as exc:
-            result.failures.append(f"{item.unit.key}: {str(exc).splitlines()[0]}")
+            result.rejected[key] = str(exc).splitlines()[0]
 
     return result
 
