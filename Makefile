@@ -7,7 +7,7 @@
 # once per clone to have `make check` run automatically before each commit.
 
 .DEFAULT_GOAL := help
-.PHONY: help setup hooks generate golden golden-meta fixtures volume check check-schema check-py check-ts check-api check-web check-site typecheck dev dev-api dev-web preview clean
+.PHONY: help setup hooks generate golden golden-meta fixtures volume check check-schema check-py check-ts check-api check-web check-site typecheck dev dev-api dev-web preview phone clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -73,6 +73,11 @@ preview: ## Rehearse production: generate the site and serve it from the Worker 
 	@npm run generate --workspace @holo/web
 	@cd apps/api && npm run db:local >/dev/null && ./scripts/seed-local-r2.sh
 	@cd apps/api && npx wrangler dev --local --port 8787
+
+phone: ## Try this branch on a phone: the built site on your network, with the real cards
+	@# Read only: the cards come from the live site's public API. No credentials, no writes.
+	@npm run generate --workspace @holo/web --silent >/dev/null
+	@node apps/web/scripts/phone-preview.mjs
 
 check-schema: ## Fail if the committed generated files are stale
 	@uv run python packages/schema/scripts/generate.py --check
