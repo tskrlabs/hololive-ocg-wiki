@@ -94,8 +94,14 @@ const geometryOptions = computed(() => ({
   compactMobileBonus: true,
 }));
 
-/** The last width the observer reported, kept so state changes can re-measure. */
-const observedWidth = shallowRef(1280);
+/**
+ * The last width the observer reported, kept so state changes can re-measure.
+ *
+ * `useState`, so the list that mounts when a card closes starts from the width it really had
+ * rather than from 1280. The first guess is then right, and the scroller is not built twice
+ * while the card waits to shrink into it (ADR 0017 D3).
+ */
+const observedWidth = useState<number>("gridWidth", () => 1280);
 
 /**
  * The whole geometry, in **one** value — including whether it has been measured (#74).
@@ -122,7 +128,7 @@ const observedWidth = shallowRef(1280);
  * frame or two after mount.
  */
 const grid = shallowRef({
-  ...gridGeometry(1280, { compactMobileBonus: true }),
+  ...gridGeometry(observedWidth.value, geometryOptions.value),
   /** False until a `ResizeObserver` has reported a real width. See `scheduleScrollRestore`. */
   measured: false,
 });
@@ -150,6 +156,40 @@ const gridColCount = computed(() => grid.value.columns);
 const itemSize = computed(() => grid.value.itemSize);
 const itemSecondarySize = computed(() => grid.value.itemSecondarySize);
 const hasMeasured = computed(() => grid.value.measured);
+
+/**
+ * Measure without waiting for the observer.
+ *
+ * ⚠️ Needed because a card closes inside a view transition, and the browser delivers no
+ * `ResizeObserver` callbacks and no frames until the page has finished changing. Waiting for
+ * one there is a deadlock: the restore waits for a width, and the width waits for the restore.
+ *
+ * Arrives at the observer's own number, `contentRect.width`: the box without its border,
+ * padding and scrollbar.
+ */
+function measureNow() {
+  const element = virtualScroller.value?.$el as HTMLElement | undefined;
+  if (!element?.getBoundingClientRect) return;
+
+  const style = getComputedStyle(element);
+  const px = (value: string) => Number.parseFloat(value) || 0;
+  const scrollbar =
+    element.offsetWidth
+    - element.clientWidth
+    - px(style.borderLeftWidth)
+    - px(style.borderRightWidth);
+  const width =
+    element.getBoundingClientRect().width
+    - px(style.borderLeftWidth)
+    - px(style.borderRightWidth)
+    - px(style.paddingLeft)
+    - px(style.paddingRight)
+    - scrollbar;
+  if (width <= 0) return;
+
+  observedWidth.value = width;
+  measure(width, true);
+}
 
 function onResizeObserver(entries: ResizeObserverEntry[]) {
   const [entry] = entries;
@@ -377,9 +417,17 @@ watch(
  * `onMounted` never runs and the panel watcher drives it instead. The element and the
  * component instance are both passed: an offset is restored by writing `scrollTop`, an
  * index by the scroller's own `scrollToItem`.
+ *
+ * ⚠️ **Retries are flushes and then timers, never frames.** A card closes inside a view
+ * transition, where no frame comes until the list is back in place (ADR 0017 D3).
  */
 const scheduleScrollRestore = () => {
   let attempts = 0;
+  let flushes = 0;
+  const later = (retry: () => void) => {
+    if (flushes++ < 4) nextTick(retry);
+    else setTimeout(retry, 16);
+  };
   const tryRestore = () => {
     if (!scrollMemory.isPending()) return;
 
@@ -417,7 +465,7 @@ const scheduleScrollRestore = () => {
         scrollMemory.forget();
         return;
       }
-      requestAnimationFrame(tryRestore);
+      later(tryRestore);
       return;
     }
 
@@ -428,13 +476,16 @@ const scheduleScrollRestore = () => {
         virtualScroller.value,
       )
     ) {
+      // The scroller normally hears about a new offset from a scroll event, which is also
+      // delivered with a frame. Tell it directly, so the tiles exist now.
+      virtualScroller.value?.updateVisibleItems?.(false);
       return;
     }
     if (++attempts > 20) {
       scrollMemory.forget();
       return;
     }
-    requestAnimationFrame(tryRestore);
+    later(tryRestore);
   };
   nextTick(tryRestore);
 };
@@ -515,6 +566,9 @@ watch(gridColCount, () => {
  */
 onMounted(() => {
   applyFiltersIfNeeded();
+  // Only on the way back from a card. A first visit has nothing to restore, and the observer
+  // reports soon enough.
+  if (scrollMemory.isPending()) measureNow();
   scheduleScrollRestore();
 });
 

@@ -86,10 +86,10 @@ export const useScrollerFocus = () => {
     // ⚠️ The tile may still be in the document.
     //
     // Traced in Chromium: closing a card dialog blurs the restored tile ~300ms later with
-    // `isConnected === true` and no DOM removal at all — Reka's dialog cleanup calls
-    // `blur()` as it unmounts, well after both the route change and any `requestAnimation`
-    // Frame pair. So "was this node recycled away" is the wrong question; the only thing
-    // that matters is whether focus ended up nowhere.
+    // `isConnected === true`. That is `RecycleScroller` sorting its pool, which moves the
+    // node (this comment used to blame Reka's cleanup; see `restoreTileFocus`). So "was this
+    // node recycled away" is the wrong question; the only thing that matters is whether
+    // focus ended up nowhere.
     //
     // Re-focusing the *same* node is right in that case, and that is what the nearest-tile
     // search below does naturally — the tile is still on screen, so it is the nearest one.

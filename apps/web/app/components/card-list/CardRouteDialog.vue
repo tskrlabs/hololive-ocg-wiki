@@ -23,7 +23,7 @@ import type { Card, Locales } from "@/types/card";
 
 const { locale } = useI18n();
 const cardQuery = useCardQuery();
-const { openKey, closeCard, isOverlay, restoreTileFocus } = useCardRoute();
+const { openKey, closeCard, isOverlay, restoreTileFocus, preview } = useCardRoute();
 
 const card = ref<Card | null>(null);
 
@@ -38,9 +38,20 @@ watch(
     const [set, stem] = key.split("/");
     if (!set || !stem) return;
 
-    // A card already in the grid is cached, so the common path costs no request.
-    card.value =
-      (await cardQuery.getCardByKey(set, stem, currentLocale as Locales)) ?? null;
+    // Show what the list already knows at once, and let the full card replace it. The list
+    // leaves out the Q&A, so this request is real on the first opening of every card.
+    const known = preview.value;
+    if (known?.image_key === key && known.locale === currentLocale) card.value = known;
+
+    try {
+      const full = await cardQuery.getCardByKey(set, stem, currentLocale as Locales);
+      // Closed, or moved on, while this was in flight.
+      if (openKey.value !== key || !isOverlay.value || locale.value !== currentLocale) return;
+      card.value = full ?? null;
+    } catch (cause) {
+      // Offline after the list loaded: a card without its Q&A beats no card.
+      if (card.value?.image_key !== key) throw cause;
+    }
   },
   { immediate: true },
 );

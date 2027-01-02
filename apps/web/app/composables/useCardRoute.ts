@@ -19,6 +19,7 @@
  */
 
 import type { Card } from "~/types/card";
+import { findTile } from "~/composables/cardMorph";
 
 /** The `{set}/{stem}` a path names, or null if it is not a card URL. */
 export function cardKeyFromPath(path: string): string | null {
@@ -39,6 +40,10 @@ export function cardKeyFromPath(path: string): string | null {
  */
 const OVERLAY_STATE = "cardOverlay";
 
+/** Whether a history entry's state marks it as a card shown over the list. */
+export const isOverlayEntry = (state: unknown): boolean =>
+  (state as Record<string, unknown> | null)?.[OVERLAY_STATE] === true;
+
 export const useCardRoute = () => {
   const route = useRoute();
   const router = useRouter();
@@ -51,7 +56,16 @@ export const useCardRoute = () => {
    * that reads it (`CardRouteDialog`, above `<NuxtPage>`) are in different trees — the
    * same split that forced the dialog out of the list in the first place.
    */
-  const lastOpenedKey = useState<string | null>("cardFocusReturnKey", () => null);
+  const { lastOpenedKey, openingKey } = useCardMorphState();
+
+  /**
+   * The card as the list already had it, to show while the full one loads (ADR 0017 D3).
+   *
+   * List responses leave out the Q&A and nothing else, so this is the whole card bar its
+   * last block. Without it the dialog waits for a request before it can appear at all, and
+   * a card cannot grow out of a tile into a dialog that is not there yet.
+   */
+  const preview = useState<Card | null>("cardPreview", () => null);
 
   /**
    * Whether a card dialog should be open, and for which key.
@@ -73,7 +87,7 @@ export const useCardRoute = () => {
   const isOverlay = computed(() => {
     void route.fullPath;
     if (typeof window === "undefined") return false;
-    return window.history.state?.[OVERLAY_STATE] === true;
+    return isOverlayEntry(window.history.state);
   });
 
   /**
@@ -89,6 +103,8 @@ export const useCardRoute = () => {
     // it was recycled out entirely, focus lands on `<body>`. Verified in Chromium before
     // this: closing a card dialog left focus on `<body>` every time.
     lastOpenedKey.value = card.image_key;
+    openingKey.value = card.image_key;
+    preview.value = card;
 
     router.push({
       path: localePath(`/card/${card.image_key}`),
@@ -99,33 +115,40 @@ export const useCardRoute = () => {
   /**
    * Put focus back on the tile the dialog was opened from, if it is still on screen.
    *
-   * Looked up by `href` at the moment it is needed, so a recycled node cannot be
-   * mistaken for the original. When the tile is genuinely gone — the reader scrolled the
-   * card out of the list while the dialog was open — focus is left alone rather than
-   * moved somewhere arbitrary; `useScrollerFocus` handles the "lost to body" case.
+   * ⚠️ **Focus is held for a moment, not set once.** About 300 ms after the list mounts,
+   * `RecycleScroller` sorts its pool and moves the nodes in the document, and a moved node
+   * loses focus. Chromium reports that as a `focusout`, which `useScrollerFocus` repairs;
+   * Firefox and WebKit report nothing at all, so there focus stayed on `<body>` and the next
+   * Tab started from the top of the page. `useGridRovingFocus` holds focus for the same
+   * reason.
+   *
+   * Only ever taken from `<body>`: if the reader has focused something else, it is theirs.
+   * The tile is looked up again each time, because a recycled node may be another card by
+   * now. When it is genuinely gone, focus is left alone.
    */
   const restoreTileFocus = () => {
     const key = lastOpenedKey.value;
     if (!key) return;
 
-    // ⚠️ This is the *first* attempt, not the only one, and the key is deliberately not
-    // cleared here.
-    //
-    // Traced in Chromium: Reka's `DialogContent` blurs the element it restored to as part
-    // of unmounting — ~300ms after close, with the node still connected — so whatever this
-    // focuses is undone shortly afterwards, and focus lands on `<body>`. Two frames of
-    // delay does not outrun it; the unmount is not on a frame boundary.
-    //
-    // `useScrollerFocus` is what catches that final blur, and it reads this same key to
-    // return to the right tile rather than merely the nearest one. So this sets focus
-    // optimistically (correct when nothing steals it) and leaves the key for the recovery
-    // path, which clears it.
-    requestAnimationFrame(() => {
-      const tile = document.querySelector<HTMLElement>(
-        `.scroller a[href$="/card/${CSS.escape(key)}"]`,
-      );
-      tile?.focus({ preventScroll: true });
-    });
+    let started: number | null = null;
+    let seen = false;
+    const hold = (now: number) => {
+      started ??= now;
+      const active = document.activeElement;
+      const lost = !active || active === document.body;
+      // The dialog being closed may still hold focus for a frame; anything else is a choice.
+      if (!lost && !active.closest('.scroller, [role="dialog"]')) return;
+
+      const tile = findTile(key);
+      if (tile) {
+        seen = true;
+        if (lost) tile.focus({ preventScroll: true });
+      } else if (seen) {
+        return; // The reader has scrolled it away.
+      }
+      if (now - started < 900) requestAnimationFrame(hold);
+    };
+    requestAnimationFrame(hold);
   };
 
   /**
@@ -148,5 +171,5 @@ export const useCardRoute = () => {
     router.replace(localePath("/"));
   };
 
-  return { openKey, openCard, closeCard, isOverlay, restoreTileFocus };
+  return { openKey, openCard, closeCard, isOverlay, restoreTileFocus, preview };
 };

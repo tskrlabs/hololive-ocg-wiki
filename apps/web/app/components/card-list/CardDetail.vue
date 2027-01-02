@@ -44,14 +44,19 @@ withDefaults(
 <template>
   <div class="flex flex-col md:flex-row gap-2 md:gap-4">
     <!--
-      `Image`, not `SimpleImage`: this is the full-size art and the one place a card's
-      picture is the subject rather than a thumbnail.
+      `CardArt`, not `SimpleImage`: this is the full-size art and the one place a card's
+      picture is the subject rather than a thumbnail, so it is also where the foil lives
+      (ADR 0017).
     -->
-    <Image
-      class="flex-[0_0_300px] lg:flex-[0_0_400px]"
-      :src="cardImage(item.image_key)"
-      :img-attributes="{ class: 'mx-auto w-full max-w-[400px]' }"
-    />
+    <div class="flex-[0_0_300px] lg:flex-[0_0_400px]">
+      <CardArt
+        class="mx-auto w-full max-w-[400px]"
+        :src="cardImage(item.image_key)"
+        :alt="item.name ?? item.card_number"
+        :card-key="item.image_key"
+        :rarity="item.rarity_code"
+      />
+    </div>
 
     <div class="flex flex-col grow gap-2 md:gap-4">
       <CardDataNameBlock

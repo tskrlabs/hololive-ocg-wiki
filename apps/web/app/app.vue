@@ -45,4 +45,7 @@ useHead({
     when the same card is already on screen.
   -->
   <CardRouteDialog />
+
+  <!-- Here rather than in the list, so closing a card does not do the work again. -->
+  <CardFontWarmup />
 </template>

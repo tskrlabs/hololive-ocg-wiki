@@ -257,8 +257,13 @@ const count = computed(() => {
           every tile's art was an unlabelled image — 34 of them on the fixture homepage
           alone. It doubles as the fallback text when the image fails to load.
         -->
+        <!--
+          `h-full`: until the image arrives its own height is 0, which hid the placeholder
+          and left an opening card with nothing to grow from (ADR 0017).
+        -->
         <SimpleImage
-          class="rounded-lg overflow-hidden"
+          data-tile-art
+          class="h-full rounded-lg overflow-hidden"
           :src="cardImage(item.image_key)"
           :alt="item.name ?? item.card_number"
           :img-attributes="{ class: 'w-full' }"

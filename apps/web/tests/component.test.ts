@@ -873,4 +873,48 @@ describe("returning from a card view (#59, third time)", () => {
     expect(requests.map((r) => r.page)).toEqual([1, 2, 3]);
     expect(useCardQuery().cards.value).toHaveLength(PAGE * 3);
   });
+
+  it("puts the scroll back without waiting for a frame (ADR 0017)", async () => {
+    // A card closes inside a view transition, and the browser delivers no frames and no
+    // ResizeObserver callbacks until the page has finished changing. Neither exists here:
+    // the observer is a stub that never reports, and this never calls back.
+    const original = globalThis.useGridScrollMemory;
+    const first = await mountList();
+    await settle();
+    first.unmount();
+
+    const frames = vi.spyOn(globalThis, "requestAnimationFrame").mockReturnValue(0);
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({ width: 374, height: 700, top: 0, left: 0 } as DOMRect);
+    let pending = true;
+    let attempts = 0;
+    Object.assign(globalThis, {
+      useGridScrollMemory: () => ({
+        ...original(),
+        isPending: () => pending,
+        // Refused until the rows exist, which takes longer than the immediate retries.
+        restore: () => {
+          if (++attempts < 8) return false;
+          pending = false;
+          return true;
+        },
+        forget: () => { pending = false; },
+      }),
+    });
+
+    try {
+      const second = await mountList();
+      await settle(200);
+
+      expect(attempts).toBe(8);
+      expect(frames).not.toHaveBeenCalled();
+      // Measured at once, at this phone's width, and not at the 1280px guess.
+      expect(second.findComponent(ScrollerStub).props("gridItems")).toBe(2);
+    } finally {
+      Object.assign(globalThis, { useGridScrollMemory: original });
+      frames.mockRestore();
+      rect.mockRestore();
+    }
+  });
 });

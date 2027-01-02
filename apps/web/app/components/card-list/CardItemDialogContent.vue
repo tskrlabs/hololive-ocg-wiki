@@ -36,8 +36,13 @@ defineProps<{
       <DialogDescription>{{ item.name || "" }}</DialogDescription>
     </DialogHeader>
 
-    <ScrollArea class="py-0 px-4">
-      <CardDetail :item="item" variant="dialog" />
+    <!--
+      The scroll region starts at the dialog's edge and its content 16px below, where the
+      grid gap used to put both. A tilted card is a little taller than a flat one, and would
+      be cut off at the region's top edge otherwise (ADR 0017).
+    -->
+    <ScrollArea class="-mt-4 px-4">
+      <CardDetail class="pt-4" :item="item" variant="dialog" />
     </ScrollArea>
 
     <DialogFooter class="px-4 pb-4 md:p-4 md:pt-0">

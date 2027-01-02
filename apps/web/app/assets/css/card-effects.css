@@ -1,0 +1,218 @@
+/**
+ * The moving card (ADR 0017): the morph between tile and dialog, and the foil.
+ *
+ * **Only `transform` and `opacity` animate.** The foil gradients are still images on layers
+ * larger than the card, and a frame only slides them. No blur, no animated gradient.
+ */
+
+/* ------------------------------------------------------------------ the art */
+
+.card-art {
+  position: relative;
+  aspect-ratio: 400 / 559;
+  /* A sideways drag belongs to the foil, an up or down drag still scrolls. */
+  touch-action: pan-y;
+}
+
+/**
+ * `clip`, not `hidden`. `hidden` makes a scroll container, and `scroll(nearest)` below would
+ * then follow this box, which never scrolls, instead of the dialog or the page.
+ */
+.card-face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: clip;
+  /* The printed card's corner, so the foil ends where the card does. */
+  border-radius: 4.6% / 3.3%;
+  background: var(--muted);
+
+  --foil-holo: 0;
+  --foil-glare: 0.75;
+  --foil-shine: 0;
+}
+
+.card-face.lit {
+  will-change: transform;
+}
+
+.card-face > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.card-face[data-foil="1"] {
+  --foil-holo: 0.18;
+  --foil-shine: 0.35;
+}
+
+.card-face[data-foil="2"] {
+  --foil-holo: 0.38;
+  --foil-shine: 0.65;
+}
+
+.card-face[data-foil="3"] {
+  --foil-holo: 0.62;
+  --foil-shine: 1;
+}
+
+.foil-holo,
+.foil-glare {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.foil-holo {
+  inset: -45%;
+  mix-blend-mode: color-dodge;
+  background: repeating-linear-gradient(
+    112deg,
+    #7a2b46 0 3%,
+    #7c6a24 6%,
+    #2a7a4c 9%,
+    #246c86 12%,
+    #4c3a8c 15%,
+    #7a2b46 18%
+  );
+}
+
+.foil-glare {
+  inset: -60%;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(closest-side, #fff 0, #ffffff90 22%, transparent 62%);
+}
+
+.lit > .foil-holo {
+  opacity: var(--foil-holo);
+}
+
+.lit > .foil-glare {
+  opacity: var(--foil-glare);
+}
+
+/**
+ * Phones: the shine moves with the scroll instead of a mouse.
+ *
+ * Runs off the main thread and only where the browser has scroll timelines (Chrome 115,
+ * Safari 26, Firefox 159). Elsewhere the pass of light on opening is the whole effect.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .card-face:not([data-foil="0"])::after {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      pointer-events: none;
+      opacity: var(--foil-shine);
+      mix-blend-mode: soft-light;
+      background: linear-gradient(112deg, transparent 42%, #fffc 50%, transparent 58%);
+      animation: card-shine linear both;
+      animation-timeline: scroll(nearest block);
+      /* Across the card before it has scrolled out of the dialog. */
+      animation-range: 0 320px;
+    }
+  }
+}
+
+@keyframes card-shine {
+  from {
+    transform: translateX(-34%);
+  }
+  to {
+    transform: translateX(34%);
+  }
+}
+
+/* Reduced motion: the card stays flat, and a still highlight says it is a foil. */
+@media (prefers-reduced-motion: reduce) {
+  .card-face:not([data-foil="0"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--foil-shine);
+    mix-blend-mode: soft-light;
+    background: linear-gradient(112deg, transparent 35%, #fff9 48%, transparent 60%);
+  }
+}
+
+/* ---------------------------------------------------------------- the morph */
+
+/* The page underneath is live and correct already, so a tap should reach it. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(card-hero) {
+  z-index: 10;
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+::view-transition-old(card-hero),
+::view-transition-new(card-hero) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 0.22s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}
+
+/* The global reduced-motion rule in `tailwind.css` is on `*`, which does not match these. */
+[data-card-morph="calm"]::view-transition-group(*),
+[data-card-morph="calm"]::view-transition-old(*),
+[data-card-morph="calm"]::view-transition-new(*) {
+  animation-duration: 0.12s;
+}
+
+/**
+ * ⚠️ Really no transitions during a calm swap, not 0.01 ms ones.
+ *
+ * The global rule gives every element a 0.01 ms transition on `all`, so a changed height
+ * is an animation waiting for its first tick. No tick comes while a view transition updates
+ * the page: the grid stayed 0 px tall, and its scroll offset could not be put back.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-card-morph] *,
+  [data-card-morph] *::before,
+  [data-card-morph] *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/**
+ * The dialog's own entrance stands down while the card is the thing that moves.
+ *
+ * ⚠️ **Zero length, not `animation: none`.** Once `none` is lifted the browser sees a new
+ * animation and plays it, so the dialog blinked out and faded in again after every morph. One
+ * that has already run its course stays finished.
+ *
+ * A flight keeps the fade but not the zoom: it measures where the art lands, and a dialog at
+ * 95% gives the wrong answer.
+ */
+[data-card-morph]:not([data-card-morph="flight"])
+  :is([data-slot="dialog-content"], [data-slot="dialog-overlay"]) {
+  animation-duration: 0s !important;
+}
+
+[data-card-morph="flight"] [data-slot="dialog-content"] {
+  --tw-enter-scale: 1;
+}
+
+.card-flight {
+  position: fixed;
+  z-index: 60;
+  border-radius: 0.5rem;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}

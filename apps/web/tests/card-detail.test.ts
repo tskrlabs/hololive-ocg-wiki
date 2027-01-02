@@ -66,7 +66,7 @@ const blockStubs = {
   CardDataDetailBlocks: { template: "<div class='b-detail' />" },
   CardDataQnaBlocks: { template: "<div class='b-qna' />" },
   CardDataSameNumberBlock: { template: "<div class='b-same' />" },
-  Image: { template: "<div class='b-image' />" },
+  CardArt: { template: "<div class='b-image' />" },
 };
 
 async function mountDetail(variant: "dialog" | "page" = "dialog") {
