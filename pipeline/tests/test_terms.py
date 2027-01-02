@@ -65,6 +65,7 @@ class TestTheCommittedList:
                 pages = sorted((w.pages for w in choice.wordings), reverse=True)
                 close = len(pages) > 1 and round(100 * (1 - pages[1] / pages[0])) <= 5
                 assert choice.tie is close, (term.id, locale, pages[:2])
+                assert choice.note or not close, (term.id, locale, "who decided?")
 
     def test_no_wording_to_use_is_partly_japanese(self, terms):
         """`推し技能` once led in Chinese. Kana in a translation is a leftover."""
@@ -133,6 +134,29 @@ class TestTheCheck:
         assert check(terms, qa, good, kind="qa") == {}
         bad = {**good, "question": "牌組呢？"}
         assert check(terms, qa, bad, kind="qa") == {"deck": ("牌組",)}
+
+
+    def test_my_is_right_where_a_player_asks(self, terms):
+        """Live Indonesian Q&A says `saya` on 587 pages and `milikmu` on 85."""
+        ja = "自分のステージに出せますか？"
+        qa = {"title": "Q1", "question": ja, "answer": "はい。"}
+        mine = {**qa, "question": "Can I put it on my Stage?", "answer": "Yes."}
+        assert check(terms, qa, mine, locale="en", kind="qa") == {}
+        assert check(terms, ja, mine["question"], locale="en") == {"your": ()}
+
+    def test_indonesian_tanganmu_is_not_a_slip_and_deckmu_is(self, terms):
+        """`tangan milikmu` is on no live card, `tanganmu` on 289 pages."""
+        ja = "自分の手札とデッキ。"
+        assert check(terms, ja, "tanganmu dan Deck milikmu.", locale="id") == {}
+        found = check(terms, ja, "tanganmu dan Deck-mu.", locale="id")
+        assert found == {"your": ("-mu",)}
+
+    def test_indonesian_verbs_that_lose_their_first_letter(self, terms):
+        """`pulihkan` with the active prefix is `memulihkan`: the p is gone."""
+        ja = "HPを回復する。"
+        assert check(terms, ja, "Kamu dapat memulihkan HP.", locale="id") == {}
+        found = check(terms, "1枚を公開する。", "Kamu menunjukkan 1 kartu.", locale="id")
+        assert found == {"reveal": ("tunjukkan",)}
 
 
 class TestLoading:

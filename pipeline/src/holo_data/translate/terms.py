@@ -14,15 +14,16 @@ good reason ("draw 1 card" has no "deck") and only a reader can tell.
 
 Each term has the Japanese to show (`source`), a regex that finds it (`match`), and
 `inside`: longer terms that contain it, whose wordings are set aside first so that `應援牌庫`
-is not also counted as `牌庫`. Per locale:
+is not also counted as `牌庫`. `not_in` lists kinds of text the check skips for this term:
+in a Q&A the asker says "my", so 自分の is rightly not "your" there. Per locale:
 
 - `use`: what the prompt says.
 - `wordings`: the known ones, **in matching order**, with the pages that print each. A longer
   wording must come before one it contains (`Collaboration` before `Collab`), because each
   is removed from the text before the next is tried. One is `listed`. A `weak` one is also
   an ordinary word, so it is tried only when nothing else matched.
-- `tie`: the two top wordings are within about 5%, so the choice is a suggestion.
-- `note`: why `use` is not simply the wording with the most pages.
+- `tie`: the two top wordings are within about 5%, so the maintainer chose.
+- `note`: who or what decided, where it was not simply the wording with the most pages.
 
 `pages` is a record of how the choice was made, not a live figure. Nothing recounts it. It
 counts `text` exactly as written, ignoring capitals: `推し技能` and `推技能` are two wordings,
@@ -100,6 +101,7 @@ class Term:
     pattern: re.Pattern[str]
     inside: tuple[str, ...]
     choices: dict[str, Choice]
+    not_in: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -161,6 +163,7 @@ class TermList:
                     source=entry["source"],
                     pattern=re.compile(entry["match"]),
                     inside=tuple(entry.get("inside", ())),
+                    not_in=tuple(entry.get("not_in", ())),
                     choices=choices,
                 )
             )
@@ -203,7 +206,9 @@ class TermList:
         findings = []
         for term in self.terms:
             choice = term.choices.get(locale)
-            if choice is None or not term.pattern.search(source):
+            if choice is None or unit.kind in term.not_in:
+                continue
+            if not term.pattern.search(source):
                 continue
 
             remaining = text

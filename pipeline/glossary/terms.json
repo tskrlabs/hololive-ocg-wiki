@@ -749,7 +749,7 @@
           {"text": "dikalahkan", "match": "kalah", "pages": 4},
           {"text": "jatuh", "pages": 7}
         ]},
-        "es": {"use": "derribado", "tie": true, "wordings": [
+        "es": {"use": "derribado", "tie": true, "note": "Tied on pages. Decided by the maintainer on 2027-01-02.", "wordings": [
           {"text": "derribado", "match": "derrib", "pages": 268, "listed": true},
           {"text": "Down", "match": "\\bdown", "pages": 267},
           {"text": "fuera de combate", "match": "fuera", "pages": 48},
@@ -786,7 +786,7 @@
           {"text": "ฮีล", "pages": 0}
         ]},
         "id": {"use": "pulihkan", "wordings": [
-          {"text": "pulihkan", "match": "pulih", "pages": 117, "listed": true},
+          {"text": "pulihkan", "match": "(?:p|mem)ulih", "pages": 130, "listed": true},
           {"text": "sembuhkan", "match": "sembuh", "pages": 0},
           {"text": "heal", "pages": 0}
         ]},
@@ -1032,7 +1032,7 @@
           {"text": "End Step", "pages": 8, "listed": true},
           {"text": "Langkah Akhir", "match": "(?:langkah|fase|tahap) akhir", "pages": 0}
         ]},
-        "es": {"use": "End Step", "tie": true, "wordings": [
+        "es": {"use": "End Step", "tie": true, "note": "Tied on pages. Decided by the maintainer on 2027-01-02.", "wordings": [
           {"text": "End Step", "pages": 4, "listed": true},
           {"text": "paso final", "match": "(?:paso|fase|etapa) (?:de )?fin", "pages": 4}
         ]}
@@ -1161,7 +1161,7 @@
           {"text": "ungkapkan", "match": "ungkap", "pages": 567, "listed": true},
           {"text": "perlihatkan", "match": "perlihat|diperlihat|memperlihat", "pages": 98},
           {"text": "buka", "pages": 154},
-          {"text": "tunjukkan", "match": "tunjuk", "pages": 6}
+          {"text": "tunjukkan", "match": "(?:t|men)unjuk", "pages": 6}
         ]},
         "es": {"use": "revelar", "wordings": [
           {"text": "revelar", "match": "revel", "pages": 802, "listed": true},
@@ -1284,7 +1284,7 @@
         "id": {"use": "Item", "wordings": [
           {"text": "Item", "pages": 16, "listed": true}
         ]},
-        "es": {"use": "Item", "tie": true, "wordings": [
+        "es": {"use": "Item", "tie": true, "note": "Tied on pages. Decided by the maintainer on 2027-01-02.", "wordings": [
           {"text": "objeto", "pages": 7},
           {"text": "ítem", "pages": 2},
           {"text": "Item", "pages": 7, "listed": true}
@@ -1343,7 +1343,7 @@
           {"text": "เฉพาะตำแหน่ง X", "match": "เฉพาะ", "pages": 305, "listed": true},
           {"text": "จำกัดตำแหน่ง X", "match": "จำกัด", "pages": 76}
         ]},
-        "id": {"use": "[Hanya Posisi Center]", "tie": true, "wordings": [
+        "id": {"use": "[Hanya Posisi Center]", "tie": true, "note": "Tied on pages. Decided by the maintainer on 2027-01-02.", "wordings": [
           {"text": "Hanya Posisi X", "match": "hanya posisi", "pages": 119, "listed": true},
           {"text": "Khusus Posisi X", "match": "khusus posisi", "pages": 113},
           {"text": "Hanya untuk Posisi X", "match": "hanya untuk posisi", "pages": 8},
@@ -1361,6 +1361,7 @@
       "id": "your",
       "source": "自分の",
       "match": "自分の",
+      "not_in": ["qa"],
       "locales": {
         "tc": {"use": "自己", "wordings": [
           {"text": "自己", "pages": 4829, "listed": true},
@@ -1378,8 +1379,8 @@
           {"text": "ตนเอง / ตัวเอง", "match": "ตนเอง|ตัวเอง", "pages": 491, "weak": true}
         ]},
         "id": {"use": "milikmu", "wordings": [
-          {"text": "milikmu", "pages": 2597, "listed": true},
-          {"text": "-mu", "match": "[a-z]-?mu\\b(?<!milikmu)(?<!kamu)(?<!semu)(?<!temu)", "pages": 1729, "weak": true},
+          {"text": "milikmu", "match": "milikmu|\\btanganmu\\b", "pages": 2597, "listed": true},
+          {"text": "-mu", "match": "[a-z]-?mu\\b(?<!milikmu)(?<!tanganmu)(?<!kamu)(?<!semu)(?<!temu)", "pages": 1321},
           {"text": "Anda", "match": "\\banda\\b", "pages": 618},
           {"text": "kamu", "pages": 215, "weak": true}
         ]},

@@ -62,7 +62,8 @@ The maintainer's decision: a new card should read like most of the cards beside 
 
 A file rather than a rule in code, so that a player can correct a term in a one-line PR. It
 keeps the alternatives with their page counts, which is both the evidence for the choice and
-what the check looks for. `tie` marks a choice the counts did not make.
+what the check looks for. `tie` marks a choice the counts did not make:
+there are four, and the maintainer decided them.
 
 Counted on 2027-01-02, with the old Q&A already re-translated in every language but Thai,
 because that is the text new cards will stand beside. Each exact wording is counted on its
