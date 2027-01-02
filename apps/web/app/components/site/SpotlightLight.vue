@@ -123,6 +123,18 @@ watch(mover, (value) => { document.documentElement.dataset.mover = value; }, { i
   background: linear-gradient(transparent, var(--background));
 }
 
+/* A phone paints the strip behind its clock in the page's plain colour. Without this the light
+   would start below it with a hard edge. */
+@media (hover: none) {
+  .lights::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 72px;
+    background: linear-gradient(var(--background), transparent);
+  }
+}
+
 .one {
   transform: translate3d(-20vmin, 0, 0);
 }

@@ -124,6 +124,8 @@ const totalsLabel = computed(() => {
 
 <style scoped>
 .dock {
+  -webkit-user-select: none;
+  user-select: none;
   position: fixed;
   z-index: 40;
   left: 50%;

@@ -27,6 +27,27 @@ export default defineNuxtPlugin({
       { capture: true },
     );
 
+    /**
+     * ⚠️ While a dialog is open, `reka-ui` cancels every `touchmove` on an iPhone so the page
+     * behind does not scroll. That also cancels Safari's own back swipe, which is how people
+     * close things there. So a finger that came in from the edge is kept from it.
+     */
+    let fromEdge = false;
+    const EDGE = 24;
+    window.addEventListener(
+      "touchstart",
+      (event) => {
+        const x = event.touches[0]?.clientX ?? EDGE;
+        fromEdge = x < EDGE || x > window.innerWidth - EDGE;
+      },
+      { capture: true, passive: true },
+    );
+    window.addEventListener(
+      "touchmove",
+      (event) => { if (fromEdge) event.stopImmediatePropagation(); },
+      { capture: true, passive: true },
+    );
+
     router.beforeEach((to, from) => {
       if (to.path !== from.path) scroll.leave();
     });

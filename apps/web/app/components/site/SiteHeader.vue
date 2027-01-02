@@ -60,6 +60,9 @@ const languageName = computed(
 
 <style scoped>
 .top {
+  /* A long press on the page below would select the brand. */
+  -webkit-user-select: none;
+  user-select: none;
   display: flex;
   align-items: center;
   gap: 2px;

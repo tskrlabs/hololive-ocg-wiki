@@ -86,6 +86,8 @@ const onScroll = () => {
   });
 };
 const arrange = async () => {
+  // The hand appears with its first card, so there is nothing to measure before that.
+  await nextTick();
   size();
   await nextTick();
   bend();
@@ -174,6 +176,14 @@ watch(heldCard, async (card, before) => {
  * cards and the tap is lost. A swipe ends in `pointercancel` and is never a tap.
  */
 let pressed: string | null = null;
+/** A tap on the empty part above the cards is meant for what shows through it. */
+const passOn = ({ clientX, clientY }: MouseEvent) => {
+  document
+    .elementsFromPoint(clientX, clientY)
+    .find((element) => !hand.value?.contains(element))
+    ?.closest<HTMLElement>("a, button")
+    ?.click();
+};
 const onPress = (event: PointerEvent) => {
   pressed = (event.target as Element).closest<HTMLElement>("[data-hand-card]")?.dataset.handCard ?? null;
 };
@@ -183,7 +193,7 @@ const onTap = (event: MouseEvent) => {
     (event.target as Element).closest<HTMLElement>("[data-hand-card]")?.dataset.handCard ?? pressed;
   pressed = null;
   const entry = entries.value.find(({ card }) => card.image_key === key);
-  if (!entry) return;
+  if (!entry) return event.target === hand.value ? passOn(event) : undefined;
   event.preventDefault();
   if (held.value === key) openCard(entry.card);
   else dialogs.open("held", key!);
@@ -299,7 +309,8 @@ const openHeld = (event: MouseEvent) => {
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  touch-action: pan-x;
+  /* Up and down scrolls the page, wherever the finger starts. */
+  touch-action: pan-x pan-y;
   /* Only the cards take a tap. What is behind the empty parts stays reachable. */
   pointer-events: none;
   translate: -50% 0;
@@ -308,6 +319,11 @@ const openHeld = (event: MouseEvent) => {
 }
 .hand::-webkit-scrollbar {
   display: none;
+}
+/* ⚠️ Safari on an iPhone does not scroll a box that takes no presses, not even by its children,
+   and no test browser shows that. So this one takes them, and `passOn` hands on the rest. */
+.hand.wheel:not(.low) {
+  pointer-events: auto;
 }
 .hand.wheel {
   justify-content: flex-start;
