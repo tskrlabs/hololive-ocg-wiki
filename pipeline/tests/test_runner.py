@@ -129,3 +129,18 @@ def test_no_key_is_an_error(run, monkeypatch):
     monkeypatch.delenv("POE_API_KEY")
     with pytest.raises(ValueError, match="POE_API_KEY"):
         run(FakePoe(), TranslationCacheV2())
+
+
+def test_korean_particles_fit_the_name(run, monkeypatch):
+    """The same step as the file import: both put names back through `unmask`."""
+    cache = TranslationCacheV2()
+    client = FakePoe(lambda p: json.dumps({k: "〈[[N0]]〉을(를) " for k in reply_to(p)}))
+    monkeypatch.setattr(openai, "AsyncOpenAI", lambda **_: client)
+    names = Glossary(
+        kind="names", entries={"フブキ": Entry(key="フブキ", translations={"ko": "후부키"})}
+    )
+    unit = Unit("art_effect", "〈フブキ〉を選ぶ。")
+    asyncio.run(
+        runner.run_locale([unit], cache, combined_table(names), Restorer(names), "ko")
+    )
+    assert cache.get("ko", unit.key).value == "〈후부키〉를 "

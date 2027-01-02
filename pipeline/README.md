@@ -208,6 +208,11 @@ Three rules, each forced by the real data:
 - **One pass.** A token like `[[N0]]` is ASCII and so is a name like `35P`, so a second
   pass could match inside a token it just wrote. The masker never re-reads its own output.
 
+**Korean particles are chosen here too.** `을` or `를` depends on how the name ends, which
+nobody translating around a placeholder can know. `을(를)`, or a form that does not fit, becomes
+the right one as the name goes back in. Names in Latin letters are looked up in `READINGS` in
+`translate/particles.py`; one that is not there keeps both forms.
+
 **Failure is loud.** If the model drops, mangles or invents a placeholder, `unmask` raises
 and the unit is not cached. A half-restored string would be plausible, published, and
 found by a reader months later.

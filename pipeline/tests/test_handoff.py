@@ -593,3 +593,43 @@ class TestCheckTermsCommand:
         output = run("check-terms", "--locale", "en", "--job", job)
         assert "uses pile" not in output
         assert "デッキ → deck: not found in 1" in output  # the fake Q&A reply
+
+
+class TestNormalisingWhatWasImported:
+    """`normalise-cache` runs before `build`, so it must not need the new set to be built."""
+
+    NEW = {
+        "card_number": "h-2",
+        "image_key": "h/2",
+        "translations": {
+            "ja": {
+                "name": "新しい",
+                "arts": [{"name": "雨乞い"}],
+                "qa_items": [
+                    {"title": "Q2", "question": "「雨乞い」は使えますか？", "answer": "はい。"}
+                ],
+            }
+        },
+    }
+
+    def test_a_new_q_and_a_gets_the_name_on_its_new_card(self, work):
+        transform.save_i18n([self.NEW])
+        job = export(work, "run", "--locale", "en")
+        art = {"雨乞い": "Rain Dance"}
+        for prompt in prompts(job):
+            reply = reply_to(prompt.read_text("utf-8"))
+            for id_, value in reply.items():
+                if "art_name" in prompt.name:
+                    reply[id_] = art["雨乞い"]
+                elif isinstance(value, dict):
+                    value["question"] = 'Can I use "Praying for Rain"?'
+            write(reply_path(job, prompt), reply)
+        do_import(job)
+        assert not paths.cards_json().exists()
+
+        run("normalise-cache", "--write")
+
+        qa = self.NEW["translations"]["ja"]["qa_items"][0]
+        entry = TranslationCacheV2.load().get("en", key("qa", qa))
+        assert entry.value["question"] == 'Can I use "Rain Dance"?'
+        assert entry.model == MODEL

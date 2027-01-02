@@ -1867,15 +1867,15 @@ def normalise_cache(
     unknown tag and **drops the name**. 54 names were invisible on 24 live card pages.
 
     **A quoted name left in Japanese** — #27, where the canonical translation is already
-    one entry away in the same cache and nothing was looking it up. Needs a build, since
-    that is where the source-string-to-unit map comes from; skipped without one.
+    one entry away in the same cache and nothing was looking it up. Needs a scrape or a
+    build, since that is where the source-string-to-unit map comes from; skipped without one.
 
     **A character whose glossary spelling was decided later** — #106. The glossary acts when
     a string is translated, so text already in the cache keeps the old spelling. Applies to
-    the names in `normalise.RENAMED`, and needs a build for the same reason.
+    the names in `normalise.RENAMED`, and needs the same.
 
     **A Q&A that quotes a skill by another name than its card** — #81. The model translates
-    the name afresh in every ruling, so a reader cannot match it to the card. Needs a build.
+    the name afresh in every ruling, so a reader cannot match it to the card. Needs the same.
 
     A re-translation would cost money and would not fix any of them: the model produced
     the inconsistency, and nothing about a second run makes it pick one answer. This is
@@ -1894,21 +1894,28 @@ def normalise_cache(
     dirty = False
 
     # The quoted-name map, per locale: source string -> this locale's translation, for
-    # every unit the build contains. Without a build there is no way to know which
-    # quoted strings are names, so that rule is skipped rather than guessed at.
+    # every unit the scrape or the build contains. Without either there is no way to know
+    # which quoted strings are names, so that rule is skipped rather than guessed at.
+    #
+    # The scrape is not optional here. This runs after translating and before `build`, and
+    # `build` refuses a new set until it is translated, so the build on disk is the previous
+    # set: it has neither the new Q&A nor the new cards' names, and these rules would pass
+    # over exactly the text they are run for.
     quotes_by_locale: dict[str, dict[str, str]] = {}
     sources: dict[str, Any] = {}
     all_units: dict[str, units_module.Unit] = {}
     names_glossary = glossary_module.Glossary.load("names")
     collection = build_module.load()
-    if collection is None:
+    cards = transform.load_i18n()
+    if collection is not None:
+        cards += collection.model_dump(mode="json", exclude_none=True)["cards"]
+    if not cards:
         typer.echo(
-            "no build found — the quoted-name and rename rules need one and will be skipped "
-            "(`holo-data build` to enable it)",
+            "no scrape or build found — the quoted-name and rename rules need one and will "
+            "be skipped (`holo-data scrape` to enable them)",
             err=True,
         )
     else:
-        cards = collection.model_dump(mode="json", exclude_none=True)["cards"]
         all_units = units_module.collect(cards)
         sources = {key: unit.value for key, unit in all_units.items()}
         for loc in locales:

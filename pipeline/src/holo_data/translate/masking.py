@@ -43,6 +43,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
 from ..glossary import Glossary, absorbed_in
+from .particles import agree
 
 # `[[N0]]`, `[[N1]]`, ... ASCII and bracket-delimited so it survives a model that
 # reflows CJK text around it. Two brackets rather than one because single brackets
@@ -178,7 +179,8 @@ def unmask(text: str, masked: Masked, glossary: Any, locale: str) -> str:
         locale: which translation to restore.
 
     Returns:
-        The reply with every placeholder replaced.
+        The reply with every placeholder replaced. In Korean, the particle after each name
+        is the one that fits it: the translator could not know which (`particles`).
 
     Raises:
         MaskError: if a token is missing, duplicated into existence, or unrecognised.
@@ -209,19 +211,21 @@ def unmask(text: str, masked: Masked, glossary: Any, locale: str) -> str:
     # and guessing from a failed call would swallow real bugs inside it.
     restore = _restorer_for(glossary)
 
-    out = text
+    replacements: dict[str, str] = {}
     for token, key in masked.tokens.items():
         # The surface is passed so an alias can restore to its own short form —
         # `モココ` -> "Mococo", not "Mococo Abyssgard". Falls back to the full name
         # when the alias has no decision for this locale.
         try:
-            replacement = restore(key, locale, masked.surfaces.get(token))
+            replacements[token] = restore(key, locale, masked.surfaces.get(token))
         except KeyError as exc:
             raise MaskError(
                 f"{token} maps to {key!r}, which is not in the glossary. "
                 "The glossary changed between masking and unmasking."
             ) from exc
 
+    out = agree(text, replacements, TOKEN_PATTERN) if locale == "ko" else text
+    for token, replacement in replacements.items():
         out = out.replace(token, replacement)
 
     return out

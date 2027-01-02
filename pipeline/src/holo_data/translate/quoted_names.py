@@ -27,6 +27,7 @@ from difflib import SequenceMatcher
 from itertools import permutations
 from typing import Any, Iterable, Mapping
 
+from .particles import with_particle
 from .units import Unit
 
 #: The unit kinds a Q&A quotes by name.
@@ -55,10 +56,6 @@ _HANGUL = re.compile(r"[가-힣]")
 _MARGIN = 0.2
 #: Past this many quotations in one text there are too many pairings to try.
 _MOST_QUOTES = 7
-
-#: Korean particles that depend on whether the word before them ends in a consonant, as
-#: `(after a consonant, after a vowel)`. Longest first, so `으로` is not read as `로`.
-_PARTICLES = (("으로", "로"), ("이라", "라"), ("이나", "나"), ("을", "를"), ("은", "는"), ("과", "와"), ("이", "가"))
 
 
 def _loose(name: str) -> str:
@@ -223,21 +220,6 @@ def _render(name: str, old: str, source: str, mark: str) -> str:
     return name
 
 
-def _with_particle(name: str, rest: str) -> str:
-    """`rest`, opening with the Korean particle that agrees with `name`."""
-    spoken = re.sub(r"[\W_]+$", "", name)
-    if not spoken or not "가" <= spoken[-1] <= "힣":
-        return rest
-    final = (ord(spoken[-1]) - ord("가")) % 28
-    for closed, opened in _PARTICLES:
-        match = re.match(rf"({closed}|{opened})(?=[\s,.?!]|$|는|고)", rest)
-        if match:
-            # `로` also follows a final ㄹ, which is number 8.
-            takes_closed = final != 0 and not (closed == "으로" and final == 8)
-            return (closed if takes_closed else opened) + rest[match.end():]
-    return rest
-
-
 def _apply_text(
     source: str, text: str, wording: dict[str, str], locale: str, known: dict[str, str]
 ) -> tuple[str, int, list[str]]:
@@ -277,7 +259,7 @@ def _apply_text(
             continue
         rest = text[end + 1:]
         if locale == "ko":
-            rest = _with_particle(new, rest)
+            rest = with_particle(new, rest)
         text = text[:start] + new + close + rest
         count += 1
     return text, count, left

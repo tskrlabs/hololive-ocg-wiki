@@ -84,6 +84,24 @@ term list too. The list exists so that new cards agree with the old ones, and a 
 that ignored it would bring the drift back. The cost is a longer prompt, and that prompt has
 not been tried on GPT-5.4.
 
+### D7 — Korean particles are chosen when the name is put back
+
+Many Korean particles depend on how the word before them ends, and a translator sees only a
+placeholder. A careful one writes both forms, `[[N0]]을(를)`; the live text picked one and is
+wrong in about four of ten places after a name that ends in a Korean letter. `unmask` knows
+the name, so it chooses (`translate/particles.py`), for both paths.
+
+Names in Latin letters need a reading. A short list covers the ones every reader ends the same
+way; the rest keep both forms, because a wrong particle is worse than a clumsy one.
+
+Only text being written is touched. Correcting the live text is a separate decision.
+
+### D8 — `normalise-cache` reads the scrape as well as the build
+
+It runs after the import and before `build`, and `build` cannot write a new set until that set
+is translated. Reading the build alone, its rules for quoted names passed over exactly the new
+text.
+
 ## Consequences
 
 - An update needs a translator to be started and watched. The import makes a half-finished
@@ -96,5 +114,5 @@ not been tried on GPT-5.4.
 
 ## Not decided here
 
-Re-translating or cleaning up existing cards, retiring the per-card `translate` command, and
+Re-translating or cleaning up existing cards, Korean particles in them included, retiring the per-card `translate` command, and
 rewriting the prompts for Claude. They are still the ones calibrated on GPT-5.4.
