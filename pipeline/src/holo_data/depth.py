@@ -36,7 +36,7 @@ RARITY = "OUR"
 DEFAULT_LINE = 55
 MAX_LEAN = 1.5
 #: How far the background is rebuilt past the cut-out, so no outline is left behind.
-_GROW = 7
+_GROW = 3
 
 
 def candidates(cards: list[Card]) -> list[Card]:
@@ -125,12 +125,16 @@ def layers(art: Image.Image, mask: Image.Image, line: int) -> tuple[Image.Image,
     cut = round(height * line / 100)
 
     alpha = np.asarray(mask, dtype=np.float32) / 255
-    alpha = np.clip((alpha - 0.25) / 0.6, 0, 1)
+    # A narrow ramp: what the model is unsure about is mostly background, and half a character
+    # over a rebuilt background looks like a smear.
+    alpha = np.clip((alpha - 0.42) / 0.26, 0, 1)
     alpha[cut:] = 0
     front = rgb.copy()
     front.putalpha(Image.fromarray((alpha * 255).astype("uint8"), "L"))
 
-    hole = Image.fromarray(((alpha > 0.02) * 255).astype("uint8"), "L")
+    # Rebuilt only behind what is solid. Elsewhere the printed background stays, so the card at
+    # rest looks as printed even where the cut-out is uncertain.
+    hole = Image.fromarray(((alpha > 0.6) * 255).astype("uint8"), "L")
     hole = hole.filter(ImageFilter.MaxFilter(_GROW * 2 + 1))
     known = (np.asarray(hole) == 0).astype(np.float32)
     known[cut:] = 1
