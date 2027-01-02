@@ -23,8 +23,8 @@ const useState = (key: string, init: () => unknown) => {
   return states.get(key);
 };
 const cards = ref<unknown[]>([]);
-const hasCardByKey = vi.fn(() => false);
-type Guard = (to: { path: string }, from: { path: string }) => unknown;
+const peekCardByKey = vi.fn((): unknown => undefined);
+type Guard = (to: { path: string }, from: { path: string; matched: unknown[] }) => unknown;
 let guard!: Guard;
 
 Object.assign(globalThis, {
@@ -36,23 +36,24 @@ Object.assign(globalThis, {
     afterEach: () => {},
     onError: () => {},
   }),
-  useGridScrollMemory: () => ({ remember: () => {}, isPending: () => false }),
-  useCardQuery: () => ({ cards, hasCardByKey }),
+  usePageScroll: () => ({ settled: () => true }),
+  useCalm: () => ({ calm: ref(false) }),
+  useCardQuery: () => ({ cards, peekCardByKey }),
 });
 const { useCardMorphState } = await import("../app/composables/useCardMorphState");
 Object.assign(globalThis, { useCardMorphState });
 const plugin = (await import("../app/plugins/card-morph.client")).default as unknown as () => void;
 plugin();
 
-const forward = () => {
-  window.dispatchEvent(new PopStateEvent("popstate", { state: { cardOverlay: true } }));
-  return guard({ path: `/en/card/${KEY}` }, { path: "/en" });
+const forward = (matched: unknown[] = [{}]) => {
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  return guard({ path: `/en/card/${KEY}` }, { path: "/en", matched });
 };
 
 describe("going forward to a card", () => {
   beforeEach(() => {
     runMorph.mockClear();
-    hasCardByKey.mockReturnValue(false);
+    peekCardByKey.mockReturnValue(undefined);
     cards.value = [];
     useCardMorphState().preview.value = null;
   });
@@ -76,8 +77,13 @@ describe("going forward to a card", () => {
   });
 
   it("morphs one that was opened before", async () => {
-    hasCardByKey.mockReturnValue(true);
+    peekCardByKey.mockReturnValue({ image_key: KEY });
     await forward();
     expect(runMorph).toHaveBeenCalledOnce();
+  });
+
+  it("has nothing to grow out of on the first page of a visit", () => {
+    cards.value = [{ image_key: KEY, locale: "en" }];
+    expect(forward([])).toBeUndefined();
   });
 });

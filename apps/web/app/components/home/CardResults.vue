@@ -6,6 +6,7 @@
 import { RotateCcw, TriangleAlert } from "lucide-vue-next";
 
 import { gridGeometry } from "~/composables/gridColumns";
+import { noticesForSet, noticeText } from "~/composables/notices";
 import type { Locales } from "~/types/card";
 
 const PAGE_SIZE = 200;

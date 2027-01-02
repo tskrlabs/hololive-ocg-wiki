@@ -27,6 +27,9 @@ const store = (key: string, value: string) => {
   }
 };
 
+/** Has the player ever set this one? */
+const chosen = (key: string) => useState<boolean>(`pref-chosen:${key}`, () => stored(key) !== null);
+
 /** A value from a fixed list, and its default when nothing usable is stored. */
 function choice<T extends string>(key: string, values: readonly T[], fallback: T) {
   const state = useState<T>(`pref:${key}`, () => {
@@ -37,6 +40,7 @@ function choice<T extends string>(key: string, values: readonly T[], fallback: T
     get: () => state.value,
     set: (value) => {
       state.value = value;
+      chosen(key).value = true;
       store(key, value);
     },
   });
@@ -61,7 +65,11 @@ export const usePreferences = () => ({
    * Under the names in the card list: only for a player who switched it on. New players get the
    * original where there is room to compare, and not as a third line on every tile.
    */
-  showOriginalInList: computed(() => stored("show-original") !== null && toggle("show-original", true).value),
+  showOriginalInList: computed(() => {
+    // Both read before deciding, or the list would not follow the switch until a reload.
+    const on = toggle("show-original", true).value;
+    return chosen("show-original").value && on;
+  }),
   density: choice<CardDensity>("card-density", ["comfortable", "compact"], "comfortable"),
   deckView: choice<DeckView>("deck-view", ["auto", "list", "pictures"], "auto"),
   handFolded: toggle("hand-folded", false),

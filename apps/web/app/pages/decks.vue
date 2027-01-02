@@ -23,7 +23,7 @@ const oshi = ref<Map<string, Card>>(new Map());
 watch(
   [() => decks.decks.value.map((deck) => deck.oshiCardIds[0] ?? ""), locale],
   async ([refs]) => {
-    const keys = [...new Set(refs.filter((ref) => ref.includes("/")))];
+    const keys = [...new Set(refs.filter((id) => id.includes("/")))];
     if (keys.length === 0) return;
     const cards = await cardQuery.getCardsByKeys(keys, locale.value as Locales).catch(() => []);
     oshi.value = new Map(cards.map((card) => [card.image_key, card]));

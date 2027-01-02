@@ -139,7 +139,7 @@
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.86 0.02 var(--hue));
   /* What conveys state or outlines a control: 3:1 on every surface (WCAG 1.4.11). */
-  --border-strong: oklch(0.58 0.03 var(--hue));
+  --border-strong: oklch(0.57 0.03 var(--hue));
   --input: var(--border-strong);
   --ring: var(--foreground);
   --radius: 0.75rem;
@@ -158,15 +158,15 @@
   --card: oklch(0.215 0.025 var(--hue));
   --secondary: oklch(0.3 0.035 var(--hue));
   --muted: oklch(0.28 0.03 var(--hue));
-  --muted-foreground: oklch(0.81 0.025 var(--hue));
+  --muted-foreground: oklch(0.83 0.025 var(--hue));
   --accent: oklch(0.3 0.035 var(--hue));
   --destructive: oklch(0.56 0.19 25);
   --border: oklch(0.32 0.03 var(--hue));
   --border-strong: oklch(0.64 0.04 var(--hue));
 
-  --light-1: 0.4;
+  --light-1: 0.39;
   --light-2: 0.32;
-  --light-chroma: 1;
+  --light-chroma: 0.9;
   --glass: 80%;
 }
 
@@ -191,17 +191,15 @@
   /**
    * The focus ring, everywhere (#48 §5, §6).
    *
-   * `--border-strong` at 2px with a 2px offset. Three reasons it is stated globally
+   * Three reasons it is stated globally
    * rather than per component:
    *
-   * - D4 leaves no accent hue, so focus is carried by a ring rather than a colour, and a
-   *   1.23:1 `--border` cannot legally carry it (WCAG 1.4.11 wants 3:1 for UI state).
-   *   `--border-strong` measures 3.10 light / 3.61 dark against the worst ground.
+   * - Focus is carried by a ring rather than a colour (D4), in the text colour, which passes on
+   *   every surface.
    * - `:focus-visible` rather than `:focus`, so a mouse click does not paint a ring the
    *   clicker did not ask for — the browser's own heuristic decides.
-   * - The card grid has ~40 focusable tiles on screen and recycles their DOM nodes, so a
-   *   keyboard user needs to *see* where focus landed after it is restored (#48 §6).
-   *   A per-component ring would have to be repeated on every one of them.
+   * - A keyboard user needs to *see* where focus landed after it is restored to a tile
+   *   (#48 §6). A per-component ring would have to be repeated on every one of them.
    *
    * `outline`, not `box-shadow`: it follows border-radius, survives `overflow-hidden`,
    * and is the one focus indicator Windows High Contrast mode still renders.
@@ -222,45 +220,13 @@
   }
 
   /**
-   * Scrollbars, everywhere — stated globally for the same reason the focus ring is.
+   * Scrollbars, everywhere.
    *
-   * The site has **two** scrollbar systems and only one of them was ever styled. Five
-   * surfaces use reka-ui's `ScrollArea` (the card dialog, the filter sheet, the Decks
-   * popover), which draws its own thumb. Every other scroll region — the card grid, the
-   * filter rail, the deck panel, the card page, `/status` — is a plain
-   * `overflow-y-auto` and got the browser default: a 15px grey trough that belongs to no
-   * palette and is the one piece of unthemed chrome left on screen.
+   * `--border-strong`, not `--border`: a scrollbar reports position within 3,337 cards, which
+   * makes it a part that conveys state, and WCAG 1.4.11 wants 3:1 (D5).
    *
-   * `--border-strong`, not `--border`, and D5 is the reason. A scrollbar reports position
-   * within 2,463 cards, which makes it a UI component conveying state — WCAG 1.4.11 wants
-   * 3:1, and `--border` measures **1.23:1** light / 1.27 dark. `--border-strong` measures
-   * 3.39 / 4.13 on the ground and 3.10 / 3.61 on `--muted`, the worst surface either is
-   * drawn against. `ScrollBar.vue` is moved onto the same token so the two systems agree.
-   *
-   * ⚠️ **The track occupies layout width, and the card grid derives its columns from
-   * that number.** `ResizeObserver`'s `contentRect` excludes a classic
-   * `::-webkit-scrollbar`, so this 10px is subtracted from the width `columnsForWidth`
-   * measures. Swept over every width from 320 to 3840 in all four rail/panel
-   * combinations:
-   *
-   * - At the widths the ADR quotes, nothing moves: 1512px with the panel open goes
-   *   848 → 838px, still 4 columns, tile 212 → 210px.
-   * - **260 widths above `xl` do drop a column**, and that is fine — they are the widths
-   *   already sitting within 10px of a threshold, the change is never more than one
-   *   column, and the resulting tile stays inside the 150–240px band.
-   * - The band holds identically with and without the scrollbar: 300 out-of-band widths
-   *   either way, all of them from the `MIN_COLUMNS` clamp in rail+panel combinations
-   *   below the push threshold, which the app never renders. In every configuration it
-   *   *does* render above `xl`, zero widths fall out of band.
-   *
-   * So the scrollbar shifts where the thresholds land, and cannot push a tile out of the
-   * band. `tests/grid.test.ts` pins the second claim, which is the one that matters.
-   *
-   * Two mechanisms, because they are not the same feature: `::-webkit-scrollbar` in
-   * Chrome and Safari, `scrollbar-width`/`scrollbar-color` in Firefox. Firefox's `thin`
-   * is ~11px and not settable, so the two are near-identical rather than pixel-identical
-   * — the alternative is a JS-drawn scrollbar on every region, which is what `ScrollArea`
-   * already is and why it is not the default here.
+   * Two mechanisms, because they are not the same feature: `::-webkit-scrollbar` in Chrome and
+   * Safari, `scrollbar-width`/`scrollbar-color` in Firefox.
    */
   * {
     scrollbar-width: thin;

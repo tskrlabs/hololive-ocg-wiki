@@ -10,13 +10,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  findTile,
   MORPH_NAME,
   morphKind,
   morphMode,
   passTapsThrough,
-  pressedDuringMorph,
   runMorph,
+  smallArt,
   visibleShare,
   waitFor,
 } from "../app/composables/cardMorph";
@@ -24,26 +23,17 @@ import {
 const KEY = "hBP01/hBP01-006_SEC";
 
 describe("which navigations are a card opening or closing", () => {
-  const base = { fromKey: null, toKey: null, toOverlay: false, dialogShown: false };
-
-  it("opens from the list to an overlay entry", () => {
-    expect(morphKind({ ...base, toKey: KEY, toOverlay: true })).toBe("open");
+  it("opens from any page that is not a card", () => {
+    expect(morphKind({ fromKey: null, toKey: KEY })).toBe("open");
   });
 
-  it("leaves a card that opens as a page alone: there is no dialog to grow", () => {
-    expect(morphKind({ ...base, toKey: KEY })).toBeNull();
+  it("closes to any page that is not a card", () => {
+    expect(morphKind({ fromKey: KEY, toKey: null })).toBe("close");
   });
 
-  it("closes only when the dialog is what was showing", () => {
-    expect(morphKind({ ...base, fromKey: KEY, dialogShown: true })).toBe("close");
-    expect(morphKind({ ...base, fromKey: KEY })).toBeNull();
-  });
-
-  it("ignores everything else", () => {
-    expect(morphKind(base)).toBeNull();
-    expect(
-      morphKind({ fromKey: KEY, toKey: "hBP02/x", toOverlay: true, dialogShown: true }),
-    ).toBeNull();
+  it("swaps two versions of a card in place, and ignores everything else", () => {
+    expect(morphKind({ fromKey: KEY, toKey: "hBP02/x" })).toBeNull();
+    expect(morphKind({ fromKey: null, toKey: null })).toBeNull();
   });
 });
 
@@ -84,11 +74,10 @@ describe("visibleShare", () => {
 const rect = (top: number, height = 100) =>
   ({ left: 0, top, right: 70, bottom: top + height, width: 70, height }) as DOMRect;
 
-function tile(top: number, hidden = false) {
+function tile(top: number) {
   const link = document.createElement("a");
   link.setAttribute("href", `/en/card/${KEY}`);
-  if (hidden) link.style.visibility = "hidden";
-  link.innerHTML = `<div data-tile-art><img src="/x.webp"></div>`;
+  link.innerHTML = `<div data-card-art="${KEY}"><img src="/x.webp"></div>`;
   link.getBoundingClientRect = () => rect(top);
   const art = link.firstElementChild as HTMLElement;
   art.getBoundingClientRect = () => rect(top);
@@ -96,19 +85,16 @@ function tile(top: number, hidden = false) {
 }
 
 function grid(...tiles: { link: HTMLElement }[]) {
-  const scroller = document.createElement("div");
-  scroller.className = "scroller";
-  scroller.getBoundingClientRect = () => rect(0, 800);
-  scroller.append(...tiles.map(({ link }) => link));
-  document.body.append(scroller);
-  return scroller;
+  const box = document.createElement("div");
+  box.dataset.grid = "";
+  box.append(...tiles.map(({ link }) => link));
+  document.body.append(box);
+  return box;
 }
 
-function dialog() {
-  const element = document.createElement("div");
-  element.setAttribute("role", "dialog");
-  element.innerHTML = `<div data-slot="scroll-area"><div data-card-hero="${KEY}"><img src="/x.webp"></div></div>`;
-  element.firstElementChild!.getBoundingClientRect = () => rect(0, 800);
+function page() {
+  const element = document.createElement("main");
+  element.innerHTML = `<div data-card-hero="${KEY}"><img src="/x.webp"></div>`;
   const art = element.querySelector<HTMLElement>("[data-card-hero]")!;
   art.getBoundingClientRect = () => rect(20);
   document.body.append(element);
@@ -120,25 +106,25 @@ const named = () =>
     (element) => element.style.viewTransitionName === MORPH_NAME,
   );
 
-describe("findTile", () => {
+describe("smallArt", () => {
   afterEach(() => document.body.replaceChildren());
 
-  it("skips the hidden nodes the scroller keeps for reuse", () => {
-    const stale = tile(50, true);
-    const live = tile(300);
-    grid(stale, live);
-    expect(findTile(KEY)).toBe(live.link);
+  it("takes the one on screen when a page shows a card twice", () => {
+    const row = tile(-9999);
+    const inList = tile(300);
+    grid(row, inList);
+    expect(smallArt(KEY)).toBe(inList.art);
   });
 
-  it("is null when the tile is out of view or there is no grid", () => {
-    expect(findTile(KEY)).toBeNull();
+  it("is null when none can be seen", () => {
+    expect(smallArt(KEY)).toBeNull();
     grid(tile(-9999));
-    expect(findTile(KEY)).toBeNull();
+    expect(smallArt(KEY)).toBeNull();
   });
 });
 
 describe("runMorph", () => {
-  const listSettled = () => document.querySelector(".scroller") !== null;
+  const settled = () => document.querySelector("[data-grid]") !== null;
   let frames: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -169,7 +155,7 @@ describe("runMorph", () => {
     return seen;
   }
 
-  it("names the tile, then the dialog's art, and clears both", async () => {
+  it("names the tile, then the page's art, and clears both", async () => {
     const seen = fakeTransitions();
     const source = tile(300);
     grid(source);
@@ -180,10 +166,10 @@ describe("runMorph", () => {
       key: KEY,
       mode: "transition",
       navigate: () => {
-        document.querySelector(".scroller")!.remove();
-        target = dialog().art;
+        document.querySelector("[data-grid]")!.remove();
+        target = page().art;
       },
-      listSettled,
+      settled,
     });
 
     expect(seen).toEqual([{ before: [source.art], after: [target] }]);
@@ -194,9 +180,9 @@ describe("runMorph", () => {
 
   it("closes back into the tile, once the grid says it is ready", async () => {
     const seen = fakeTransitions();
-    const { element, art } = dialog();
+    const { element, art } = page();
     const target = tile(300);
-    let settled = false;
+    let scrolled = false;
 
     await runMorph({
       kind: "close",
@@ -205,12 +191,12 @@ describe("runMorph", () => {
       navigate: () => {
         element.remove();
         grid(target);
-        setTimeout(() => { settled = true; }, 30);
+        setTimeout(() => { scrolled = true; }, 30);
       },
-      listSettled: () => settled,
+      settled: () => scrolled,
     });
 
-    expect(settled).toBe(true);
+    expect(scrolled).toBe(true);
     expect(seen).toEqual([{ before: [art], after: [target.art] }]);
   });
 
@@ -221,8 +207,8 @@ describe("runMorph", () => {
       kind: "open",
       key: KEY,
       mode: "calm",
-      navigate: () => void dialog(),
-      listSettled,
+      navigate: () => void page(),
+      settled,
     });
     expect(seen).toEqual([{ before: [], after: [] }]);
   });
@@ -230,13 +216,13 @@ describe("runMorph", () => {
   it("still navigates when the tile is off screen", async () => {
     const seen = fakeTransitions();
     grid(tile(-9999));
-    const navigate = vi.fn(() => void dialog());
-    await runMorph({ kind: "open", key: KEY, mode: "transition", navigate, listSettled });
+    const navigate = vi.fn(() => void page());
+    await runMorph({ kind: "open", key: KEY, mode: "transition", navigate, settled });
     expect(navigate).toHaveBeenCalledOnce();
     expect(seen[0]!.before).toEqual([]);
   });
 
-  it("marks the page during an instant swap, so the dialog's own zoom stays off", async () => {
+  it("marks the page during an instant swap, for the stylesheet", async () => {
     let during: string | undefined;
     await runMorph({
       kind: "open",
@@ -244,9 +230,9 @@ describe("runMorph", () => {
       mode: "instant",
       navigate: () => {
         during = document.documentElement.dataset.cardMorph;
-        dialog();
+        page();
       },
-      listSettled,
+      settled,
     });
     expect(during).toBe("instant");
     expect(document.documentElement.dataset.cardMorph).toBeUndefined();
@@ -264,8 +250,8 @@ describe("runMorph", () => {
       kind: "open",
       key: KEY,
       mode: "flight",
-      navigate: () => { target = dialog().art; },
-      listSettled,
+      navigate: () => { target = page().art; },
+      settled,
     });
     expect(copies).toBe(1);
     expect(document.querySelectorAll(".card-flight")).toHaveLength(0);
@@ -302,7 +288,7 @@ describe("presses while a card moves", () => {
   /** Start closing into a tile, and count the clicks that reach it. */
   async function closing() {
     finish = longTransition();
-    const { element } = dialog();
+    const { element } = page();
     const target = tile(300);
     const clicked = vi.fn((event: Event) => event.preventDefault());
     target.link.addEventListener("click", clicked);
@@ -312,7 +298,7 @@ describe("presses while a card moves", () => {
       key: KEY,
       mode: "transition",
       navigate: () => { element.remove(); grid(target); },
-      listSettled: () => true,
+      settled: () => true,
     });
     await new Promise((resolve) => setTimeout(resolve, 20));
     return clicked;
@@ -326,16 +312,6 @@ describe("presses while a card moves", () => {
     document.body.replaceChildren();
     Reflect.deleteProperty(document, "startViewTransition");
     Reflect.deleteProperty(document, "elementFromPoint");
-  });
-
-  it("knows a press from during the move, even when asked after it", async () => {
-    await closing();
-    const during = { timeStamp: performance.now() };
-    expect(pressedDuringMorph(during)).toBe(true);
-    finish();
-    await running;
-    expect(pressedDuringMorph(during)).toBe(true);
-    expect(pressedDuringMorph({ timeStamp: performance.now() + 1 })).toBe(false);
   });
 
   it("gives a tap to the tile under it once, with the browser's click (Chromium)", async () => {
@@ -376,7 +352,7 @@ describe("presses while a card moves", () => {
     source.link.addEventListener("click", clicked);
     document.elementFromPoint = () => source.link;
     running = runMorph({
-      kind: "open", key: KEY, mode: "transition", navigate: () => void dialog(), listSettled: () => true,
+      kind: "open", key: KEY, mode: "transition", navigate: () => void page(), settled: () => true,
     });
     await new Promise((resolve) => setTimeout(resolve, 20));
     press("pointerdown");
@@ -401,12 +377,12 @@ describe("a cancelled run", () => {
       key: KEY,
       mode: "transition",
       // The art arrives late, after the second run has taken over.
-      navigate: () => void setTimeout(dialog, 40),
-      listSettled: () => true,
+      navigate: () => void setTimeout(page, 40),
+      settled: () => true,
     });
     await new Promise((resolve) => setTimeout(resolve, 10));
     const second = runMorph({
-      kind: "open", key: "hBP02/none", mode: "instant", navigate: () => {}, listSettled: () => true,
+      kind: "open", key: "hBP02/none", mode: "instant", navigate: () => {}, settled: () => true,
     });
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(named()).toEqual([]);

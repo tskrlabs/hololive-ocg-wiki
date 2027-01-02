@@ -42,7 +42,7 @@ export function limitOfNumber(cardNumber: string, limits: CopyLimits): number {
 /** Copies of a card number in the main deck, whatever art they have. */
 export function copiesOfNumber(deck: Deck | null, cardNumber: string): number {
   if (!deck) return 0;
-  return deck.mainCardIds.filter((ref) => cardNumberOf(ref) === cardNumber).length;
+  return deck.mainCardIds.filter((id) => cardNumberOf(id) === cardNumber).length;
 }
 
 export interface OverLimit {
@@ -54,8 +54,8 @@ export interface OverLimit {
 /** Every card number over its limit, in deck order. */
 export function overLimit(deck: Deck | null, limits: CopyLimits): OverLimit[] {
   const counts = new Map<string, number>();
-  for (const ref of deck?.mainCardIds ?? []) {
-    const number = cardNumberOf(ref);
+  for (const id of deck?.mainCardIds ?? []) {
+    const number = cardNumberOf(id);
     if (number) counts.set(number, (counts.get(number) ?? 0) + 1);
   }
   return [...counts].flatMap(([cardNumber, copies]) => {

@@ -53,7 +53,13 @@ const chooseOshi = () => {
   <div class="deck" data-deck-body>
     <aside>
       <div>
-        <a v-if="oshi" :href="cardPath(oshi.image_key)" class="block rounded-xl" @click="open($event, oshi)">
+        <a
+          v-if="oshi"
+          :href="cardPath(oshi.image_key)"
+          class="block rounded-xl"
+          :aria-label="`${$t('Oshi')}: ${oshi.name ?? oshi.card_number}`"
+          @click="open($event, oshi)"
+        >
           <CardThumb :card="oshi" eager />
         </a>
         <button v-else-if="!readonly" type="button" class="slot" @click="chooseOshi">
