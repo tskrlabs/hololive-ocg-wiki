@@ -32,6 +32,86 @@
       "note": "#27 — the rule matches on a card-name substring, and every locale translates those card names (Gaming PC / 電競電腦), so leaving `パソコン` here made the rule unfollowable: no card on the site displays that string."
     },
     {
+      "kind": "qa",
+      "source": {
+        "title": "Q10（2024.09.21）",
+        "question": "hSD01-011〈AZKi〉のアーツ「SorAZ グラビティ」は、自分のホロメンに〈ときのそら〉がいなくてもhSD01-013〈SorAZ〉がいれば自分のエールデッキの上から１枚を、自分のホロメンに送れますか？",
+        "answer": "はい、送れます。カード名称に該当のカードがない場合でもエクストラに「このホロメンは〈ときのそら〉〈AZKi〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
+        "related_cards": {
+          "raw_html": "[hSD01-011 ： AZKi]\n[hSD01-013 ： SorAZ]",
+          "card_number": [
+            "hSD01-011",
+            "hSD01-013"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q10（2024.09.21）",
+        "question": "hSD01-011〈AZKi〉의 아츠 「SorAZ 그래비티」는, 자신의 홀로멘에 〈토키노 소라〉가 없더라도 hSD01-013〈SorAZ〉가 있으면 자신의 엘르 덱 위에서 1장을 자신의 홀로멘에게 보낼 수 있나요?",
+        "answer": "네, 보낼 수 있습니다. 카드 명칭에 해당 카드가 없더라도, 엑스트라에 「이 홀로멘은 〈토키노 소라〉〈AZKi〉로도 취급한다」와 같이 특정 카드명으로도 취급하는 카드가 존재하는 경우에는 그 조건을 충족합니다.",
+        "related_cards": {
+          "raw_html": "[hSD01-011 ： AZKi]\n[hSD01-013 ： SorAZ]",
+          "card_number": [
+            "hSD01-011",
+            "hSD01-013"
+          ]
+        }
+      },
+      "note": "#81: a doubled bracket."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q251（2024.12.12）",
+        "question": "hBP02-079〈爆発の魔法〉の「自分の#魔法を持つイベントはターンに1回しか使えない。」というのは、このカードは1ターンに1回しか使えないということですか？",
+        "answer": "いいえ、違います。このカードを使った場合、そのターン中#魔法というタグを持っているイベント全てが使えません。",
+        "related_cards": {
+          "raw_html": "[hBP02-079 ： 爆発の魔法]",
+          "card_number": [
+            "hBP02-079"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q251（2024.12.12）",
+        "question": "hBP02-079〈폭발 마법〉의 「자신의 #마법을 가진 이벤트는 턴에 1번밖에 사용할 수 없다.」라는 것은, 이 카드는 1턴에 1번밖에 사용할 수 없다는 뜻인가요?",
+        "answer": "아니요, 다릅니다. 이 카드를 사용한 경우, 그 턴 중 #마법이라는 태그를 가진 이벤트를 전부 사용할 수 없습니다.",
+        "related_cards": {
+          "raw_html": "[hBP02-079 ： 爆発の魔法]",
+          "card_number": [
+            "hBP02-079"
+          ]
+        }
+      },
+      "note": "#81: wrong particle."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q252（2024.12.12）",
+        "question": "hBP02-083〈魔法のタンス〉の「自分の#魔法を持つイベントはターンに1回しか使えない。」というのは、このカードは1ターンに1回しか使えないということですか？",
+        "answer": "いいえ、違います。このカードを使った場合、そのターン中#魔法というタグを持っているイベント全てが使用できません。",
+        "related_cards": {
+          "raw_html": "[hBP02-083 ： 魔法のタンス]",
+          "card_number": [
+            "hBP02-083"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q252（2024.12.12）",
+        "question": "hBP02-083〈마법의 옷장〉의 「자신의 #마법을 가진 이벤트는 턴에 1번만 사용할 수 있다.」라는 것은, 이 카드는 1턴에 1번만 사용할 수 있다는 뜻인가요?",
+        "answer": "아니요, 그렇지 않습니다. 이 카드를 사용한 경우, 그 턴 동안 #마법이라는 태그를 가진 이벤트 전부를 사용할 수 없습니다.",
+        "related_cards": {
+          "raw_html": "[hBP02-083 ： 魔法のタンス]",
+          "card_number": [
+            "hBP02-083"
+          ]
+        }
+      },
+      "note": "#81: wrong particles, and a card number added to the related cards."
+    },
+    {
       "kind": "skill_effect",
       "source": "[ターンに1回]自分のデッキから、カード名に「パソコン」を含むアイテム1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
       "value": "[턴에 1번]자신의 덱에서 카드 이름에 「PC」을 포함하는 아이템 1장을 공개하고 패에 넣는다. 그리고 덱을 셔플한다.",

@@ -62,7 +62,16 @@ from . import publish as publish_module
 from . import verify_images as verify_images_module
 from .scrape import card_list, extract, fetch
 from .scrape import report as scrape_report
-from .translate import backup, batcher, handoff, mask_table, masking, poe, runner
+from .translate import (
+    backup,
+    batcher,
+    handoff,
+    mask_table,
+    masking,
+    poe,
+    quoted_names,
+    runner,
+)
 from .translate import normalise as normalise_module
 from .translate import prompts_v2
 from .translate import terms as terms_module
@@ -1846,7 +1855,7 @@ def normalise_cache(
 ) -> None:
     """Apply deterministic fixes to cached translations. Spends nothing.
 
-    Four kinds of defect, none of them a translation *judgement*:
+    Five kinds of defect, none of them a translation *judgement*:
 
     **One word spelled several ways** — #28's `エール`, which came back from the Thai run
     as four different strings, one of them (`เอール`) Thai `เอ` followed by katakana
@@ -1864,6 +1873,9 @@ def normalise_cache(
     **A character whose glossary spelling was decided later** — #106. The glossary acts when
     a string is translated, so text already in the cache keeps the old spelling. Applies to
     the names in `normalise.RENAMED`, and needs a build for the same reason.
+
+    **A Q&A that quotes a skill by another name than its card** — #81. The model translates
+    the name afresh in every ruling, so a reader cannot match it to the card. Needs a build.
 
     A re-translation would cost money and would not fix any of them: the model produced
     the inconsistency, and nothing about a second run makes it pick one answer. This is
@@ -1886,6 +1898,7 @@ def normalise_cache(
     # quoted strings are names, so that rule is skipped rather than guessed at.
     quotes_by_locale: dict[str, dict[str, str]] = {}
     sources: dict[str, Any] = {}
+    all_units: dict[str, units_module.Unit] = {}
     names_glossary = glossary_module.Glossary.load("names")
     collection = build_module.load()
     if collection is None:
@@ -1936,9 +1949,15 @@ def normalise_cache(
                 if (entry := entries.get(units_module.unit_key("card_name", name)))
             },
             sources=sources,
+            wording=quoted_names.card_wording(
+                all_units.values(), {key: entry.value for key, entry in entries.items()}
+            ),
         )
         for line in report.lines():
             typer.echo(line)
+        for key, name in report.unpaired:
+            title = sources[key].get("title") or key
+            typer.echo(f"    left as it is, {loc} {title}: {name}")
         if report.unresolved:
             # Reported, not guessed: the translation lost a bracket, or it cites several
             # names and which is whose is not certain.

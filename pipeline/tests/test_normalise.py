@@ -21,6 +21,7 @@ import pytest
 from holo_data.glossary import Glossary
 from holo_data.translate.normalise import (
     PROTECTED,
+    QA_RULES,
     RENAMED,
     RULES,
     normalise_locale,
@@ -547,3 +548,24 @@ class TestRename:
         for name in RENAMED:
             for locale in ("en", "es", "id", "ko", "tc", "th"):
                 assert name in entries and entries[name].has(locale), (name, locale)
+
+
+class TestJapaneseLeftInAChineseRuling:
+    """`推し` and `エール` left standing in Chinese Q&A (#81)."""
+
+    def test_a_ruling_gets_the_word_the_cards_use(self):
+        entries = {"qa:1": {"question": "自己的推しholomen有2張エール嗎？", "answer": "可以。"}}
+        changed, _ = normalise_locale(entries, "tc")
+
+        assert changed["qa:1"]["question"] == "自己的推holomen有2張應援嗎？"
+        assert normalise_locale(changed, "tc")[0] == {}
+
+    def test_card_text_is_left_alone(self):
+        assert normalise_locale({"ability_text:1": "自己的推しHolomen"}, "tc")[0] == {}
+
+    def test_no_chinese_name_contains_either_word(self):
+        """Or the rule would rewrite a name a ruling cites."""
+        names = Glossary.load("names")
+        spelled = [names.display(key, "tc") for key in names.entries]
+
+        assert not [name for name in spelled for wrong, _ in QA_RULES["tc"] if wrong in name]

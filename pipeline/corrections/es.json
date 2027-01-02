@@ -32,6 +32,240 @@
       "note": "#27 — the rule matches on a card-name substring, and every locale translates those card names (Gaming PC / 電競電腦), so leaving `パソコン` here made the rule unfollowable: no card on the site displays that string."
     },
     {
+      "kind": "qa",
+      "source": {
+        "title": "Q114（2024.09.21）",
+        "question": "hBP01-126〈座員〉は、ホロメンに付いている時、常にエールとしても扱われますか？",
+        "answer": "いいえ、このカードはアーツを使うときに、そのアーツを使う条件を見るときだけエールとして扱います。それ以外のタイミングではホロメンに付いているサポートカードとして扱われます。",
+        "related_cards": {
+          "raw_html": "[hBP01-126 ： 座員]",
+          "card_number": [
+            "hBP01-126"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q114（2024.09.21）",
+        "question": "Cuando hBP01-126 〈Crew Member〉 está unida a un holomem, ¿siempre se considera también un Cheer?",
+        "answer": "No. Esta carta solo se trata como un Cheer cuando usas un Arte y únicamente al comprobar las condiciones para usar ese Arte. En cualquier otro momento, se trata como una carta de Apoyo unida a un holomem.",
+        "related_cards": {
+          "raw_html": "[hBP01-126 ： 座員]",
+          "card_number": [
+            "hBP01-126"
+          ]
+        }
+      },
+      "note": "#81: Cheer was called \"Elixir\"."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q15（2024.09.21）",
+        "question": "hSD01-019〈スゴイパソコン〉の「このカードは、自分のエール１枚をアーカイブしなければ使えない。」とは、エールデッキにあるエールをアーカイブにすることはできますか？",
+        "answer": "いいえ、できません。能力でカード名やカードタイプのみを指定されている場合は、ステージにあるカードのみを選ぶことができます。",
+        "related_cards": {
+          "raw_html": "[hSD01-019 ： スゴイパソコン]",
+          "card_number": [
+            "hSD01-019"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q15（2024.09.21）",
+        "question": "En hSD01-019 〈Amazing PC〉, el texto «No puedes usar esta carta a menos que archives 1 de tus Cheer.» significa que, ¿se puede archivar un Cheer que esté en el mazo de Cheer?",
+        "answer": "No, no se puede. Si una habilidad solo especifica el nombre de la carta o el tipo de carta, solo puedes elegir cartas que estén en el escenario.",
+        "related_cards": {
+          "raw_html": "[hSD01-019 ： スゴイパソコン]",
+          "card_number": [
+            "hSD01-019"
+          ]
+        }
+      },
+      "note": "#81: Cheer was called \"Elixir\"."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q283（2025.01.10）",
+        "question": "自分のセンターホロメンとコラボホロメンがhBP02-040〈沙花叉クロヱ〉の時、センターホロメンのhBP02-040〈沙花叉クロヱ〉でアーツ「ホロックスロット」を使用し、Bloomレベルが同じカードを3枚公開しました。これにより、ギフト「最高に激アツ～」によってライフを「−1」しますが、コラボホロメンのギフト「最高に激アツ～」でもライフを「−1」することができますか？",
+        "answer": "いいえ、ギフト「最高に激アツ～」は、「このホロメンのアーツ」と記載されているため、同名の他のホロメンが使った「ホロックスロット」ではライフを「−1」することはできません。",
+        "related_cards": {
+          "raw_html": "[hBP02-040 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-040"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q283（2025.01.10）",
+        "question": "Si tu holomen del centro y tu holomen de colaboración son ambos hBP02-040〈Sakamata Chloe〉, y el hBP02-040〈Sakamata Chloe〉 del centro usa el arte «Slot de holoX» y revelas 3 cartas con el mismo nivel Bloom, por ello la vida del oponente recibe «-1» por el regalo «Súper ardiente al máximo~». ¿También puedes hacer «-1» a la vida del oponente con el regalo «Súper ardiente al máximo~» del holomen de colaboración?",
+        "answer": "No. Como el regalo «Súper ardiente al máximo~» dice «el arte de este holomen», no puedes hacer «-1» a la vida del oponente con «Slot de holoX» usado por otro holomen con el mismo nombre.",
+        "related_cards": {
+          "raw_html": "[hBP02-040 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-040"
+          ]
+        }
+      },
+      "note": "#81: the skill takes the opponent's Life, not your own."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q338（2025.03.11）",
+        "question": "自分のステージにhBP03-082〈音乃瀬奏〉のみの時、ブルームエフェクト「ここが私のステージだから!」でこのホロメンに付いているエールを自分に付け替えることはできますか？",
+        "answer": "いいえ、できません。",
+        "related_cards": {
+          "raw_html": "[hBP03-082 ： 音乃瀬奏]",
+          "card_number": [
+            "hBP03-082"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q338（2025.03.11）",
+        "question": "Si hBP03-082 〈Otonose Kanade〉 es el único en mi escenario, ¿puedo, con el efecto Bloom «¡Porque este es mi escenario!», moverme a mí mismo los Cheer unidos a este holomem?",
+        "answer": "No, no puedes.",
+        "related_cards": {
+          "raw_html": "[hBP03-082 ： 音乃瀬奏]",
+          "card_number": [
+            "hBP03-082"
+          ]
+        }
+      },
+      "note": "#81: Cheer was called \"Elixir\"."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q379（2025.06.11）",
+        "question": "hBP04-013〈博衣こより〉のギフト「絶対諦めない！」の能力でホロパワーにあるカードを見た時、必ず1枚を手札に加えなければなりませんか？",
+        "answer": "はい、ホロパワーが1枚でもある場合は加えなければなりません。",
+        "related_cards": {
+          "raw_html": "[hBP04-013 ： 博衣こより]",
+          "card_number": [
+            "hBP04-013"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q379（2025.06.11）",
+        "question": "Cuando miras cartas en tu holoPower con la habilidad del regalo «¡Jamás me rendiré!» de hBP04-013〈Hakui Koyori〉, ¿debes añadir obligatoriamente 1 carta a la mano?",
+        "answer": "Sí, si hay al menos 1 carta en tu holoPower, debes añadir 1 a la mano.",
+        "related_cards": {
+          "raw_html": "[hBP04-013 ： 博衣こより]",
+          "card_number": [
+            "hBP04-013"
+          ]
+        }
+      },
+      "note": "#81: a Russian word in the Spanish."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q448（2025.09.12）",
+        "question": "hBP05-033〈尾丸ポルカ〉のアーツ「すごいね、桜！」の能力は、デッキに1枚でもカードが無ければ使えませんか？",
+        "answer": "いいえ、使えます。この場合、サイコロを振り、1枚もアーカイブせずに、その後10枚以上あれば+10します。",
+        "related_cards": {
+          "raw_html": "[hBP05-033 ： 尾丸ポルカ]",
+          "card_number": [
+            "hBP05-033"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q448（2025.09.12）",
+        "question": "¿La habilidad del Arte «¡Qué increíble, los cerezos!» de hBP05-033〈Omaru Polka〉 no se puede usar si no hay ni 1 carta en el mazo?",
+        "answer": "No, sí se puede usar. En ese caso, tira el dado, no archivas ninguna carta, y después, si hay 10 o más cartas, suma +10.",
+        "related_cards": {
+          "raw_html": "[hBP05-033 ： 尾丸ポルカ]",
+          "card_number": [
+            "hBP05-033"
+          ]
+        }
+      },
+      "note": "#81: a Russian word in the Spanish."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q510（2025.12.12）",
+        "question": "hBP06-014〈ラオーラ・パンテーラ〉のギフト「夢紡ぎのアトリエ」の能力で、ホロパワーにあるカードを見た時、必ず1枚を手札に加えなければなりませんか？",
+        "answer": "はい、ホロパワーが1枚でもある場合は加えなければなりません。",
+        "related_cards": {
+          "raw_html": "[hBP06-014 ： ラオーラ・パンテーラ]",
+          "card_number": [
+            "hBP06-014"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q510（2025.12.12）",
+        "question": "Con la habilidad del regalo «El atelier que teje sueños» de hBP06-014〈Raora Panthera〉, al mirar las cartas en Holo Power, ¿es obligatorio añadir 1 carta a la mano?",
+        "answer": "Sí, si hay aunque sea 1 carta en Holo Power, debes añadirla.",
+        "related_cards": {
+          "raw_html": "[hBP06-014 ： ラオーラ・パンテーラ]",
+          "card_number": [
+            "hBP06-014"
+          ]
+        }
+      },
+      "note": "#81: a Russian word in the Spanish."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q526（2025.12.12）",
+        "question": "hBP06-055〈沙花叉クロヱ〉のコラボエフェクト「ワンワーーン！！！」の能力は、相手のアーカイブのエールが2枚以下の場合は使うことはできませんか？",
+        "answer": "いいえ、使えます。この場合、可能な限り相手のセンターホロメンにエールを送り、その後、自分のアーカイブのエール1枚を自分の〈紫咲シオン〉に送ることができます。",
+        "related_cards": {
+          "raw_html": "[hBP06-055 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP06-055"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q526（2025.12.12）",
+        "question": "¿No se puede usar la habilidad del efecto de Colaboración «¡¡¡Wanwaaaan!!!» de hBP06-055 〈Sakamata Chloe〉 si hay 2 o menos Cheer en el archivo del oponente?",
+        "answer": "No, sí se puede usar. En ese caso, envía tantos Cheer como sea posible al holomem del Centro de tu oponente y, después, puedes enviar 1 Cheer de tu archivo a tu 〈Murasaki Shion〉.",
+        "related_cards": {
+          "raw_html": "[hBP06-055 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP06-055"
+          ]
+        }
+      },
+      "note": "#81: Cheer was called \"Elixir\"."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q59（2024.09.21）",
+        "question": "hBP01-031〈IRyS〉のコラボエフェクト「希望の庭園」の能力でホロパワーにあるカードを見た時、必ず1枚を手札に加え、デッキの上から1枚をホロパワーに置かなければなりませんか？",
+        "answer": "はい、ホロパワーが１枚でもある場合は加えなければなりません。",
+        "related_cards": {
+          "raw_html": "[hBP01-031 ： IRyS]",
+          "card_number": [
+            "hBP01-031"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q59（2024.09.21）",
+        "question": "Cuando miras las cartas en tu Holo Power con la habilidad del efecto de Colaboración «Jardín de la esperanza» de hBP01-031〈IRyS〉, ¿debes obligatoriamente añadir 1 carta a tu mano y poner 1 carta de la parte superior del mazo en tu Holo Power?",
+        "answer": "Sí, si hay aunque sea 1 carta en tu Holo Power, debes añadirla.",
+        "related_cards": {
+          "raw_html": "[hBP01-031 ： IRyS]",
+          "card_number": [
+            "hBP01-031"
+          ]
+        }
+      },
+      "note": "#81: a Russian word in the Spanish."
+    },
+    {
       "kind": "skill_effect",
       "source": "[ターンに1回]自分のデッキから、カード名に「パソコン」を含むアイテム1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
       "value": "[Una vez por turno] Revela de tu mazo 1 objeto cuyo nombre de carta contenga «PC», añádelo a tu mano. Luego baraja el mazo.",

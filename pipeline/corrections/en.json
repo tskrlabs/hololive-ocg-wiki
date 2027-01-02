@@ -32,6 +32,112 @@
       "note": "#27 — the rule matches on a card-name substring, and every locale translates those card names (Gaming PC / 電競電腦), so leaving `パソコン` here made the rule unfollowable: no card on the site displays that string."
     },
     {
+      "kind": "qa",
+      "source": {
+        "title": "Q242（2024.12.12）",
+        "question": "hBP02-032〈宝鐘マリン〉の《ブルームエフェクト》「宝鐘の海賊団」の、「自分のブルームエフェクト「宝鐘の海賊団」はターンに1回しか使えない。」とは、[ターンに1回]とどう違うのですか？",
+        "answer": "[ターンに1回]とは、その能力ごとにターンに1回しか使えないという意味ですが、《ブルームエフェクト》「宝鐘の海賊団」はこの名称の《ブルームエフェクト》自体がターンに1回しか使えないという意味になります。例としてhBP02-032〈宝鐘マリン〉が既に《ブルームエフェクト》「宝鐘の海賊団」を使った状態でステージにいるときに、再度hBP02-032〈宝鐘マリン〉にBloomしても、《ブルームエフェクト》「宝鐘の海賊団」は発揮しません。",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]",
+          "card_number": [
+            "hBP02-032"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q242 (2024.12.12)",
+        "question": "For the Bloom Effect \"Houshou's Pirate Crew\" of hBP02-032 〈Houshou Marine〉, what is the difference between \"You may use your Bloom Effect 'Houshou's Pirate Crew' only once per turn\" and [Once per turn]?",
+        "answer": "[Once per turn] means that each individual ability can only be used once per turn, but Bloom Effect \"Houshou's Pirate Crew\" means that the Bloom Effect with that name itself can only be used once per turn. For example, if hBP02-032 〈Houshou Marine〉 is already on the Stage after having used the Bloom Effect \"Houshou's Pirate Crew,\" then even if you Bloom hBP02-032 〈Houshou Marine〉 again, the Bloom Effect \"Houshou's Pirate Crew\" will not activate.",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]",
+          "card_number": [
+            "hBP02-032"
+          ]
+        }
+      },
+      "note": "#81: stray backslashes."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q283（2025.01.10）",
+        "question": "自分のセンターホロメンとコラボホロメンがhBP02-040〈沙花叉クロヱ〉の時、センターホロメンのhBP02-040〈沙花叉クロヱ〉でアーツ「ホロックスロット」を使用し、Bloomレベルが同じカードを3枚公開しました。これにより、ギフト「最高に激アツ～」によってライフを「−1」しますが、コラボホロメンのギフト「最高に激アツ～」でもライフを「−1」することができますか？",
+        "answer": "いいえ、ギフト「最高に激アツ～」は、「このホロメンのアーツ」と記載されているため、同名の他のホロメンが使った「ホロックスロット」ではライフを「−1」することはできません。",
+        "related_cards": {
+          "raw_html": "[hBP02-040 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-040"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q283 (2025.01.10)",
+        "question": "When both your Center holomem and Collab holomem are hBP02-040 〈Sakamata Chloe〉, you used the Arts \"holoX Slot\" with your Center holomem hBP02-040 〈Sakamata Chloe〉 and revealed 3 cards with the same Bloom level. As a result, your opponent's Life gets \"-1\" due to the Gift \"The Hottest Ever~\". In this case, can you also give your opponent's Life \"-1\" with the Collab holomem's Gift \"The Hottest Ever~\"?",
+        "answer": "No. Because the Gift \"The Hottest Ever~\" says \"this holomem's Arts,\" you cannot give your opponent's Life \"-1\" for \"holoX Slot\" used by another holomem with the same name.",
+        "related_cards": {
+          "raw_html": "[hBP02-040 ： 沙花叉クロヱ]",
+          "card_number": [
+            "hBP02-040"
+          ]
+        }
+      },
+      "note": "#81: the skill takes the opponent's Life, not your own."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q429（2025.08.22）",
+        "question": "hBP04-094〈まいたけダンス〉は、ステージにエールが2枚付いている〈儒烏風亭らでん〉とエールが1枚付いているホロメンがいる時、〈儒烏風亭らでん〉にエールを1枚も付け替えずに使うことはできますか？",
+        "answer": "いいえ、できません。サポートカードは、指定されたカードを選ぶことができず、能力が発揮されても状況が変化しない場合は、使用することができません。",
+        "related_cards": {
+          "raw_html": "[hBP04-094 ： まいたけダンス]",
+          "card_number": [
+            "hBP04-094"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q429 (2025.08.22)",
+        "question": "When there is 〈Juufuutei Raden〉 with 2 Cheer attached and another holomem with 1 Cheer attached on the Stage, can you use hBP04-094 〈Maitake Dance〉 without moving any Cheer onto 〈Juufuutei Raden〉?",
+        "answer": "No, you cannot. A Support card cannot be used if you cannot choose the specified cards and resolving its ability would not change the game state.",
+        "related_cards": {
+          "raw_html": "[hBP04-094 ： まいたけダンス]",
+          "card_number": [
+            "hBP04-094"
+          ]
+        }
+      },
+      "note": "#81: both conditions have to hold, not either."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q560（2026.01.16）",
+        "question": "自分のステージのDebutホロメンの〈宝鐘マリン〉をhBP02-032〈宝鐘マリン〉にBloomさせました。このとき、ブルームエフェクト「宝鐘の海賊団」を使用しませんでした。その後、同ターン中にhBP06-090〈ブルームステージ〉を使用して、hBP02-032〈宝鐘マリン〉をもう一度hBP02-032〈宝鐘マリン〉にBloomさせました。この2度目のBloomで、ブルームエフェクト「宝鐘の海賊団」を使用することはできますか？",
+        "answer": "いいえ、使用できません。ブルームエフェクトはすべて強制発揮のため、すでに1度目のBloomで、ブルームエフェクト「宝鐘の海賊団」を使用している扱いとなります。そのため『自分のブルームエフェクト「宝鐘の海賊団」はターンに1回しか使えない。』が有効となっており、同じターンの間、ブルームエフェクト「宝鐘の海賊団」は使用できません。",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]\n[hBP06-090 ： ブルームステージ]",
+          "card_number": [
+            "hBP02-032",
+            "hBP06-090"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q560 (2026.01.16)",
+        "question": "You Bloomed your Debut holomem 〈Houshou Marine〉 on stage into hBP02-032 〈Houshou Marine〉. At that time, you did not use the Bloom Effect \"Houshou's Pirate Crew.\" Later in the same turn, you used hBP06-090 〈Bloom Stage〉 and Bloomed hBP02-032 〈Houshou Marine〉 into hBP02-032 〈Houshou Marine〉 again. Can you use the Bloom Effect \"Houshou's Pirate Crew\" on this second Bloom?",
+        "answer": "No, you cannot. Since all Bloom Effects are mandatory, it is treated as though you already used the Bloom Effect \"Houshou's Pirate Crew\" on the first Bloom. Therefore, \"Your Bloom Effect 'Houshou's Pirate Crew' can only be used once per turn.\" is in effect, and you cannot use the Bloom Effect \"Houshou's Pirate Crew\" again during the same turn.",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]\n[hBP06-090 ： ブルームステージ]",
+          "card_number": [
+            "hBP02-032",
+            "hBP06-090"
+          ]
+        }
+      },
+      "note": "#81: stray backslashes."
+    },
+    {
       "kind": "skill_effect",
       "source": "[ターンに1回]自分のデッキから、カード名に「パソコン」を含むアイテム1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
       "value": "[Once per turn] Reveal 1 Item from your deck with \"PC\" in its card name and add it to your hand. Then shuffle your deck.",
