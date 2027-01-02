@@ -56,6 +56,9 @@ decision never reaches text already in the cache. It needs the Japanese source a
 the translation, because the wrong spellings are unbounded: `〈熱千めら〉` had come back as
 seven different names in English alone. See `rename`.
 
+The fifth is in its own module: a Q&A quoting a card's skill uses the name that card shows.
+See `quoted_names`.
+
 ## The guard that matters
 
 **`โนเอล` is Shirogane Noel.** A blind `เอล` -> `เยล` turns her into `โนเยล` in nine
@@ -80,6 +83,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from typing import Any
+
+from . import quoted_names
 
 # Fields of a structured (Q&A) unit that carry prose. Mirrors `masking.MASKABLE_FIELDS`
 # and exists for the same reason: `title` is a question number and `related_cards` is
@@ -111,6 +116,14 @@ RULES: dict[str, tuple[tuple[str, str], ...]] = {
         ("เอลล์", "เยล"),
         ("เอล", "เยล"),
     ),
+}
+
+#: The same, for Q&A only. Japanese the Chinese runs leave standing in the middle of a ruling
+#: (#81), where the cards have settled on a word: `推Holomen` 88 times against 30 for
+#: `推しHolomen`, `應援` 435 against 2. Not applied to card text, which is not ours to restyle
+#: in passing. No Chinese card name contains either string, so a quoted name is safe.
+QA_RULES: dict[str, tuple[tuple[str, str], ...]] = {
+    "tc": (("推し", "推"), ("エール", "應援")),
 }
 
 #: Regex rewrites applied to **every** locale, as `(pattern, replacement, label)`.
@@ -179,6 +192,8 @@ class NormaliseReport:
     examples: list[tuple[str, str]] = field(default_factory=list)
     #: Keys that cite a renamed character but could not be rewritten safely.
     unresolved: list[str] = field(default_factory=list)
+    #: `(key, Japanese name)` for each skill a Q&A quotes that could not be paired safely.
+    unpaired: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def total_replacements(self) -> int:
@@ -284,6 +299,9 @@ def substitute_quotes(
     )
     return pattern.sub(replace, text), count
 
+
+#: Label a Q&A's quoted skill reports under.
+CARD_WORDING_LABEL = "a skill quoted in a Q&A -> the name its card shows"
 
 #: Label a rename reports under.
 RENAME_LABEL = "a renamed character -> the glossary spelling"
@@ -412,6 +430,10 @@ def _normalise_value(
             if not isinstance(text, str):
                 continue
             out[name], counts = one(text)
+            for wrong, right in QA_RULES.get(locale, ()):
+                if found := out[name].count(wrong):
+                    out[name] = out[name].replace(wrong, right)
+                    counts = {**counts, (wrong, right): found}
             for rule, n in counts.items():
                 totals[rule] = totals.get(rule, 0) + n
         return out, totals
@@ -440,12 +462,14 @@ def normalise_locale(
     names: dict[str, str] | None = None,
     former: dict[str, str] | None = None,
     sources: dict[str, Any] | None = None,
+    wording: dict[str, str] | None = None,
 ) -> tuple[dict[str, Any], NormaliseReport]:
     """Rewrite every entry of one locale, returning the new values and a report.
 
     `names` is this locale's spelling of each `RENAMED` name, `former` what its cards say
     now, and `sources` the Japanese behind each cache key. Without `names` and `sources`
-    the rename rule does not run.
+    the rename rule does not run. `wording` is what this locale's cards call each art, skill
+    and keyword (`quoted_names.card_wording`); it needs `sources` too.
 
     Only changed entries appear in the returned mapping, so a caller can write exactly
     those back and leave every other entry's `source` and hash alone.
@@ -476,6 +500,13 @@ def normalise_locale(
                 counts = {**counts, (RENAME_LABEL, ""): renamed}
             if not settled:
                 report.unresolved.append(key)
+        if wording and sources and key in sources:
+            new_value, quoted, unpaired = quoted_names.use_card_wording(
+                sources[key], new_value, wording, locale
+            )
+            if quoted:
+                counts = {**counts, (CARD_WORDING_LABEL, ""): quoted}
+            report.unpaired.extend((key, name) for name in unpaired)
 
         for phrase in protected:
             after_counts[phrase] += _count(new_value, phrase)
