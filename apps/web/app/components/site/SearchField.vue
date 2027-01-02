@@ -111,4 +111,10 @@ onMounted(() => {
 .go:hover {
   background: var(--accent);
 }
+/* On a phone the empty field needs the room, and the keyboard has a search key. */
+@media (max-width: 767px) {
+  .search:has(input:placeholder-shown) .go {
+    display: none;
+  }
+}
 </style>

@@ -2,28 +2,25 @@
 /**
  * One line for players who knew the old site, once (ADR 0017 D8).
  *
- * Someone returning has a stored choice or a deck. Someone new has neither, and a note about
- * what changed would mean nothing to them.
+ * To someone new, a note about what changed would mean nothing. A small script in the page's
+ * head (`nuxt.config.ts`) marks them before anything else writes to storage, so here a missing
+ * mark means "was here before, and has not seen this".
  */
 import { X } from "lucide-vue-next";
 
-const KEY = "hololive-ocg-wiki-hint-2027";
+import { HINT_KEY } from "~/constants/app";
+
+const KEY = HINT_KEY;
 const localePath = useLocalePath();
 const shown = useState<boolean>("whatsNewHint", () => {
   try {
-    if (localStorage.getItem(KEY)) return false;
-    return ["hololive-ocg-wiki-decks", "card-density", "show-original", "nuxt-color-mode"].some(
-      (key) => localStorage.getItem(key) !== null,
-    );
+    return localStorage.getItem(KEY) === null;
   } catch {
     return false;
   }
 });
 
-/**
- * Noted at the first showing and not at the first tap: "once" includes whoever ignores it. It
- * also keeps this visit's own stored choices from making a new player look like an old one.
- */
+/** Noted at the first showing and not at the first tap: "once" includes whoever ignores it. */
 onMounted(() => {
   try {
     localStorage.setItem(KEY, "shown");

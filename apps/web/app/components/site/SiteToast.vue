@@ -5,6 +5,16 @@ const shown = ref(notice.value);
 // The text stays while it fades out.
 watch(notice, (now) => { if (now) shown.value = now; });
 
+/**
+ * It never lies on something to press. Above the hand when there is one; with a dialog open, on
+ * the bar where taps go through it, or at the top if it has a button of its own. What was said
+ * before a dialog opened is not about the dialog, so that goes.
+ */
+const { current } = useDialogs();
+const onBar = computed(() => shown.value?.onBar || (!!current.value && !shown.value?.action));
+const atTop = computed(() => !!current.value && current.value.name !== "held" && !onBar.value);
+watch(() => current.value?.name, (name) => { if (name) hide(); });
+
 const act = () => {
   const run = notice.value?.action?.run;
   hide();
@@ -15,7 +25,7 @@ const act = () => {
 <template>
   <!-- Above an open dialog, and out of its focus trap: nothing here needs the focus. -->
   <Teleport to="body">
-    <div class="toast" :class="{ on: notice, 'on-bar': shown?.onBar }" data-toast>
+    <div class="toast" :class="{ on: notice, 'on-bar': onBar, 'at-top': atTop }" data-toast>
       <span>{{ shown?.text }}</span>
       <button v-if="shown?.action" type="button" :tabindex="notice ? 0 : -1" @click="act">
         {{ shown.action.label }}
@@ -56,6 +66,18 @@ const act = () => {
   pointer-events: auto;
   translate: -50% 0;
 }
+/* Above the hand, or above the menu of a card held out of it. */
+:global(body:has([data-hand]:not(.low)) .toast) {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 156px);
+}
+:global(body:has([data-held]) .toast) {
+  bottom: auto;
+  top: 64px;
+}
+.toast.toast.toast.at-top {
+  top: 12px;
+  bottom: auto;
+}
 .toast > span {
   padding: 6px 10px 6px 0;
 }
@@ -72,7 +94,8 @@ const act = () => {
   outline-color: var(--background);
 }
 /* "Copied": on the bar, where it covers no text, and it lets taps through. */
-.toast.on-bar {
+.toast.toast.toast.on-bar {
+  top: auto;
   bottom: calc(max(10px, env(safe-area-inset-bottom)) + 7px);
   justify-content: center;
   max-width: calc(100vw - 32px);

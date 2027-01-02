@@ -74,6 +74,8 @@ const turn = () => {
     const x = i * step - box.scrollLeft;
     const away = Math.abs(x / step);
     const link = item.firstElementChild as HTMLElement;
+    const soft = item.querySelector<HTMLElement>(".soft");
+    if (!soft) return; // The empty place that holds the row open while the cards load.
     if (calm.value) {
       link.style.transform = "";
       link.style.opacity = String(1 - 0.5 * ramp(0.3, 0.8, away));
@@ -94,7 +96,6 @@ const turn = () => {
       `translateX(${(-x).toFixed(2)}px) perspective(${width * 4}px) `
       + `translateX(${out.toFixed(2)}px) translateZ(${z.toFixed(2)}px) `
       + `rotateY(${(-turned * 28).toFixed(3)}deg) scale(${scale.toFixed(4)})`;
-    const soft = link.lastElementChild as HTMLElement;
     soft.style.opacity = ready.has(i) ? ramp(1.1, 2, away).toFixed(3) : "0";
   });
 };

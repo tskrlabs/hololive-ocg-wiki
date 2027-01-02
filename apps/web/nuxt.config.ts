@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
 import cardUrls from "@holo/schema/card-urls" with { type: "json" };
+import { HINT_KEY } from "./app/constants/app";
 import { cardSitemapUrls } from "./lib/cardUrls";
 
 /**
@@ -204,6 +205,17 @@ export default defineNuxtConfig({
         // Card art comes from another origin on the very first paint (D9), so the
         // handshake is worth starting before the markup asks for an image.
         { rel: "preconnect", href: "https://img.hololive-ocg-wiki.tskrlabs.com" },
+      ],
+      script: [
+        {
+          // Who is new here? `nuxt-color-mode` is written on everyone's first visit, by a script
+          // later in this same page. Before that runs, its absence means a first visit, and
+          // `WhatsNewHint.vue` then has nothing to say to them.
+          innerHTML:
+            `try{localStorage.getItem("nuxt-color-mode")===null&&`
+            + `localStorage.getItem("${HINT_KEY}")===null&&`
+            + `localStorage.setItem("${HINT_KEY}","new")}catch{}`,
+        },
       ],
     },
   },

@@ -21,3 +21,6 @@
  * the field's meaning would strand data already in the wild.
  */
 export const APP_VERSION = "0.9.0";
+
+/** Set once someone has seen the note about the 2027 redesign, or is too new to need it. */
+export const HINT_KEY = "hololive-ocg-wiki-hint-2027";

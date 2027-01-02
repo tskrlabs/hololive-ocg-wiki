@@ -159,9 +159,6 @@ const totalsLabel = computed(() => {
   flex: 1;
   min-width: 0;
 }
-.find {
-  display: none;
-}
 .bar-btn {
   display: inline-flex;
   align-items: center;
@@ -221,6 +218,9 @@ const totalsLabel = computed(() => {
 }
 .fold svg {
   transition: transform 0.2s;
+}
+.find {
+  display: none;
 }
 @media (max-width: 767px) {
   .building .bar-search,
