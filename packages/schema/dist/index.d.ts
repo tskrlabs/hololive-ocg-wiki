@@ -33,6 +33,10 @@ export type {
 // Rules notices: not cards, served by /api/notices and /api/notices/past.
 export type { Notice, NoticeCollection, NoticeTranslation } from './notice.d.ts';
 export type { ArchivedNotice, PastNoticeCollection } from './past-notice.d.ts';
+// What the site knows beyond the cards (ADR 0017). Each may be missing.
+export type { FeaturedSet, Spotlight } from './spotlight.d.ts';
+export type { CardTints } from './card-tints.d.ts';
+export type { CardUpdate, UpdateLog } from './updates.d.ts';
 
 // Enum types and their runtime values.
 export * from './enums.ts';

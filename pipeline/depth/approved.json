@@ -1,0 +1,4 @@
+{
+  "note": "OUR cards whose cut-out was looked at leaning both ways and approved. `line` is where the printed text begins, in percent of the card height: nothing below it moves. Made by `holo-data depth`; only cards listed here are published (ADR 0017).",
+  "cards": {}
+}

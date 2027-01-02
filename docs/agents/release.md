@@ -51,7 +51,7 @@ problem ADR 0004 avoided by making D1 its own diff baseline.
 **A tight allowlist for "data-only", not a path heuristic.** Detecting whether code rode
 along with a card run cannot be done by directory: `packages/schema/data/card-urls.json` is
 data and `pipeline/src/holo_data/cli.py` is code, and both sit under directories a heuristic
-would call one or the other. The allowlist is four paths, and anything else stops the run.
+would call one or the other. The allowlist is five paths, and anything else stops the run.
 A new file appearing in a data run is exactly the case worth flagging, and an allowlist
 flags it by default where a heuristic would absorb it silently.
 
@@ -64,6 +64,9 @@ for. The bar for a further path is the same: generated from the card set, and ch
 `pipeline/notices/archive.json` is the fourth (ADR 0015). `build` writes it and `make check`
 validates it, but it differs in one way that matters: it cannot be regenerated. The official
 site removes a notice when its event ends, so leaving this file out of a commit loses it.
+
+`content/updates.json` is the fifth (ADR 0017). `seed` writes it, `make check` validates it,
+and like the notice archive it cannot be regenerated: the database keeps no history.
 
 **The skill drafts the Discord post; the maintainer posts it.** Posting is outward-facing
 and effectively irreversible — a deletion does not unsend it. The numbers should come from

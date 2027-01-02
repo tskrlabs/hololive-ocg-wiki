@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "CardUpdate": {
+      "additionalProperties": false,
+      "description": "One card update, as a player would count it.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "added": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Added",
+          "type": "integer"
+        },
+        "changed": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Changed",
+          "type": "integer"
+        },
+        "qa": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Qa",
+          "type": "integer"
+        },
+        "sets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sets",
+          "type": "array"
+        },
+        "added_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Added Keys",
+          "type": "array"
+        },
+        "changed_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Changed Keys",
+          "type": "array"
+        },
+        "qa_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Qa Keys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "date",
+        "total"
+      ],
+      "title": "CardUpdate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`updates.json`, served by `/api/updates`. Newest first.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "updates": {
+      "items": {
+        "$ref": "#/$defs/CardUpdate"
+      },
+      "title": "Updates",
+      "type": "array"
+    }
+  },
+  "title": "UpdateLog",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

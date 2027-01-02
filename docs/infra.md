@@ -332,6 +332,45 @@ difference between $0/month and a real bill.
 Note this is a *Workers* setting and is unrelated to the R2 custom domain's CDN caching in
 step 2, which is both free and desirable.
 
+### CORS on the images bucket, for "Save picture"
+
+**Not set yet.** The deck picture is drawn in the player's browser, and a canvas holding an
+image from another origin cannot be saved unless that origin allows it. The image host sends no
+`Access-Control-Allow-Origin`, so until this is done the site hides the picture and its two
+buttons, and offers the link, the code and the card list (ADR 0017).
+
+The exact change: **R2 → `hololive-ocg-wiki-images` → Settings → CORS policy**:
+
+```json
+[
+  {
+    "AllowedOrigins": ["https://hololive-ocg-wiki.tskrlabs.com"],
+    "AllowedMethods": ["GET"],
+    "AllowedHeaders": [],
+    "MaxAgeSeconds": 86400
+  }
+]
+```
+
+or, with the same file as `cors.json` in wrangler's own shape:
+
+```bash
+npx wrangler r2 bucket cors set hololive-ocg-wiki-images --file cors.json
+```
+
+It only adds a header to requests that carry an `Origin`, so nothing else changes. Check it:
+
+```bash
+curl -sI -H "Origin: https://hololive-ocg-wiki.tskrlabs.com" \
+  "https://img.hololive-ocg-wiki.tskrlabs.com/hBP01/hBP01-006_SEC.webp?canvas" \
+  | grep -i access-control-allow-origin
+```
+
+The site asks for these images with `?canvas` at the end. Card images are cached for a year, in
+the browser and at the edge, and a copy cached without the header would keep failing.
+No deploy is needed: the site tries one image when a deck is shared and shows the picture if it
+loads. To undo it, delete the policy; the picture hides itself again.
+
 ### Image cache headers
 
 `publish` sets `Cache-Control: public, max-age=31536000, immutable` on every image, set

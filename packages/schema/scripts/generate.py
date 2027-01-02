@@ -54,6 +54,9 @@ from holo_schema import (
     LocalizedCard,
     NoticeCollection,
     PastNoticeCollection,
+    CardTints,
+    Spotlight,
+    UpdateLog,
 )
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
@@ -66,6 +69,9 @@ MODELS: list[tuple[type[BaseModel], str]] = [
     (LocalizedCard, "localized-card"),
     (NoticeCollection, "notice"),
     (PastNoticeCollection, "past-notice"),
+    (Spotlight, "spotlight"),
+    (CardTints, "card-tints"),
+    (UpdateLog, "updates"),
 ]
 
 JSTT_VERSION = "15.0.4"
@@ -306,6 +312,10 @@ def collect_outputs() -> dict[Path, str]:
             "// Rules notices: not cards, served by /api/notices and /api/notices/past.",
             "export type { Notice, NoticeCollection, NoticeTranslation } from './notice.d.ts';",
             "export type { ArchivedNotice, PastNoticeCollection } from './past-notice.d.ts';",
+            "// What the site knows beyond the cards (ADR 0017). Each may be missing.",
+            "export type { FeaturedSet, Spotlight } from './spotlight.d.ts';",
+            "export type { CardTints } from './card-tints.d.ts';",
+            "export type { CardUpdate, UpdateLog } from './updates.d.ts';",
             "",
             "// Enum types and their runtime values.",
             "export * from './enums.ts';",

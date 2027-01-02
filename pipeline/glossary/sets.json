@@ -1,6 +1,16 @@
 {
   "kind": "sets",
   "entries": {
+    "2nd Anniversary Celebration Set": {
+      "translations": {
+        "en": "2nd Anniversary Celebration Set",
+        "es": "2nd Anniversary Celebration Set",
+        "id": "2nd Anniversary Celebration Set",
+        "ko": "2주년 기념 세트",
+        "tc": "2週年紀念套組",
+        "th": "2nd Anniversary Celebration Set"
+      }
+    },
     "PRカード": {
       "translations": {
         "en": "PR Cards",
@@ -71,6 +81,36 @@
         "th": "【การ์ดที่สามารถใช้ได้】ซีเลกชันคัพ"
       }
     },
+    "エクストラブースター サマー・ホログラム": {
+      "translations": {
+        "en": "Extra Booster Summer Hologram",
+        "es": "Extra Booster Summer Hologram",
+        "id": "Extra Booster Summer Hologram",
+        "ko": "엑스트라 부스터 Summer Hologram",
+        "tc": "額外補充包 Summer Hologram",
+        "th": "เอ็กซ์ตราบูสเตอร์ Summer Hologram"
+      }
+    },
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションA": {
+      "translations": {
+        "en": "Extreamer Cup 25-26 Final Official HoloCa Collection A",
+        "es": "Extreamer Cup 25-26 Final Official HoloCa Collection A",
+        "id": "Extreamer Cup 25-26 Final Official HoloCa Collection A",
+        "ko": "엑스트리머컵 25-26 Final 오피셜 홀로카 컬렉션 A",
+        "tc": "Extreamer Cup 25-26 Final 官方 HoloCa Collection A",
+        "th": "Extreamer Cup 25-26 Final Official HoloCa Collection A"
+      }
+    },
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションB": {
+      "translations": {
+        "en": "Extreamer Cup 25-26 Final Official HoloCa Collection B",
+        "es": "Extreamer Cup 25-26 Final Official HoloCa Collection B",
+        "id": "Extreamer Cup 25-26 Final Official HoloCa Collection B",
+        "ko": "엑스트리머컵 25-26 Final 오피셜 홀로카 컬렉션 B",
+        "tc": "Extreamer Cup 25-26 Final 官方 HoloCa Collection B",
+        "th": "Extreamer Cup 25-26 Final Official HoloCa Collection B"
+      }
+    },
     "オフィシャルホロカコレクション-2025ライブセット-": {
       "translations": {
         "en": "Official hololive Card Collection -2025 Live Set-",
@@ -79,6 +119,16 @@
         "ko": "오피셜 홀로카 컬렉션 -2025 라이브 세트-",
         "tc": "官方holoca收藏-2025演唱會套組-",
         "th": "คอลเลกชันโฮโลคาอย่างเป็นทางการ - ชุดไลฟ์ 2025 -"
+      }
+    },
+    "クリスマススペシャルセット2026": {
+      "translations": {
+        "en": "Christmas Special Set 2026",
+        "es": "Set Especial de Navidad 2026",
+        "id": "Set Spesial Natal 2026",
+        "ko": "크리스마스 스페셜 세트 2026",
+        "tc": "2026聖誕特別套組",
+        "th": "คริสต์มาสสเปเชียลเซ็ต 2026"
       }
     },
     "スタートエールセット": {
@@ -109,6 +159,26 @@
         "ko": "스타트 덱 FLOW GLOW 오시 린도 치하야",
         "tc": "起始牌組 FLOW GLOW 推し 輪堂千速",
         "th": "สตาร์ทเด็ค FLOW GLOW โอชิ Rindo Chihaya"
+      }
+    },
+    "スタートデッキ アソビ★まわり隊！推し 熱千めら": {
+      "translations": {
+        "en": "Start Deck Asobi★Mawaritai! Oshi Achichi Mela",
+        "es": "Start Deck Asobi★Mawaritai! Oshi Achichi Mela",
+        "id": "Start Deck Asobi★Mawaritai! Oshi Achichi Mela",
+        "ko": "스타트 덱 아소비★마와리타이! 오시 아치치 메라",
+        "tc": "起始牌組 アソビ★まわり隊！ 推し 熱千梅菈",
+        "th": "สตาร์ทเด็ค Asobi★Mawaritai! โอชิ Achichi Mela"
+      }
+    },
+    "スタートデッキ アソビ★まわり隊！推し 百灯キョーコ": {
+      "translations": {
+        "en": "Start Deck Asobi★Mawaritai! Oshi Hyakuto Kyoko",
+        "es": "Start Deck Asobi★Mawaritai! Oshi Hyakuto Kyoko",
+        "id": "Start Deck Asobi★Mawaritai! Oshi Hyakuto Kyoko",
+        "ko": "스타트 덱 아소비★마와리타이! 오시 햐쿠토 쿄코",
+        "tc": "起始牌組 アソビ★まわり隊！ 推し 百燈京子",
+        "th": "สตาร์ทเด็ค Asobi★Mawaritai! โอชิ Hyakuto Kyoko"
       }
     },
     "スタートデッキ 推し Advent": {
@@ -221,6 +291,16 @@
         "th": "สตาร์ทเด็ค \"โตกิโนะ โซระ & AZKi\""
       }
     },
+    "ブースターパック グローリー・エコー": {
+      "translations": {
+        "en": "Booster Pack Glory Echo",
+        "es": "Booster Pack Glory Echo",
+        "id": "Booster Pack Glory Echo",
+        "ko": "부스터 팩 Glory Echo",
+        "tc": "補充包 Glory Echo",
+        "th": "บูสเตอร์แพ็ก Glory Echo"
+      }
+    },
     "ブースターパック バウンサーバウンド": {
       "translations": {
         "en": "Booster Pack Bouncer Bound",
@@ -300,6 +380,16 @@
         "ko": "부스터 팩 \"Blooming Radiance\"",
         "tc": "擴充包「Blooming Radiance」",
         "th": "บูสเตอร์แพ็ค \"Blooming Radiance\""
+      }
+    },
+    "ブースターパック「ボリュームヴォルテックス」": {
+      "translations": {
+        "en": "Booster Pack \"Volume Vortex\"",
+        "es": "Booster Pack \"Volume Vortex\"",
+        "id": "Booster Pack \"Volume Vortex\"",
+        "ko": "부스터 팩 \"Volume Vortex\"",
+        "tc": "擴充包「Volume Vortex」",
+        "th": "บูสเตอร์แพ็ค \"Volume Vortex\""
       }
     },
     "ライブスタートデッキ さくらみこ": {

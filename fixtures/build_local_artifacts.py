@@ -42,8 +42,9 @@ sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 sys.path.insert(0, str(REPO_ROOT / "packages" / "schema" / "src"))
 
 from holo_data import seed as seed_module  # noqa: E402
+from holo_data import spotlight  # noqa: E402
 from holo_data.build import filter_options  # noqa: E402
-from holo_schema import CardCollection, LOCALE_VALUES  # noqa: E402
+from holo_schema import CardCollection, CardTints, LOCALE_VALUES, Spotlight  # noqa: E402
 
 ARTIFACTS_DIR = REPO_ROOT / "fixtures" / "artifacts"
 
@@ -79,6 +80,24 @@ def render() -> dict[str, str]:
     # fails on the second run of any given day.
     status["generated_at"] = raw["generated_at"]
     out["status.json"] = json.dumps(status, ensure_ascii=False, indent=2) + "\n"
+
+    # The site's look (ADR 0017). The colours are the real ones, copied once into
+    # `fixtures/tints.json`: the images they come from are not in git. A card without one
+    # gets the neutral colour, which is worth seeing locally too.
+    tints = json.loads((REPO_ROOT / "fixtures" / "tints.json").read_text("utf-8"))
+    out["card-tints.json"] = (
+        CardTints(generated_at=raw["generated_at"], tints=tints).model_dump_json() + "\n"
+    )
+    look = Spotlight(
+        generated_at=raw["generated_at"],
+        # No fixture set is large. The biggest stands in for the newest one.
+        featured=spotlight.featured(collection.cards, minimum=4),
+        copy_limits=spotlight.copy_limits(collection.cards),
+    )
+    out["spotlight.json"] = (
+        json.dumps(look.model_dump(mode="json", exclude_none=True), ensure_ascii=False, indent=2)
+        + "\n"
+    )
 
     return out
 

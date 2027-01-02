@@ -19,6 +19,9 @@ dependencies = [
 # it requires Cloudflare credentials no contributor has (D14). boto3 is 27 MB against a
 # ~53 MB environment, so it is not everyone's tax to pay: `uv sync --extra publish`.
 publish = ["boto3>=1.35"]
+# Only `holo-data depth` cuts characters out of card art, and only on the maintainer's
+# computer (ADR 0017): `uv sync --extra depth`.
+depth = ["onnxruntime>=1.20", "numpy>=2"]
 
 [project.scripts]
 holo-data = "holo_data.cli:app"
