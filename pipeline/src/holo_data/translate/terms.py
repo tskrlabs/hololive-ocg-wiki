@@ -17,14 +17,18 @@ Each term has the Japanese to show (`source`), a regex that finds it (`match`), 
 is not also counted as `牌庫`. Per locale:
 
 - `use`: what the prompt says.
-- `wordings`: the known ones with the pages each is on, **in matching order**. A longer
+- `wordings`: the known ones, **in matching order**, with the pages that print each. A longer
   wording must come before one it contains (`Collaboration` before `Collab`), because each
   is removed from the text before the next is tried. One is `listed`. A `weak` one is also
   an ordinary word, so it is tried only when nothing else matched.
 - `tie`: the two top wordings are within about 5%, so the choice is a suggestion.
 - `note`: why `use` is not simply the wording with the most pages.
 
-`pages` is a record of how the choice was made, not a live figure. Nothing recounts it.
+`pages` is a record of how the choice was made, not a live figure. Nothing recounts it. It
+counts `text` exactly as written, ignoring capitals: `推し技能` and `推技能` are two wordings,
+and adding them up once put the rarer one in this list. Counted together are only the forms of
+one word (`derribado`, `derribada`), what fills the X in `Solo posición X`, and some rare
+unlisted variants that share one entry (`El / Eru / Elmu`).
 """
 
 from __future__ import annotations

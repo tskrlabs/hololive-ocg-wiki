@@ -13,10 +13,10 @@ Card text was translated by GPT-5.4 through the Poe API. A blind comparison on 3
 all six languages led the maintainer to choose Claude for new cards.
 
 The same test measured a second problem. The live text has no fixed vocabulary: in
-Traditional Chinese デッキ is `牌庫` on 1,268 card pages, `牌組` on 419 and `牌堆` on 84.
+Traditional Chinese デッキ is `牌庫` on 1,180 card pages, `牌組` on 513 and `牌堆` on 88.
 Names are settled by masking and the glossary, but nothing settled the game's own terms.
-Claude was consistent with itself, and differed from the main live wording for 20 of 37 terms
-in Traditional Chinese, so new cards would have added one more variant.
+Claude was consistent with itself, and differed from the main live wording for about half of
+the 37 terms in Traditional Chinese, so new cards would have added one more variant.
 
 ## Decision
 
@@ -63,6 +63,10 @@ The maintainer's decision: a new card should read like most of the cards beside 
 A file rather than a rule in code, so that a player can correct a term in a one-line PR. It
 keeps the alternatives with their page counts, which is both the evidence for the choice and
 what the check looks for. `tie` marks a choice the counts did not make.
+
+Counted on 2027-01-02, with the old Q&A already re-translated in every language but Thai,
+because that is the text new cards will stand beside. Each exact wording is counted on its
+own: two spellings of one word are never added together.
 
 Existing text is not changed. It stays mixed until someone decides to clean it up.
 

@@ -7,6 +7,7 @@ owner's rule, and the check has to flag wordings without tripping over names.
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -62,8 +63,14 @@ class TestTheCommittedList:
         for term in terms.terms:
             for locale, choice in term.choices.items():
                 pages = sorted((w.pages for w in choice.wordings), reverse=True)
-                close = len(pages) > 1 and pages[1] >= 0.95 * pages[0]
+                close = len(pages) > 1 and round(100 * (1 - pages[1] / pages[0])) <= 5
                 assert choice.tie is close, (term.id, locale, pages[:2])
+
+    def test_no_wording_to_use_is_partly_japanese(self, terms):
+        """`推し技能` once led in Chinese. Kana in a translation is a leftover."""
+        for term in terms.terms:
+            for locale, choice in term.choices.items():
+                assert not re.search("[ぁ-ヿ]", choice.use), (term.id, locale)
 
     def test_no_wording_hides_a_longer_one(self, terms):
         """Matching order: `Collab` before `Collaboration` would leave `oration`."""
