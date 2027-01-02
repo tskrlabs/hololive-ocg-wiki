@@ -8,44 +8,23 @@
   "Close": "닫기",
   "Search": "검색",
   "Copied": "복사됨",
-  "Expand": "확장",
-  "Collapse": "접기",
   "Oshi": "오시",
   "Main Deck": "메인 덱",
-  "Yell Deck": "옐 덱",
-  "Select one deck to edit": "편집할 덱을 하나 선택하세요",
   "Options": "옵션",
-  "Copy Deck Code URL": "덱 코드 URL 복사",
-  "Go to Detail Page": "상세 페이지로 이동",
   "Delete": "삭제",
   "Sure?": "확실합니까?",
-  "Cancel": "취소",
-  "Deck name is required.": "덱 이름은 필수입니다.",
-  "Deck created successfully!": "덱이 성공적으로 생성되었습니다!",
   "New Deck": "새 덱",
   "Deck Name": "덱 이름",
   "Author": "작성자",
-  "Create Deck": "덱 생성",
   "Card List": "카드 목록",
-  "Saved In Local Storage": "로컬 저장소에 저장됨",
-  "Can Import/Update This Deck": "이 덱을 가져오기/업데이트할 수 있습니다",
-  "Import This Deck": "이 덱 가져오기",
   "Official Site": "공식 사이트",
-  "No cards to display": "표시할 카드가 없습니다",
-  "Invalid deck code": "잘못된 덱 코드입니다",
   "Deck updated successfully": "덱이 성공적으로 업데이트되었습니다",
   "Deck imported successfully": "덱이 성공적으로 가져와졌습니다",
-  "Failed to import deck from code": "코드에서 덱 가져오기에 실패했습니다",
-  "Compact Mode": "컴팩트 모드",
   "Applying filters": "필터 적용 중",
   "Loading cards": "카드 로딩 중",
-  "Loading more cards": "더 많은 카드 로딩 중",
   "No cards found": "카드를 찾을 수 없음",
-  "Showing {count} of {total} cards": "{total}장 중 {count}장 표시",
   "Try adjusting your filters": "필터를 조정해 보세요",
-  "No filter changes detected, skipping filter application": "필터 변경이 감지되지 않음, 필터 적용을 건너뜁니다",
   "Filter": "필터",
-  "Filtering": "필터링 중",
   "Loading": "로딩 중",
   "Change name": "이름 변경",
   "Change tag": "태그 변경",
@@ -54,7 +33,6 @@
   "Apply Filters": "필터 적용",
   "No Changes": "변경 없음",
   "Same Number Cards": "같은 번호 카드",
-  "No other cards found with the same number": "같은 번호의 다른 카드를 찾을 수 없습니다",
   "Search cards": "카드 검색",
   "fields": {
     "name": "이름",
@@ -70,14 +48,10 @@
     "tags": "태그",
     "extra": "엑스트라",
     "arts": "Arts",
-    "keyword": "키워드",
     "oshiStageSkill": "오시 스테이지 스킬",
     "oshiSkill": "오시 스킬",
     "spOshiSkill": "SP 오시 스킬",
     "batonTouchCount": "바통 터치",
-    "cost": "홀로파워",
-    "damage": "데미지",
-    "tokkouColor": "특공 색상",
     "ability": "능력 텍스트"
   },
   "keywordType": {
@@ -134,6 +108,340 @@
     "spot": "Spot"
   },
   "Show original names": "원문 이름 표시",
+  "deck": {
+    "seo": {
+      "descriptionWithAuthor": "Hololive OCG 덱 \"{deckName}\"이(가) {author}에 의해 생성되었습니다. 메인 덱 카드 {mainCount}장, 옐 카드 {yellCount}장, 오시 카드 {oshiCount}장의 덱 구성을 확인하세요.",
+      "description": "Hololive OCG 덱 \"{deckName}\". 메인 덱 카드 {mainCount}장, 옐 카드 {yellCount}장, 오시 카드 {oshiCount}장의 덱 구성을 확인하세요."
+    },
+    "addedPartial": "{requested}장 중 {added}장을 추가했습니다. {section}이(가) 가득 찼습니다",
+    "sectionFull": "{section}이(가) 가득 찼습니다",
+    "deleted": "\"{name}\"을(를) 삭제했습니다.",
+    "panel": {
+      "open": "덱 열기",
+      "close": "덱 닫기"
+    },
+    "removeAllCopies": "{name} 모두 제거",
+    "myDecks": "내 덱",
+    "migration": {
+      "updated": "{count}개의 덱을 최신 카드 번호로 업데이트했습니다.",
+      "unresolvedTitle": "카드를 찾을 수 없습니다",
+      "unresolvedDetail": "공식 목록에 이 카드가 더 이상 없습니다.",
+      "unresolvedUnknown": "이 카드를 식별할 수 없습니다. 편집되었거나 표준이 아닌 덱 코드일 수 있습니다.",
+      "unresolvedBrowseSet": "{set} 보기",
+      "unresolvedRemove": "덱에서 제거"
+    },
+    "share": "공유",
+    "undo": "실행 취소",
+    "undone": "되돌렸습니다.",
+    "untitled": "이름 없음",
+    "newName": "새 덱",
+    "started": "새 덱을 만들었습니다. 카드의 +를 탭하세요.",
+    "nameIt": "이름 짓기",
+    "rename": "이름 바꾸기",
+    "duplicate": "복제",
+    "duplicated": "“{name}”(으)로 복제했습니다.",
+    "stopBuilding": "이 덱 닫기",
+    "clear": "카드 모두 빼기",
+    "cleared": "카드 {count}장을 뺐습니다.",
+    "canUndo": "되돌릴 수 있습니다",
+    "save": "저장",
+    "authorHint": "선택 사항, 공유할 때 표시됩니다",
+    "openLink": "링크나 코드 열기",
+    "pasteLink": "덱 링크나 코드를 붙여 넣으세요",
+    "look": "덱 보기",
+    "lookHint": "먼저 덱이 표시됩니다. 저장하기 전에는 아무것도 바뀌지 않습니다.",
+    "noneOpen": "열린 덱이 없습니다",
+    "noneOpenHint": "덱을 만들고 카드의 +로 추가하세요. 이름은 나중에 지어도 됩니다.",
+    "none": "아직 덱이 없습니다.",
+    "openNow": "사용 중",
+    "openDeck": "열기",
+    "empty": "이 덱은 비어 있습니다.",
+    "addCards": "카드 추가",
+    "chooseOshi": "오시 선택",
+    "noOshi": "오시 없음",
+    "oshiChanged": "오시를 바꿨습니다.",
+    "useThisOne": "이 카드로 바꾸기",
+    "support": "서포트",
+    "view": "보기",
+    "viewList": "목록",
+    "viewPictures": "그림",
+    "complete": "완성",
+    "toGo": "{count}장 남음",
+    "tooMany": "{count}장 초과",
+    "addOne": "1장 추가",
+    "addMany": "{count}장 추가",
+    "removeOne": "1장 빼기",
+    "removeCount": "{count}장 모두 빼기",
+    "removedAll": "{name} {count}장을 모두 뺐습니다.",
+    "removed": "뺐습니다.",
+    "chooseAmount": "덱에 {count}장. 장수 선택",
+    "startsNew": "새 덱을 만듭니다",
+    "inDeck": "{name}에 {count}장",
+    "inDeckOf": "{name}에 {count}/{limit}장",
+    "withOtherArt": "다른 일러스트 포함 {count}/{limit}장",
+    "moreOtherArt": "다른 일러스트로 {count}장 더",
+    "limitedToOne": "1장 제한",
+    "noLimit": "장수 제한 없음",
+    "limitLabel": "최대 {limit}",
+    "overLimit": "장수 제한 초과",
+    "overLimitNote": "제한 초과: {number} {count}장, 최대 {limit}장.",
+    "copiesAllowed": "{count}장, 최대 {limit}장",
+    "officialRules": "공식 덱 구축 규칙",
+    "shared": "공유된 덱",
+    "haveOther": "이 덱의 다른 버전이 이미 있습니다",
+    "nothingChangesYet": "선택하기 전에는 아무것도 바뀌지 않습니다.",
+    "saveCopy": "사본으로 저장",
+    "replaceMine": "내 덱을 교체",
+    "saveToMine": "내 덱에 저장",
+    "alreadySaved": "이미 저장됨. 열기",
+    "tryAnother": "다른 링크나 코드 사용",
+    "copyLink": "링크 복사",
+    "copyCode": "코드 복사",
+    "copyList": "카드 목록 복사",
+    "linkCopied": "링크를 복사했습니다.",
+    "codeCopied": "코드를 복사했습니다.",
+    "listCopied": "카드 목록을 복사했습니다.",
+    "linkHint": "링크에 덱 전체가 들어 있어 만료되지 않습니다.",
+    "linkTooLong": "Discord 메시지 하나에는 너무 깁니다. 카드 목록을 보내거나 코드를 파일로 공유하세요.",
+    "savePicture": "그림 저장",
+    "copyPicture": "그림 복사",
+    "pictureCopied": "그림을 복사했습니다.",
+    "pictureFailed": "그림을 만들지 못했습니다.",
+    "pictureOf": "덱 {name}의 그림",
+    "backup": "백업 보관",
+    "backupHint": "덱은 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 사라지고, 다른 기기로 옮겨지지 않습니다. 백업 파일로 되살릴 수 있습니다.",
+    "saveBackup": "백업 파일 저장",
+    "restore": "백업 불러오기",
+    "backupSaved": "백업을 저장했습니다: 덱 {count}개.",
+    "restored": "덱 {count}개를 불러왔습니다. 다른 덱은 그대로입니다.",
+    "nothingToRestore": "이 파일의 덱은 모두 이미 있습니다.",
+    "notABackup": "덱 백업 파일이 아닙니다."
+  },
+  "status": {
+    "title": "데이터 상태",
+    "description": "카드 데이터베이스 상태: 공식 소스에서 새로 추가, 업데이트되거나 누락된 카드를 확인할 수 있습니다.",
+    "lastUpdated": "마지막 업데이트",
+    "source": {
+      "added": "장의 카드가 공식 카드 목록에 추가됨",
+      "edited": "장의 카드가 공식 카드 목록에서 변경됨",
+      "faq": "장의 카드에 Q&A가 추가·수정됨",
+      "quiet": "이번 업데이트에서 공식 카드 목록에는 변경 사항이 없습니다.",
+      "more": "외 {count}장"
+    },
+    "tabCards": "카드",
+    "tabSite": "이 사이트",
+    "updates": "카드 업데이트",
+    "sameAsOfficial": "장의 카드",
+    "newestSet": "최신 세트, {count}장",
+    "inTotal": "총 {count}장",
+    "where": "카드는 공식 일본어 카드 목록에서 가져옵니다. 새 세트는 보통 공식 목록에 추가된 뒤 표시됩니다.",
+    "officialList": "공식 카드 목록"
+  },
+  "errors": {
+    "retry": "다시 시도",
+    "cards": {
+      "offline": {
+        "title": "카드 데이터베이스에 연결할 수 없습니다",
+        "detail": "연결을 확인한 후 다시 시도해 주세요."
+      },
+      "server": {
+        "title": "카드 데이터베이스가 응답하지 않습니다",
+        "detail": "저희 쪽에서 문제가 발생했습니다. 잠시 후 다시 시도해 주세요."
+      },
+      "timeout": {
+        "title": "요청 시간이 초과되었습니다",
+        "detail": "카드 데이터베이스의 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요."
+      }
+    },
+    "filterOptions": {
+      "title": "필터 옵션을 불러오지 못했습니다",
+      "detail": "아래 목록이 불완전할 수 있습니다."
+    },
+    "card": {
+      "notFound": {
+        "detail": "이 카드는 존재하지 않습니다. 번호가 변경되었거나 링크가 잘못되었을 수 있습니다."
+      }
+    },
+    "deck": {
+      "invalidCode": "이 덱 코드는 유효하지 않습니다",
+      "invalidCodeDetail": "링크가 불완전하거나 잘못 입력되었을 수 있습니다. 덱 코드는 대소문자를 구분합니다."
+    },
+    "status": {
+      "title": "상태를 불러올 수 없습니다",
+      "detail": "상태 보고서가 아직 게시되지 않았거나 연결할 수 없습니다."
+    }
+  },
+  "Change language": "언어 변경",
+  "Source code on GitHub": "GitHub 소스 코드",
+  "Join the Discord server": "Discord 서버 참여",
+  "About this site": "사이트 정보",
+  "Filter (active)": "필터(적용 중)",
+  "density": {
+    "label": "카드 표시 밀도",
+    "comfortable": "카드 이름 표시",
+    "compact": "일러스트만"
+  },
+  "filter": {
+    "modified": "변경됨",
+    "clearGroup": "{group} 지우기",
+    "any": "전체",
+    "remove": "필터 제거"
+  },
+  "{total} cards": "{total}장",
+  "Card not found": "카드를 찾을 수 없습니다",
+  "Deck": "덱",
+  "clipboard": {
+    "failed": "복사하지 못했습니다. 다시 시도하거나 주소창을 복사하세요."
+  },
+  "More": "더 보기",
+  "about": {
+    "title": "사이트 소개",
+    "description": "홀로라이브 OCG 팬메이드 위키: 카드 데이터베이스, 검색, 덱 빌더.",
+    "labBlurb": "군더더기 없는 웹 도구를 만드는 작은 랩입니다.",
+    "madeBy": "만든 사람",
+    "contactBlurb": "문의나 비즈니스 제안은 아래 방법 중 하나로 연락해 주세요.",
+    "privacy": "개인정보",
+    "disclaimer": "면책 조항",
+    "supportKofi": "Ko-fi에서 후원하기",
+    "englishOnlyNote": "이 섹션은 의미를 정확히 전달하기 위해 영어로만 제공됩니다.",
+    "free": "무료이고 오픈 소스이며, 광고도 계정도 없습니다.",
+    "cardsHeading": "카드 정보의 출처",
+    "cardsText": "공식 일본어 카드 목록을 언어 모델로 7개 언어로 번역했습니다. 번역은 비공식이며, 대전에 영향을 주는 내용은 일본어 원문이 기준입니다.",
+    "mistakeHeading": "오류를 발견했나요?",
+    "mistakeText": "Discord로 알려 주시거나 GitHub에 이슈를 남겨 주세요."
+  },
+  "changelog": {
+    "title": "업데이트 내역",
+    "description": "Hololive OCG Wiki 릴리스 노트 — 무엇이 언제 바뀌었는지.",
+    "kind": {
+      "added": "신규",
+      "changed": "변경",
+      "fixed": "수정"
+    },
+    "whatChanged": "변경 내용",
+    "onGithub": "GitHub에서 전체 기록 보기"
+  },
+  "eventRules": {
+    "title": "이벤트 룰",
+    "description": "Hololive OCG 공식 이벤트의 덱 구축 룰. 현재와 지난 이벤트를 볼 수 있습니다.",
+    "current": "현재 룰",
+    "past": "지난 룰",
+    "none": "현재 공식 카드 리스트에 이벤트 룰이 없습니다.",
+    "nonePast": "아직 지난 이벤트 룰이 없습니다.",
+    "ended": "종료",
+    "original": "일본어 원문",
+    "translation": "번역",
+    "unofficial": "번역은 비공식입니다. 일본어 원문이 정식 룰입니다.",
+    "untranslated": "아직 번역되지 않았습니다. 일본어 원문입니다.",
+    "seen": "공식 카드 리스트에서 확인한 날짜: {dates}",
+    "datesNote": "날짜는 이 위키가 공식 카드 리스트에서 룰을 확인한 날이며, 이벤트 개최일이 아닙니다.",
+    "show": "룰 보기",
+    "error": "이벤트 룰을 불러오지 못했습니다.",
+    "enlarge": "그림 크게 보기",
+    "showCards": "사용 가능한 카드 보기"
+  },
+  "bar": {
+    "skip": "본문으로 건너뛰기",
+    "oshi": "오시",
+    "main": "메인",
+    "yell": "옐",
+    "foldHand": "덱 카드 표시 또는 숨기기"
+  },
+  "card": {
+    "copy": "복사",
+    "tapToCopy": "탭하여 복사",
+    "copyHint": "글자를 탭하면 복사됩니다.",
+    "allWithTag": "이 태그의 모든 카드",
+    "noQna": "이 카드의 Q&A는 아직 없습니다.",
+    "officialId": "공식 사이트 번호",
+    "special": "{color} 상대로 +{amount}"
+  },
+  "list": {
+    "all": "모든 카드",
+    "results": "검색 결과"
+  },
+  "newest": {
+    "title": "최신 세트",
+    "count": "최신 세트, {count}장.",
+    "showAll": "모두 보기",
+    "previous": "이전 카드",
+    "next": "다음 카드"
+  },
+  "display": {
+    "title": "화면",
+    "theme": "테마",
+    "system": "시스템",
+    "light": "밝게",
+    "dark": "어둡게",
+    "on": "켜기",
+    "off": "끄기",
+    "depth": "입체 일러스트",
+    "depthHint": "일부 희귀 카드를 기울이면 캐릭터가 조금 움직입니다.",
+    "motion": "움직임",
+    "motionHint": "「차분하게」를 고르면 움직이는 빛, 기울임, 애니메이션이 꺼집니다.",
+    "full": "전체",
+    "calm": "차분하게"
+  },
+  "support": {
+    "title": "이 위키 후원하기",
+    "text": "이 위키는 무료이며, 후원 여부와 상관없이 똑같이 이용할 수 있습니다. 잠긴 기능도, 후원을 요청하는 팝업도 없습니다.",
+    "opens": "새 탭에서 ko-fi.com이 열립니다.",
+    "otherWays": "다른 방법으로 돕기",
+    "report": "잘못된 번역 신고하기",
+    "code": "개발 돕기"
+  },
+  "hint": {
+    "title": "위키가 새로워졌습니다.",
+    "text": "덱은 모두 그대로 있습니다.",
+    "link": "새 사이트 사용법"
+  },
+  "guide": {
+    "title": "새 사이트 사용법",
+    "description": "카드 찾기, 덱 만들기, 공유, 백업. Hololive OCG Wiki 짧은 안내입니다.",
+    "intro": "모습은 달라졌지만 쓰던 기능은 모두 그대로입니다. 읽는 데 2분이면 됩니다.",
+    "old": {
+      "title": "예전 덱은 어디에 있나요?",
+      "text": "그 자리에 그대로 있습니다. 메뉴에서 내 덱을 여세요. 그동안 공유한 덱 링크도 모두 작동합니다.",
+      "link": "내 덱 열기"
+    },
+    "find": {
+      "title": "카드 찾기",
+      "text": "검색과 필터는 엄지가 닿는 화면 아래에 있습니다. 이름, 카드 번호, 카드에 적힌 말로 찾을 수 있습니다. 필터는 조건을 고른 뒤 적용을 누르세요. 최신 세트는 목록 맨 위에 있습니다.",
+      "link": "카드 목록 열기"
+    },
+    "card": {
+      "title": "카드를 열고 글자 복사",
+      "text": "카드를 탭하면 열립니다. 이름, 번호, 일본어 원문 등 페이지의 글자를 탭하면 복사됩니다. 작은 복사 버튼은 스킬 전체를 복사합니다. 희귀 카드는 옆으로 드래그하면 홀로그램이 빛납니다.",
+      "link": "카드 열어 보기"
+    },
+    "build": {
+      "title": "덱 만들기",
+      "text": "아래 바의 덱을 눌러 새 덱을 만드세요. 카드마다 +가 생기고, ×4나 ×20으로 한 번에 채울 수 있습니다. 추가하면 − 2 +로 바뀌며, 숫자를 탭하면 장수를 고를 수 있습니다.",
+      "limits": "같은 카드가 4장을 넘어도 안내만 표시되고 막지는 않습니다.",
+      "link": "덱 열기"
+    },
+    "hand": {
+      "title": "덱은 언제나 손안에",
+      "text": "덱을 만드는 동안 카드가 손패처럼 바 위에 놓입니다. 탭하면 장수를 바꾸거나 뺄 수 있습니다. 실수했다면 실행 취소를 쓰세요. 덱 페이지와 큰 변경 뒤의 메시지에 있으며, 최근 20단계까지 기억합니다."
+    },
+    "share": {
+      "title": "덱 공유하기",
+      "text": "덱 페이지에서 공유를 누르세요. 링크, 코드, 카드 목록을 복사할 수 있습니다. 링크를 연 사람은 먼저 덱을 보고 저장할지 정합니다. 이미 가지고 있다면 둘 다 둘 수 있습니다."
+    },
+    "backup": {
+      "title": "백업하기",
+      "text": "덱은 사용 중인 브라우저에만 저장됩니다. 내 덱에서 모두를 파일 하나로 저장하고, 새 휴대폰이나 컴퓨터에서 불러올 수 있습니다. 가지고 있는 덱은 바뀌지 않습니다."
+    },
+    "calm": {
+      "title": "움직임이 많게 느껴지나요?",
+      "text": "메뉴에서 화면을 여세요. 움직임을 차분하게로 바꾸면 멈춥니다. 어두운 테마, 카드 이름, 일본어 원문 설정도 같은 곳에 있습니다.",
+      "link": "화면 설정 열기"
+    },
+    "help": {
+      "title": "문제가 있거나 빠진 게 있나요?",
+      "text": "Discord로 알려 주세요. 이곳은 팬이 만든 사이트이며, 플레이어의 의견으로 더 좋아집니다."
+    }
+  },
   "names": {
     "2人あわせてラムダック！": "두 사람이 함께 람덕!",
     "35P": "35P",
@@ -438,49 +746,6 @@
     "黄エール": "옐로우 옐",
     "ﾁｬｷ丸": "차키마루"
   },
-  "tags": {
-    "0期生": "0기생",
-    "1期生": "1기생",
-    "2期生": "2기생",
-    "3期生": "3기생",
-    "4期生": "4기생",
-    "5期生": "5기생",
-    "Advent": "Advent",
-    "Buzzグッズ": "#Buzzグッズ",
-    "DEV_IS": "DEV_IS",
-    "EN": "EN",
-    "FLOW GLOW": "FLOW GLOW",
-    "ID": "ID",
-    "ID1期生": "ID 1기생",
-    "ID2期生": "ID 2기생",
-    "ID3期生": "ID 3기생",
-    "JP": "JP",
-    "Justice": "Justice",
-    "Myth": "Myth",
-    "Promise": "Promise",
-    "ReGLOSS": "ReGLOSS",
-    "お酒": "술",
-    "きのこ": "버섯",
-    "こよラボ": "코요라보",
-    "カエラ'sアームズ": "카엘라의 무기",
-    "ケモミミ": "수인귀",
-    "ゲーマーズ": "게이머즈",
-    "サマー": "여름",
-    "シューター": "슈터",
-    "トリ": "새",
-    "ハーフエルフ": "하프엘프",
-    "ベイビー": "베이비",
-    "ホロウィッチ": "홀로위치",
-    "料理": "요리",
-    "歌": "노래",
-    "海": "바다",
-    "白上'sキャラクター": "시라카미의 캐릭터",
-    "秘密結社holoX": "비밀결사 holoX",
-    "絵": "그림",
-    "語学": "언어",
-    "食べ物": "음식",
-    "魔法": "마법"
-  },
   "sets": {
     "2nd Anniversary Celebration Set": "2주년 기념 세트",
     "PRカード": "PR 카드",
@@ -528,168 +793,47 @@
     "ライブスタートデッキ 森カリオペ": "라이브 스타트 덱 모리 칼리오페",
     "ライブスタートデッキ 白上フブキ": "라이브 스타트 덱 시라카미 후부키"
   },
-  "deck": {
-    "seo": {
-      "descriptionWithAuthor": "Hololive OCG 덱 \"{deckName}\"이(가) {author}에 의해 생성되었습니다. 메인 덱 카드 {mainCount}장, 옐 카드 {yellCount}장, 오시 카드 {oshiCount}장의 덱 구성을 확인하세요.",
-      "description": "Hololive OCG 덱 \"{deckName}\". 메인 덱 카드 {mainCount}장, 옐 카드 {yellCount}장, 오시 카드 {oshiCount}장의 덱 구성을 확인하세요."
-    },
-    "addedPartial": "{requested}장 중 {added}장을 추가했습니다. {section}이(가) 가득 찼습니다",
-    "sectionFull": "{section}이(가) 가득 찼습니다",
-    "nothingToRemove": "제거할 카드가 없습니다",
-    "addCopies": "{name} {count}장 추가",
-    "removeCopy": "{name} 1장 제거",
-    "guard": {
-      "selectFirst": "먼저 덱을 선택하세요."
-    },
-    "deleted": "\"{name}\"을(를) 삭제했습니다.",
-    "editing": {
-      "on": "편집 중",
-      "off": "편집 중 아님",
-      "toggle": "편집 모드 전환"
-    },
-    "panel": {
-      "open": "덱 열기",
-      "close": "덱 닫기",
-      "empty": "선택된 덱이 없습니다. 덱에서 선택하거나 새로 만드세요."
-    },
-    "removeAllCopies": "{name} 모두 제거",
-    "myDecks": "내 덱",
-    "migration": {
-      "updated": "{count}개의 덱을 최신 카드 번호로 업데이트했습니다.",
-      "unresolvedTitle": "카드를 찾을 수 없습니다",
-      "unresolvedDetail": "공식 목록에 이 카드가 더 이상 없습니다.",
-      "unresolvedUnknown": "이 카드를 식별할 수 없습니다. 편집되었거나 표준이 아닌 덱 코드일 수 있습니다.",
-      "unresolvedBrowseSet": "{set} 보기",
-      "unresolvedRemove": "덱에서 제거"
-    }
-  },
-  "status": {
-    "title": "데이터 상태",
-    "description": "카드 데이터베이스 상태: 공식 소스에서 새로 추가, 업데이트되거나 누락된 카드를 확인할 수 있습니다.",
-    "validInDB": "DB 등록",
-    "lastUpdated": "마지막 업데이트",
-    "builtAt": "데이터 생성",
-    "summary": "카드 데이터는 공식 카드 목록에서 다시 생성되어 데이터베이스에 반영됩니다. 위 날짜는 마지막 실행 시점입니다.",
-    "source": {
-      "heading": "최근 업데이트 내용",
-      "added": "장의 카드가 공식 카드 목록에 추가됨",
-      "edited": "장의 카드가 공식 카드 목록에서 변경됨",
-      "faq": "장의 카드에 Q&A가 추가·수정됨",
-      "quiet": "이번 업데이트에서 공식 카드 목록에는 변경 사항이 없습니다.",
-      "more": "외 {count}장"
-    },
-    "reseed": {
-      "none": "이번 업데이트에서 다시 작성된 카드 데이터는 없습니다.",
-      "ours": "이번 업데이트에서 {count}장의 카드 데이터를 다시 만들었습니다. 재번역 등 저희 쪽 변경이며, 공식 카드 내용 자체는 그대로입니다.",
-      "mixed": "이번 업데이트에서 {count}장의 카드 데이터를 다시 작성했습니다. 위 변경 사항과 저희 쪽 재생성이 함께 포함됩니다."
-    }
-  },
-  "errors": {
-    "retry": "다시 시도",
-    "cards": {
-      "offline": {
-        "title": "카드 데이터베이스에 연결할 수 없습니다",
-        "detail": "연결을 확인한 후 다시 시도해 주세요."
-      },
-      "server": {
-        "title": "카드 데이터베이스가 응답하지 않습니다",
-        "detail": "저희 쪽에서 문제가 발생했습니다. 잠시 후 다시 시도해 주세요."
-      },
-      "timeout": {
-        "title": "요청 시간이 초과되었습니다",
-        "detail": "카드 데이터베이스의 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요."
-      }
-    },
-    "filterOptions": {
-      "title": "필터 옵션을 불러오지 못했습니다",
-      "detail": "아래 목록이 불완전할 수 있습니다."
-    },
-    "card": {
-      "notFound": {
-        "title": "카드를 찾을 수 없습니다",
-        "detail": "이 카드는 존재하지 않습니다. 번호가 변경되었거나 링크가 잘못되었을 수 있습니다."
-      }
-    },
-    "deck": {
-      "noCode": "덱 코드가 없습니다.",
-      "invalidCode": "이 덱 코드는 유효하지 않습니다",
-      "invalidCodeDetail": "링크가 불완전하거나 잘못 입력되었을 수 있습니다. 덱 코드는 대소문자를 구분합니다.",
-      "routeMissing": "덱 상세 페이지를 찾을 수 없습니다."
-    },
-    "status": {
-      "title": "상태를 불러올 수 없습니다",
-      "detail": "상태 보고서가 아직 게시되지 않았거나 연결할 수 없습니다."
-    }
-  },
-  "Toggle theme": "테마 전환",
-  "Change language": "언어 변경",
-  "Source code on GitHub": "GitHub 소스 코드",
-  "Join the Discord server": "Discord 서버 참여",
-  "About this site": "사이트 정보",
-  "Filter (active)": "필터(적용 중)",
-  "density": {
-    "label": "카드 표시 밀도",
-    "comfortable": "카드 이름 표시",
-    "compact": "일러스트만"
-  },
-  "filter": {
-    "modified": "변경됨",
-    "clearGroup": "{group} 지우기"
-  },
-  "{total} cards": "{total}장",
-  "Card not found": "카드를 찾을 수 없습니다",
-  "Deck": "덱",
-  "clipboard": {
-    "copied": "덱 코드 URL이 복사되었습니다.",
-    "unsupported": "이 브라우저에서는 클립보드에 복사할 수 없습니다.",
-    "failed": "복사하지 못했습니다. 다시 시도하거나 주소창을 복사하세요."
-  },
-  "More": "더 보기",
-  "about": {
-    "title": "사이트 소개",
-    "description": "홀로라이브 OCG 팬메이드 위키: 카드 데이터베이스, 검색, 덱 빌더.",
-    "theSite": "사이트 소개",
-    "theLab": "tskr/labs의 일부",
-    "labBlurb": "군더더기 없는 웹 도구를 만드는 작은 랩입니다.",
-    "madeBy": "만든 사람",
-    "contactBlurb": "문의나 비즈니스 제안은 아래 방법 중 하나로 연락해 주세요.",
-    "privacy": "개인정보",
-    "disclaimer": "면책 조항",
-    "supportKofi": "Ko-fi에서 후원하기",
-    "englishOnlyNote": "이 섹션은 의미를 정확히 전달하기 위해 영어로만 제공됩니다.",
-    "links": {
-      "website": "lichingchester.dev",
-      "instagram": "Instagram",
-      "email": "이메일",
-      "kofi": "Ko-fi에서 후원하기"
-    }
-  },
-  "changelog": {
-    "title": "업데이트 내역",
-    "description": "Hololive OCG Wiki 릴리스 노트 — 무엇이 언제 바뀌었는지.",
-    "fullHistory": "전체 기술 변경 내역은",
-    "kind": {
-      "added": "신규",
-      "changed": "변경",
-      "fixed": "수정"
-    }
-  },
-  "eventRules": {
-    "title": "이벤트 룰",
-    "description": "Hololive OCG 공식 이벤트의 덱 구축 룰. 현재와 지난 이벤트를 볼 수 있습니다.",
-    "current": "현재 룰",
-    "past": "지난 룰",
-    "none": "현재 공식 카드 리스트에 이벤트 룰이 없습니다.",
-    "nonePast": "아직 지난 이벤트 룰이 없습니다.",
-    "ended": "종료",
-    "original": "일본어 원문",
-    "translation": "번역",
-    "unofficial": "번역은 비공식입니다. 일본어 원문이 정식 룰입니다.",
-    "untranslated": "아직 번역되지 않았습니다. 일본어 원문입니다.",
-    "seen": "공식 카드 리스트에서 확인한 날짜: {dates}",
-    "datesNote": "날짜는 이 위키가 공식 카드 리스트에서 룰을 확인한 날이며, 이벤트 개최일이 아닙니다.",
-    "show": "룰 보기",
-    "all": "모든 이벤트 룰",
-    "error": "이벤트 룰을 불러오지 못했습니다."
+  "tags": {
+    "0期生": "0기생",
+    "1期生": "1기생",
+    "2期生": "2기생",
+    "3期生": "3기생",
+    "4期生": "4기생",
+    "5期生": "5기생",
+    "Advent": "Advent",
+    "Buzzグッズ": "#Buzzグッズ",
+    "DEV_IS": "DEV_IS",
+    "EN": "EN",
+    "FLOW GLOW": "FLOW GLOW",
+    "ID": "ID",
+    "ID1期生": "ID 1기생",
+    "ID2期生": "ID 2기생",
+    "ID3期生": "ID 3기생",
+    "JP": "JP",
+    "Justice": "Justice",
+    "Myth": "Myth",
+    "Promise": "Promise",
+    "ReGLOSS": "ReGLOSS",
+    "お酒": "술",
+    "きのこ": "버섯",
+    "こよラボ": "코요라보",
+    "カエラ'sアームズ": "카엘라의 무기",
+    "ケモミミ": "수인귀",
+    "ゲーマーズ": "게이머즈",
+    "サマー": "여름",
+    "シューター": "슈터",
+    "トリ": "새",
+    "ハーフエルフ": "하프엘프",
+    "ベイビー": "베이비",
+    "ホロウィッチ": "홀로위치",
+    "料理": "요리",
+    "歌": "노래",
+    "海": "바다",
+    "白上'sキャラクター": "시라카미의 캐릭터",
+    "秘密結社holoX": "비밀결사 holoX",
+    "絵": "그림",
+    "語学": "언어",
+    "食べ物": "음식",
+    "魔法": "마법"
   }
 }

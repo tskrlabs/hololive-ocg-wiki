@@ -147,9 +147,9 @@ class TestSave:
         target = folders / "soft.webp"
         spotlight.make_soft(source, target)
         with Image.open(target) as soft:
-            assert soft.size == (240, 335)
+            assert soft.size == (320, 447)
             assert soft.getpixel((0, 0))[3] == 0
-            middle = soft.getpixel((120, 167))
+            middle = soft.getpixel((160, 223))
             assert middle[3] == 255 and min(middle[:3]) > 245
 
 

@@ -36,7 +36,9 @@ ROW_LIMIT = 28
 
 _ROW_ORDER = ("SEC", "OUR", "UR", "HR", "OSR", "RR", "SR", "R")
 
-SOFT_WIDTH = 240
+SOFT_WIDTH = 320
+#: Just out of focus: 1.7 px on a card 400 px wide. More hid what the card was.
+SOFT_BLUR = 1.7 / 400
 
 
 def set_folder(image_key: str) -> str:
@@ -180,10 +182,11 @@ def make_soft(source: Path, target: Path) -> None:
     art.putalpha(mask.resize(inner, Image.Resampling.LANCZOS))
     canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     canvas.paste(art, ((width - inner[0]) // 2, (height - inner[1]) // 2))
+    blur = ImageFilter.GaussianBlur(inner[0] * SOFT_BLUR)
     # Premultiplied, or the transparent surround darkens the edge.
     r, g, b, a = canvas.split()
-    channels = [_times(c, a).filter(ImageFilter.GaussianBlur(3.2)) for c in (r, g, b)]
-    alpha = a.filter(ImageFilter.GaussianBlur(3.2))
+    channels = [_times(c, a).filter(blur) for c in (r, g, b)]
+    alpha = a.filter(blur)
     blurred = Image.merge("RGBA", (*[_over(c, alpha) for c in channels], alpha))
     target.parent.mkdir(parents=True, exist_ok=True)
     blurred.save(target, "WEBP", quality=72, method=6)

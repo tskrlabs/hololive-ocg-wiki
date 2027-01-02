@@ -76,7 +76,7 @@ preview: ## Rehearse production: generate the site and serve it from the Worker 
 
 phone: ## Try this branch on a phone: the built site on your network, with the real cards
 	@# Read only: the cards come from the live site's public API. No credentials, no writes.
-	@npm run generate --workspace @holo/web --silent >/dev/null
+	@NUXT_PUBLIC_IMAGE_BASE_URL=/img npm run generate --workspace @holo/web --silent >/dev/null
 	@node apps/web/scripts/phone-preview.mjs
 
 check-schema: ## Fail if the committed generated files are stale

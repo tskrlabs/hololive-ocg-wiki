@@ -1,9 +1,9 @@
 /**
- * A card grows out of its tile into the dialog, and shrinks back (ADR 0017 D2, D3).
+ * A card grows out of its tile into its page, and shrinks back (ADR 0017 D2, D3).
  *
- * This hangs off the **router**, not off the click: the dialog's state is the URL (ADR 0009
- * D15), so a tile, the close button, Escape, back, forward and a back swipe all arrive here
- * as one navigation between a list and a card. `plugins/card-morph.client.ts` wires it.
+ * This hangs off the **router**, not off the click, so a tile, the close button, Escape, back,
+ * forward and a back swipe all arrive here as one navigation between a page with cards on it
+ * and a card. `plugins/card-morph.client.ts` wires it.
  *
  * ⚠️ **Nothing that runs during the swap may wait for a frame.** While a view transition's
  * update callback is pending the browser stops rendering, so `requestAnimationFrame` and
@@ -15,7 +15,7 @@ import { nextTick } from "vue";
 
 export type MorphKind = "open" | "close";
 
-/** How a navigation between the list and a card is shown. */
+/** How a navigation to or from a card is shown. */
 export type MorphMode =
   /** The card itself moves: a view transition with the card named. */
   | "transition"
@@ -30,22 +30,18 @@ export type MorphMode =
 export const MORPH_NAME = "card-hero";
 
 /**
- * Is this navigation a card opening over the list, or closing back to it?
+ * Is this navigation a card opening, or closing?
  *
- * `null` for everything else. A card URL opened as a *page* has no list behind it and no
- * dialog to grow, so it is not one of these.
+ * `null` for everything else, and for one card to another: two versions of a card swap in
+ * place, and neither grows out of anything.
  */
 export function morphKind(navigation: {
   fromKey: string | null;
   toKey: string | null;
-  /** The entry being entered is marked as an overlay. */
-  toOverlay: boolean;
-  /** The dialog for `fromKey` is on screen now. */
-  dialogShown: boolean;
 }): MorphKind | null {
-  const { fromKey, toKey, toOverlay, dialogShown } = navigation;
-  if (!fromKey && toKey && toOverlay) return "open";
-  if (fromKey && !toKey && dialogShown) return "close";
+  const { fromKey, toKey } = navigation;
+  if (!fromKey && toKey) return "open";
+  if (fromKey && !toKey) return "close";
   return null;
 }
 
@@ -84,52 +80,34 @@ export function visibleShare(box: Box, frame: Box): number {
 /**
  * Below this the card cross-fades instead of moving.
  *
- * A snapshot is not clipped by the scroll region its element sits in, so a card scrolled
- * almost out of the dialog would pop back into view at full size before it travelled.
+ * A card scrolled almost off the screen would otherwise travel from a place nobody was looking.
  */
 const ENOUGH_VISIBLE = 0.35;
 
-/**
- * The tile showing a card in the grid, if it is on screen.
- *
- * ⚠️ Not just the first match for the URL: `RecycleScroller` keeps unused nodes in the
- * document, hidden and off-screen, still carrying the link of the card they last showed.
- */
-export function findTile(key: string): HTMLElement | null {
-  const scroller = document.querySelector(".scroller");
-  if (!scroller) return null;
-  const frame = scroller.getBoundingClientRect();
-  const links = scroller.querySelectorAll<HTMLElement>(
-    `a[href$="/card/${CSS.escape(key)}"]`,
-  );
-  for (const link of links) {
-    if (getComputedStyle(link).visibility === "hidden") continue;
-    if (visibleShare(link.getBoundingClientRect(), frame) > 0) return link;
-  }
-  return null;
+const screenBox = (): Box => ({
+  left: 0,
+  top: 0,
+  right: window.innerWidth,
+  bottom: window.innerHeight,
+});
+
+const onScreen = (element: HTMLElement): boolean =>
+  visibleShare(element.getBoundingClientRect(), screenBox()) >= ENOUGH_VISIBLE;
+
+/** The art of a card anywhere on a page that shows several: a tile, the row, a deck. */
+export function smallArt(key: string): HTMLElement | null {
+  const found = document.querySelectorAll<HTMLElement>(`[data-card-art="${CSS.escape(key)}"]`);
+  return [...found].find(onScreen) ?? null;
 }
 
-/** The element that moves, on the list side. */
-function tileArt(key: string): HTMLElement | null {
-  const art = findTile(key)?.querySelector<HTMLElement>("[data-tile-art]") ?? null;
-  const frame = art?.closest(".scroller")?.getBoundingClientRect();
-  if (!art || !frame) return null;
-  return visibleShare(art.getBoundingClientRect(), frame) >= ENOUGH_VISIBLE ? art : null;
+/** The opened card's art, wherever it is scrolled to. */
+export function heroArt(key: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(`[data-card-hero="${CSS.escape(key)}"]`);
 }
 
-/** The opened card's art inside the dialog, wherever it is scrolled to. */
-export function dialogArt(key: string): HTMLElement | null {
-  return document.querySelector<HTMLElement>(
-    `[role="dialog"] [data-card-hero="${CSS.escape(key)}"]`,
-  );
-}
-
-/** The element that moves, on the dialog side. */
-function visibleDialogArt(key: string): HTMLElement | null {
-  const art = dialogArt(key);
-  const frame = art?.closest('[data-slot="scroll-area"]')?.getBoundingClientRect();
-  if (!art || !frame) return art;
-  return visibleShare(art.getBoundingClientRect(), frame) >= ENOUGH_VISIBLE ? art : null;
+function visibleHero(key: string): HTMLElement | null {
+  const art = heroArt(key);
+  return art && onScreen(art) ? art : null;
 }
 
 /** Poll without needing a frame (see the warning at the top). Resolves false on timeout. */
@@ -159,15 +137,15 @@ export interface MorphContext {
   mode: MorphMode;
   /** Let the router carry on. Called exactly once. */
   navigate: () => void;
-  /** Is the grid mounted and back where it was? Answered by the list's own state. */
-  listSettled: () => boolean;
+  /** Is the page being returned to drawn, and scrolled to where it was? */
+  settled: () => boolean;
 }
 
 /** Wait for the other side to be in the document, and return the element that lands there. */
-async function arrival({ kind, key, listSettled }: MorphContext): Promise<HTMLElement | null> {
+async function arrival({ kind, key, settled }: MorphContext): Promise<HTMLElement | null> {
   if (kind === "open") {
-    await waitFor(() => dialogArt(key) !== null, SWAP_TIMEOUT);
-    const art = visibleDialogArt(key);
+    await waitFor(() => heroArt(key) !== null, SWAP_TIMEOUT);
+    const art = visibleHero(key);
     // The tile just showed this image, so it is in memory, and waiting for the decode stops
     // the new snapshot from being taken of an empty frame. One that still has to download is
     // not waited for: the screen is frozen here.
@@ -180,9 +158,9 @@ async function arrival({ kind, key, listSettled }: MorphContext): Promise<HTMLEl
     }
     return art;
   }
-  await waitFor(() => dialogArt(key) === null && listSettled(), SWAP_TIMEOUT);
+  await waitFor(() => heroArt(key) === null && settled(), SWAP_TIMEOUT);
   await nextTick();
-  return tileArt(key);
+  return smallArt(key);
 }
 
 interface Run {
@@ -196,23 +174,6 @@ interface Run {
 /** The run on screen. A new one clears up after it if it has not finished. */
 let current: Run | null = null;
 
-/** When the last run ended, on the clock `event.timeStamp` uses. */
-let lastEnd = Number.NEGATIVE_INFINITY;
-
-/**
- * Did this press start while a card was moving?
- *
- * ⚠️ While a view transition runs, the browser sends every press to `<html>`, wherever it
- * lands: the page is a picture then. To the dialog that is a press outside, so the second half
- * of a double tap closed the card the first half had opened.
- *
- * Asked about the press and not about now, because a touch is only reported to the dialog once
- * the finger is up, which can be after the card has come to rest.
- */
-export function pressedDuringMorph(event: { timeStamp: number }): boolean {
-  return current !== null || event.timeStamp <= lastEnd;
-}
-
 /** How far a finger may wander and still be tapping, and how long it may stay. */
 const TAP_DISTANCE = 10;
 const TAP_TIME = 700;
@@ -224,7 +185,7 @@ const CLICK_WAIT = 60;
  * Give a tap on the list to what it was aimed at, when the card was still shrinking back.
  *
  * The list is on screen and looks ready from the first frame, but for 0.4 s the browser hands
- * its taps to `<html>`. So the tap ends the movement and is repeated on the live page. Only for
+ * every press to `<html>`, wherever it lands: the page is a picture then. So the tap ends the movement and is repeated on the live page. Only for
  * closing: a second tap while a card *opens* is half a double tap, and has nowhere to go.
  *
  * ⚠️ Chromium follows such a tap with a click on `<html>`. WebKit sends the press and the
@@ -309,8 +270,7 @@ export function passTapsThrough(): () => void {
 /**
  * Run one morph. Resolves when nothing is moving any more.
  *
- * `html[data-card-morph]` is set for the duration. CSS uses it to hold back the dialog's own
- * zoom, which would otherwise play underneath this one.
+ * `html[data-card-morph]` is set for the duration, for the stylesheet and for the tests.
  */
 export async function runMorph(context: MorphContext): Promise<void> {
   current?.cancel();
@@ -319,7 +279,7 @@ export async function runMorph(context: MorphContext): Promise<void> {
   const { kind, key, mode } = context;
   const source =
     mode === "transition" || mode === "flight"
-      ? kind === "open" ? tileArt(key) : visibleDialogArt(key)
+      ? kind === "open" ? smallArt(key) : visibleHero(key)
       : null;
 
   let cancelled = false;
@@ -343,8 +303,6 @@ export async function runMorph(context: MorphContext): Promise<void> {
       context.navigate();
       await arrival(context);
       swapped();
-      // The dialog's entrance has to be over before the marker that silences it goes.
-      if (kind === "open") await new Promise((resolve) => setTimeout(resolve, 250));
     } else if (mode === "flight") {
       await fly(context, source, undo, () => cancelled);
     } else {
@@ -354,7 +312,6 @@ export async function runMorph(context: MorphContext): Promise<void> {
     swapped();
     if (current === run) {
       current = null;
-      lastEnd = performance.now();
       run.cancel();
       delete root.dataset.cardMorph;
     }

@@ -16,6 +16,9 @@ import type {
 
 export type AnyNotice = Notice | ArchivedNotice;
 
+/** How the official list marks an event in `card_sets`, which also holds the products. */
+export const USABLE_PREFIX = "【使用可能カード】";
+
 const OFFICIAL_CARD_LIST = "https://hololive-official-cardgame.com/cardlist/";
 
 export interface NoticeText {

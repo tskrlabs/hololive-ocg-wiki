@@ -78,77 +78,72 @@ export interface GridGeometry {
   textHeight: number;
 }
 
-/** Cards sit tighter on a phone, which is the one thing the old ladder got right. */
-export function paddingForWidth(width: number): number {
-  return width < 640 ? 4 : 8;
-}
+/** Space around a tile, on every side. */
+export const TILE_PADDING = 6;
+
+/** The printed card. */
+export const CARD_RATIO = 559 / 400;
 
 /**
- * The height the tile's text block adds below the art (#37 §5).
+ * The height of what a tile has below its art (#37 §5).
  *
- * ⚠️ **This is why `itemSize` takes the density and the toggle as arguments at all.**
- * `RecycleScroller` positions every row from `itemSize` and cannot measure a child, so a
- * height that does not match what the tile actually renders makes rows overlap or leaves
- * gaps — and both are silent. Turning show-original on adds a line to *every* tile, so it
- * changes the geometry of the whole grid, not the appearance of one card.
+ * ⚠️ Rows are placed by arithmetic (`windowGrid.ts`), so a number here that differs from what
+ * the tile draws makes rows overlap or leaves gaps. `CardTile.vue` sets the same line heights.
  *
- * The numbers are the rendered line boxes from the type scale commit 1 landed:
- * `text-sm` is 12/18 and `text-xs` is 11/16, plus `pt-1.5` (6px) between art and text.
- *
- * | mode                        | lines            | height |
- * |-----------------------------|------------------|--------|
- * | compact                     | —                |   0    |
- * | comfortable                 | name + number    |  40    |
- * | comfortable + show-original | + original       |  58    |
+ * | mode                 | gap | lines         | rest | height |
+ * |----------------------|-----|---------------|------|--------|
+ * | compact              |     |               |      |   0    |
+ * | comfortable          |  9  | name + number |  4   |  46    |
+ * | + original           |  9  | + original    |  4   |  62    |
+ * | building, any of them| the gap is 30, for the half of the card control below the art |
  */
-export const TEXT_BLOCK_GAP = 6;
-export const NAME_LINE = 18;
-export const ORIGINAL_LINE = 18;
+export const TEXT_GAP = 9;
+export const CONTROL_GAP = 30;
+export const NAME_LINE = 17;
+export const ORIGINAL_LINE = 16;
 export const NUMBER_LINE = 16;
+export const TEXT_REST = 4;
 
-export function textBlockHeight(showsText: boolean, showsOriginal: boolean): number {
-  if (!showsText) return 0;
-  return TEXT_BLOCK_GAP + NAME_LINE + NUMBER_LINE + (showsOriginal ? ORIGINAL_LINE : 0);
-}
-
-/**
- * Options for a grid measurement. All optional, so the existing call shape still means
- * "comfortable, toggle off" — the state the site was in before density existed.
- */
 export interface GeometryOptions {
   /** False in compact mode, where the tile is art alone. */
   showsText?: boolean;
-  /** Whether the source-language name occupies its own line (#29, D14). */
+  /** Whether the source-language name has a line of its own (#29, D14). */
   showsOriginal?: boolean;
+  /** Whether a deck is open, so that every tile has a control on its lower edge. */
+  building?: boolean;
   /**
-   * Compact on a phone earns an extra column (#52): 4 cards per screen against 9 is the
-   * difference between browsing and scrolling, and at 3 columns there is no text to lose.
+   * Compact on a phone earns an extra column (#52): at 3 columns there is no text to lose.
    */
   compactMobileBonus?: boolean;
 }
 
-export function gridGeometry(width: number, options: GeometryOptions = {}): GridGeometry {
-  const { showsText = true, showsOriginal = false, compactMobileBonus = false } = options;
+export function textBlockHeight(options: GeometryOptions): number {
+  const { showsText = true, showsOriginal = false, building = false } = options;
+  const gap = building ? CONTROL_GAP : TEXT_GAP;
+  if (!showsText) return building ? CONTROL_GAP : 0;
+  return gap + NAME_LINE + (showsOriginal ? ORIGINAL_LINE : 0) + NUMBER_LINE + TEXT_REST;
+}
 
-  const padding = paddingForWidth(width);
+/**
+ * The shape of the grid at a width. `itemSize` is the row height, `itemSecondarySize` the
+ * column width.
+ */
+export function gridGeometry(width: number, options: GeometryOptions = {}): GridGeometry {
+  const { showsText = true, compactMobileBonus = false } = options;
   let columns = columnsForWidth(width);
 
-  // #52's mobile rule. Deliberately additive and phone-only: on desktop the target-width
-  // rule already gives a good count in both modes, and overriding it there would
-  // reintroduce exactly the breakpoint special-casing #43 removed.
-  if (compactMobileBonus && !showsText && width < MOBILE_GRID_MAX_WIDTH) {
-    columns += 1;
-  }
+  // #52's mobile rule. Phone-only: on a computer the target width already gives a good count in
+  // both modes, and overriding it would bring back the special cases #43 removed.
+  if (compactMobileBonus && !showsText && width < MOBILE_GRID_MAX_WIDTH) columns += 1;
 
-  const ratio = (558 + padding * 2) / (400 + padding * 2);
-  const itemSecondarySize = Math.max(100, width / columns);
-  const textHeight = textBlockHeight(showsText, showsOriginal);
-
+  const itemSecondarySize = Math.max(60, width / columns);
+  const textHeight = textBlockHeight(options);
+  const art = (itemSecondarySize - TILE_PADDING * 2) * CARD_RATIO;
   return {
     columns,
     itemSecondarySize,
-    itemSize: Math.max(140, itemSecondarySize * ratio) + textHeight,
-    padding,
+    itemSize: art + TILE_PADDING * 2 + textHeight,
+    padding: TILE_PADDING,
     textHeight,
   };
 }

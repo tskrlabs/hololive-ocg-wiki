@@ -8,44 +8,23 @@
   "Close": "Cerrar",
   "Search": "Buscar",
   "Copied": "Copiado",
-  "Expand": "Expandir",
-  "Collapse": "Contraer",
   "Oshi": "Oshi",
   "Main Deck": "Mazo Principal",
-  "Yell Deck": "Mazo Yell",
-  "Select one deck to edit": "Selecciona un mazo para editar",
   "Options": "Opciones",
-  "Copy Deck Code URL": "Copiar URL del código de mazo",
-  "Go to Detail Page": "Ir a la página de detalles",
   "Delete": "Eliminar",
   "Sure?": "¿Seguro?",
-  "Cancel": "Cancelar",
-  "Deck name is required.": "El nombre del mazo es obligatorio.",
-  "Deck created successfully!": "¡Mazo creado correctamente!",
   "New Deck": "Nuevo Mazo",
   "Deck Name": "Nombre del Mazo",
   "Author": "Autor",
-  "Create Deck": "Crear Mazo",
   "Card List": "Lista de Cartas",
-  "Saved In Local Storage": "Guardado en Almacenamiento Local",
-  "Can Import/Update This Deck": "Puedes Importar/Actualizar Este Mazo",
-  "Import This Deck": "Importar Este Mazo",
   "Official Site": "Sitio Oficial",
-  "No cards to display": "No hay cartas para mostrar",
-  "Invalid deck code": "Código de mazo inválido",
   "Deck updated successfully": "Mazo actualizado correctamente",
   "Deck imported successfully": "Mazo importado correctamente",
-  "Failed to import deck from code": "Error al importar el mazo desde el código",
-  "Compact Mode": "Modo Compacto",
   "Applying filters": "Aplicando filtros",
   "Loading cards": "Cargando cartas",
-  "Loading more cards": "Cargando más cartas",
   "No cards found": "No se encontraron cartas",
-  "Showing {count} of {total} cards": "Mostrando {count} de {total} cartas",
   "Try adjusting your filters": "Intenta ajustar tus filtros",
-  "No filter changes detected, skipping filter application": "No se detectaron cambios en los filtros, omitiendo la aplicación de filtros",
   "Filter": "Filtrar",
-  "Filtering": "Filtrando",
   "Loading": "Cargando",
   "Change name": "Cambiar nombre",
   "Change tag": "Cambiar etiqueta",
@@ -54,7 +33,6 @@
   "Apply Filters": "Aplicar Filtros",
   "No Changes": "Sin Cambios",
   "Same Number Cards": "Cartas con el Mismo Número",
-  "No other cards found with the same number": "No se encontraron otras cartas con el mismo número",
   "Search cards": "Buscar cartas",
   "fields": {
     "name": "Nombre",
@@ -70,14 +48,10 @@
     "tags": "Etiquetas",
     "extra": "Extra",
     "arts": "Artes",
-    "keyword": "Palabra Clave",
     "oshiStageSkill": "Habilidad de Escenario Oshi",
     "oshiSkill": "Habilidad Oshi",
     "spOshiSkill": "Habilidad SP Oshi",
     "batonTouchCount": "Pase de Bastón",
-    "cost": "Holopoder",
-    "damage": "Daño",
-    "tokkouColor": "Color Tokkou",
     "ability": "Texto de Habilidad"
   },
   "keywordType": {
@@ -134,6 +108,340 @@
     "spot": "Spot"
   },
   "Show original names": "Mostrar nombres originales",
+  "deck": {
+    "seo": {
+      "descriptionWithAuthor": "Mazo de Hololive OCG \"{deckName}\" creado por {author}. Ver composición del mazo con {mainCount} cartas del mazo principal, {yellCount} cartas yell y {oshiCount} carta(s) oshi.",
+      "description": "Mazo de Hololive OCG \"{deckName}\". Ver composición del mazo con {mainCount} cartas del mazo principal, {yellCount} cartas yell y {oshiCount} carta(s) oshi."
+    },
+    "addedPartial": "Se han añadido {added} de {requested}; {section} está completo",
+    "sectionFull": "{section} está completo",
+    "deleted": "Se eliminó \"{name}\".",
+    "panel": {
+      "open": "Abrir mazo",
+      "close": "Cerrar mazo"
+    },
+    "removeAllCopies": "Quitar todas las copias de {name}",
+    "myDecks": "Mis Mazos",
+    "migration": {
+      "updated": "Se actualizaron {count} mazo(s) a la numeración de cartas más reciente.",
+      "unresolvedTitle": "Carta no encontrada",
+      "unresolvedDetail": "La lista oficial ya no incluye esta carta.",
+      "unresolvedUnknown": "No se pudo identificar esta carta. Puede provenir de un código de mazo editado o no estándar.",
+      "unresolvedBrowseSet": "Ver {set}",
+      "unresolvedRemove": "Quitar del mazo"
+    },
+    "share": "Compartir",
+    "undo": "Deshacer",
+    "undone": "Deshecho.",
+    "untitled": "Sin nombre",
+    "newName": "Mazo nuevo",
+    "started": "Mazo nuevo creado. Toca + en una carta.",
+    "nameIt": "Ponerle nombre",
+    "rename": "Cambiar nombre",
+    "duplicate": "Duplicar",
+    "duplicated": "Copiado como «{name}».",
+    "stopBuilding": "Cerrar este mazo",
+    "clear": "Sacar todas las cartas",
+    "cleared": "Se sacaron {count} cartas.",
+    "canUndo": "Se puede deshacer",
+    "save": "Guardar",
+    "authorHint": "opcional, se ve al compartir",
+    "openLink": "Abrir un enlace o código",
+    "pasteLink": "Pega el enlace o el código de un mazo",
+    "look": "Ver el mazo",
+    "lookHint": "Primero verás el mazo. No se guarda nada hasta que tú lo digas.",
+    "noneOpen": "Ningún mazo abierto",
+    "noneOpenHint": "Crea uno y añade cartas con el + de cada carta. El nombre puede esperar.",
+    "none": "Aún no hay mazos.",
+    "openNow": "Abierto ahora",
+    "openDeck": "Abrir",
+    "empty": "Este mazo está vacío.",
+    "addCards": "Añadir cartas",
+    "chooseOshi": "Elegir oshi",
+    "noOshi": "Sin oshi",
+    "oshiChanged": "Oshi cambiado.",
+    "useThisOne": "Usar esta",
+    "support": "Support",
+    "view": "Vista",
+    "viewList": "Lista",
+    "viewPictures": "Imágenes",
+    "complete": "completo",
+    "toGo": "faltan {count}",
+    "tooMany": "sobran {count}",
+    "addOne": "Añadir una",
+    "addMany": "Añadir {count}",
+    "removeOne": "Quitar una",
+    "removeCount": "Quitar las {count}",
+    "removedAll": "Se quitaron las {count} copias de {name}.",
+    "removed": "Quitada.",
+    "chooseAmount": "{count} en el mazo. Elegir cantidad",
+    "startsNew": "Crea un mazo nuevo",
+    "inDeck": "{count} en {name}",
+    "inDeckOf": "{count} de {limit} en {name}",
+    "withOtherArt": "{count} de {limit}, contando otras ilustraciones",
+    "moreOtherArt": "{count} más con otra ilustración",
+    "limitedToOne": "Máximo 1 copia",
+    "noLimit": "Sin límite de copias",
+    "limitLabel": "máx. {limit}",
+    "overLimit": "Más copias de las permitidas",
+    "overLimitNote": "Te pasas del límite: {count} copias de {number}, máximo {limit}.",
+    "copiesAllowed": "{count} copias, máximo {limit}",
+    "officialRules": "Reglas oficiales para montar mazos",
+    "shared": "Mazo compartido",
+    "haveOther": "Ya tienes otra versión de este mazo",
+    "nothingChangesYet": "No cambia nada hasta que elijas.",
+    "saveCopy": "Guardar como copia",
+    "replaceMine": "Reemplazar el mío",
+    "saveToMine": "Guardar en mis mazos",
+    "alreadySaved": "Ya está guardado. Abrirlo",
+    "tryAnother": "Probar otro enlace o código",
+    "copyLink": "Copiar enlace",
+    "copyCode": "Copiar código",
+    "copyList": "Copiar lista de cartas",
+    "linkCopied": "Enlace copiado.",
+    "codeCopied": "Código copiado.",
+    "listCopied": "Lista copiada.",
+    "linkHint": "El enlace contiene el mazo entero y no caduca.",
+    "linkTooLong": "Es demasiado largo para un mensaje de Discord. Comparte la lista de cartas, o el código como archivo.",
+    "savePicture": "Guardar imagen",
+    "copyPicture": "Copiar imagen",
+    "pictureCopied": "Imagen copiada.",
+    "pictureFailed": "No se pudo crear la imagen.",
+    "pictureOf": "Imagen del mazo {name}",
+    "backup": "Guarda una copia",
+    "backupHint": "Los mazos solo están en este navegador. Si borras sus datos, desaparecen, y no pasan a otro dispositivo. Un archivo de copia los recupera.",
+    "saveBackup": "Guardar copia de seguridad",
+    "restore": "Recuperar una copia",
+    "backupSaved": "Copia guardada: {count} mazo(s).",
+    "restored": "{count} mazo(s) recuperado(s). Los demás no cambian.",
+    "nothingToRestore": "Ya tienes todos los mazos de este archivo.",
+    "notABackup": "Este archivo no es una copia de mazos."
+  },
+  "status": {
+    "title": "Estado de Datos",
+    "description": "Estado de la base de datos de cartas: qué cartas son nuevas, actualizadas o faltan en la fuente oficial.",
+    "lastUpdated": "Última Actualización",
+    "source": {
+      "added": "cartas añadidas a la lista oficial",
+      "edited": "cartas modificadas en la lista oficial",
+      "faq": "cartas con preguntas y respuestas nuevas o revisadas",
+      "quiet": "La lista oficial de cartas no publicó cambios en esta actualización.",
+      "more": "y {count} más"
+    },
+    "tabCards": "Cartas",
+    "tabSite": "Este sitio",
+    "updates": "Actualizaciones de cartas",
+    "sameAsOfficial": "cartas en la base de datos",
+    "newestSet": "set más nuevo, {count} cartas",
+    "inTotal": "{count} cartas en total",
+    "where": "Las cartas vienen de la lista oficial japonesa. Los sets nuevos suelen aparecer aquí después de que la lista los añada.",
+    "officialList": "Lista oficial de cartas"
+  },
+  "errors": {
+    "retry": "Reintentar",
+    "cards": {
+      "offline": {
+        "title": "No se puede acceder a la base de datos de cartas",
+        "detail": "Comprueba tu conexión e inténtalo de nuevo."
+      },
+      "server": {
+        "title": "La base de datos de cartas no responde",
+        "detail": "Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento."
+      },
+      "timeout": {
+        "title": "La solicitud ha caducado",
+        "detail": "La base de datos de cartas ha tardado demasiado en responder. Inténtalo de nuevo."
+      }
+    },
+    "filterOptions": {
+      "title": "No se han podido cargar las opciones de filtro",
+      "detail": "Las listas siguientes pueden estar incompletas."
+    },
+    "card": {
+      "notFound": {
+        "detail": "Esta carta no existe. Puede que se haya renumerado o que el enlace sea incorrecto."
+      }
+    },
+    "deck": {
+      "invalidCode": "Este código de mazo no es válido",
+      "invalidCodeDetail": "Puede que el enlace esté incompleto o mal escrito. Los códigos de mazo distinguen mayúsculas y minúsculas."
+    },
+    "status": {
+      "title": "El estado no está disponible",
+      "detail": "El informe de estado aún no se ha publicado o no se pudo obtener."
+    }
+  },
+  "Change language": "Cambiar idioma",
+  "Source code on GitHub": "Código fuente en GitHub",
+  "Join the Discord server": "Unirse al servidor de Discord",
+  "About this site": "Acerca de este sitio",
+  "Filter (active)": "Filtro (filtros activos)",
+  "density": {
+    "label": "Densidad de cartas",
+    "comfortable": "Mostrar nombres",
+    "compact": "Solo ilustración"
+  },
+  "filter": {
+    "modified": "Modificado",
+    "clearGroup": "Borrar {group}",
+    "any": "Cualquiera",
+    "remove": "Quitar filtro"
+  },
+  "{total} cards": "{total} cartas",
+  "Card not found": "Carta no encontrada",
+  "Deck": "Mazo",
+  "clipboard": {
+    "failed": "No se pudo copiar: inténtalo de nuevo o copia la barra de direcciones."
+  },
+  "More": "Más",
+  "about": {
+    "title": "Acerca de",
+    "description": "Una wiki hecha por fans del Hololive OCG: base de datos de cartas, búsqueda y constructor de mazos.",
+    "labBlurb": "Un pequeño laboratorio que crea herramientas web afiladas y sin excesos.",
+    "madeBy": "Hecho por",
+    "contactBlurb": "Para preguntas o consultas comerciales, escríbeme por cualquiera de estas vías.",
+    "privacy": "Privacidad",
+    "disclaimer": "Aviso legal",
+    "supportKofi": "Apoya en Ko-fi",
+    "englishOnlyNote": "Esta sección solo está disponible en inglés, para que su significado sea exacto.",
+    "free": "Gratis, de código abierto, sin anuncios ni cuentas.",
+    "cardsHeading": "De dónde vienen las cartas",
+    "cardsText": "De la lista oficial japonesa, traducida a 7 idiomas por un modelo de lenguaje. Las traducciones no son oficiales: si algo importa en una partida, vale el texto japonés.",
+    "mistakeHeading": "¿Has visto un error?",
+    "mistakeText": "Cuéntanoslo en Discord o abre una issue en GitHub."
+  },
+  "changelog": {
+    "title": "Novedades",
+    "description": "Notas de versión de Hololive OCG Wiki: qué cambió y cuándo.",
+    "kind": {
+      "added": "Nuevo",
+      "changed": "Cambiado",
+      "fixed": "Corregido"
+    },
+    "whatChanged": "Qué ha cambiado",
+    "onGithub": "Historial completo en GitHub"
+  },
+  "eventRules": {
+    "title": "Reglas de eventos",
+    "description": "Reglas de construcción de mazo para los eventos oficiales de Hololive OCG, actuales y pasados.",
+    "current": "Actuales",
+    "past": "Anteriores",
+    "none": "Ahora mismo la lista oficial de cartas no tiene reglas de eventos.",
+    "nonePast": "Todavía no hay reglas de eventos anteriores.",
+    "ended": "Finalizado",
+    "original": "Original en japonés",
+    "translation": "Traducción",
+    "unofficial": "Las traducciones no son oficiales. La regla es el texto en japonés.",
+    "untranslated": "Aún sin traducir. Este es el original en japonés.",
+    "seen": "Visto en la lista oficial de cartas: {dates}",
+    "datesNote": "Las fechas indican cuándo vio este wiki las reglas en la lista oficial de cartas, no las fechas del evento.",
+    "show": "Mostrar las reglas",
+    "error": "No se pudieron cargar las reglas de eventos.",
+    "enlarge": "Ampliar la imagen",
+    "showCards": "Ver las cartas permitidas"
+  },
+  "bar": {
+    "skip": "Saltar al contenido",
+    "oshi": "Oshi",
+    "main": "Principal",
+    "yell": "Cheer",
+    "foldHand": "Mostrar u ocultar las cartas del mazo"
+  },
+  "card": {
+    "copy": "Copiar",
+    "tapToCopy": "Toca para copiar",
+    "copyHint": "Toca cualquier texto para copiarlo.",
+    "allWithTag": "Todas las cartas con esta etiqueta",
+    "noQna": "Esta carta aún no tiene Q&A.",
+    "officialId": "Número en el sitio oficial",
+    "special": "+{amount} contra {color}"
+  },
+  "list": {
+    "all": "Todas las cartas",
+    "results": "Resultados"
+  },
+  "newest": {
+    "title": "Set más nuevo",
+    "count": "Set más nuevo, {count} cartas.",
+    "showAll": "Verlas todas",
+    "previous": "Carta anterior",
+    "next": "Carta siguiente"
+  },
+  "display": {
+    "title": "Pantalla",
+    "theme": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "on": "Sí",
+    "off": "No",
+    "depth": "Ilustración con profundidad",
+    "depthHint": "En algunas cartas raras, el personaje se mueve un poco al inclinar la carta.",
+    "motion": "Movimiento",
+    "motionHint": "«Tranquilo» apaga la luz en movimiento, la inclinación y las animaciones.",
+    "full": "Completo",
+    "calm": "Tranquilo"
+  },
+  "support": {
+    "title": "Apoya esta wiki",
+    "text": "La wiki es gratis y es igual tanto si aportas como si no. No hay nada bloqueado y nunca verás un aviso emergente sobre esto.",
+    "opens": "Abre ko-fi.com en una pestaña nueva.",
+    "otherWays": "Otras formas de ayudar",
+    "report": "Avisar de una traducción incorrecta",
+    "code": "Ayudar con el código"
+  },
+  "hint": {
+    "title": "La wiki tiene nuevo aspecto.",
+    "text": "Tus mazos siguen todos aquí.",
+    "link": "Cómo usar el nuevo sitio"
+  },
+  "guide": {
+    "title": "Cómo usar el nuevo sitio",
+    "description": "Busca cartas, monta un mazo, compártelo y guarda una copia. Un paseo corto por Hololive OCG Wiki.",
+    "intro": "La wiki se ve distinta, pero todo lo que usabas sigue aquí. Son dos minutos.",
+    "old": {
+      "title": "¿Dónde están mis mazos?",
+      "text": "Donde estaban. Abre el menú y luego Mis Mazos. Todos los enlaces que hayas compartido siguen funcionando.",
+      "link": "Abrir Mis Mazos"
+    },
+    "find": {
+      "title": "Buscar una carta",
+      "text": "La búsqueda y los filtros están en la barra de abajo, cerca del pulgar. Escribe un nombre, un número de carta o palabras de la carta. En los filtros, elige lo que quieras y aplica. El set más nuevo está arriba de la lista.",
+      "link": "Abrir la lista"
+    },
+    "card": {
+      "title": "Abre una carta y copia su texto",
+      "text": "Toca una carta para abrirla. Toca cualquier texto para copiarlo: el nombre, el número, el original japonés. El botón pequeño copia la habilidad entera. Arrastra de lado una carta rara para ver su brillo.",
+      "link": "Abrir una carta"
+    },
+    "build": {
+      "title": "Montar un mazo",
+      "text": "Pulsa Mazo en la barra y crea uno nuevo. Cada carta tiene ahora un +, y ×4 o ×20 para completarla de un toque. Después verás − 2 +. Toca el número para elegir la cantidad exacta.",
+      "limits": "Si pasas de 4 copias, solo verás un aviso. Nada te lo impide.",
+      "link": "Abrir el mazo"
+    },
+    "hand": {
+      "title": "Tu mazo, siempre en la mano",
+      "text": "Mientras montas el mazo, tus cartas están sobre la barra como en una mano. Toca una para cambiar la cantidad o quitarla. ¿Te has equivocado? Deshacer está en la página del mazo y en el mensaje tras cada cambio grande. Recuerda tus últimos 20 pasos."
+    },
+    "share": {
+      "title": "Compartir un mazo",
+      "text": "Pulsa Compartir en la página del mazo. Copia un enlace, un código o la lista de cartas. Quien abra tu enlace verá primero el mazo y decidirá si lo guarda. Si ya lo tiene, puede quedarse con los dos."
+    },
+    "backup": {
+      "title": "Guarda una copia",
+      "text": "Los mazos solo se guardan en tu navegador. En Mis Mazos puedes guardarlos todos en un archivo y recuperarlos en otro móvil u ordenador. No se reemplaza nada de lo que tengas."
+    },
+    "calm": {
+      "title": "¿Demasiado movimiento?",
+      "text": "Abre el menú y luego Pantalla. Pon Movimiento en Tranquilo y la página se queda quieta. El modo oscuro, los nombres y el original japonés están en el mismo sitio.",
+      "link": "Abrir Pantalla"
+    },
+    "help": {
+      "title": "¿Algo falla o falta?",
+      "text": "Cuéntanoslo en Discord. Es un sitio hecho por fans y mejora gracias a lo que escriben los jugadores."
+    }
+  },
   "names": {
     "2人あわせてラムダック！": "¡Las dos juntas, Lambduck!",
     "35P": "35P",
@@ -438,49 +746,6 @@
     "黄エール": "Yellow Cheer",
     "ﾁｬｷ丸": "Chaki-maru"
   },
-  "tags": {
-    "0期生": "0th Gen",
-    "1期生": "1st Gen",
-    "2期生": "2nd Gen",
-    "3期生": "3rd Gen",
-    "4期生": "4th Gen",
-    "5期生": "5th Gen",
-    "Advent": "Advent",
-    "Buzzグッズ": "#Buzzグッズ",
-    "DEV_IS": "DEV_IS",
-    "EN": "EN",
-    "FLOW GLOW": "FLOW GLOW",
-    "ID": "ID",
-    "ID1期生": "ID 1st Gen",
-    "ID2期生": "ID 2nd Gen",
-    "ID3期生": "ID 3rd Gen",
-    "JP": "JP",
-    "Justice": "Justice",
-    "Myth": "Myth",
-    "Promise": "Promise",
-    "ReGLOSS": "ReGLOSS",
-    "お酒": "Alcohol",
-    "きのこ": "Mushroom",
-    "こよラボ": "KoyoLabo",
-    "カエラ'sアームズ": "Kaela's Arms",
-    "ケモミミ": "Animal Ears",
-    "ゲーマーズ": "Gamers",
-    "サマー": "Summer",
-    "シューター": "Shooter",
-    "トリ": "Bird",
-    "ハーフエルフ": "Half-Elf",
-    "ベイビー": "Baby",
-    "ホロウィッチ": "HoloWitch",
-    "料理": "Cooking",
-    "歌": "Singing",
-    "海": "Ocean",
-    "白上'sキャラクター": "Shirakami's Character",
-    "秘密結社holoX": "Secret Society holoX",
-    "絵": "Art",
-    "語学": "Languages",
-    "食べ物": "Food",
-    "魔法": "Magic"
-  },
   "sets": {
     "2nd Anniversary Celebration Set": "2nd Anniversary Celebration Set",
     "PRカード": "PR Cards",
@@ -528,168 +793,47 @@
     "ライブスタートデッキ 森カリオペ": "Mazo Inicial de Directo Mori Calliope",
     "ライブスタートデッキ 白上フブキ": "Mazo Inicial de Directo Shirakami Fubuki"
   },
-  "deck": {
-    "seo": {
-      "descriptionWithAuthor": "Mazo de Hololive OCG \"{deckName}\" creado por {author}. Ver composición del mazo con {mainCount} cartas del mazo principal, {yellCount} cartas yell y {oshiCount} carta(s) oshi.",
-      "description": "Mazo de Hololive OCG \"{deckName}\". Ver composición del mazo con {mainCount} cartas del mazo principal, {yellCount} cartas yell y {oshiCount} carta(s) oshi."
-    },
-    "addedPartial": "Se han añadido {added} de {requested}; {section} está completo",
-    "sectionFull": "{section} está completo",
-    "nothingToRemove": "No hay nada que quitar",
-    "addCopies": "Añadir {count} de {name}",
-    "removeCopy": "Quitar una copia de {name}",
-    "guard": {
-      "selectFirst": "Selecciona un mazo primero."
-    },
-    "deleted": "Se eliminó \"{name}\".",
-    "editing": {
-      "on": "Editando",
-      "off": "Sin editar",
-      "toggle": "Alternar modo de edición"
-    },
-    "panel": {
-      "open": "Abrir mazo",
-      "close": "Cerrar mazo",
-      "empty": "No hay ningún mazo seleccionado. Elige uno en Mazos o crea uno nuevo."
-    },
-    "removeAllCopies": "Quitar todas las copias de {name}",
-    "myDecks": "Mis Mazos",
-    "migration": {
-      "updated": "Se actualizaron {count} mazo(s) a la numeración de cartas más reciente.",
-      "unresolvedTitle": "Carta no encontrada",
-      "unresolvedDetail": "La lista oficial ya no incluye esta carta.",
-      "unresolvedUnknown": "No se pudo identificar esta carta. Puede provenir de un código de mazo editado o no estándar.",
-      "unresolvedBrowseSet": "Ver {set}",
-      "unresolvedRemove": "Quitar del mazo"
-    }
-  },
-  "status": {
-    "title": "Estado de Datos",
-    "description": "Estado de la base de datos de cartas: qué cartas son nuevas, actualizadas o faltan en la fuente oficial.",
-    "validInDB": "En la Base de Datos",
-    "lastUpdated": "Última Actualización",
-    "builtAt": "Datos Generados",
-    "summary": "Los datos de las cartas se regeneran a partir de la lista oficial y se cargan en la base de datos. Estas fechas indican cuándo ocurrió por última vez.",
-    "source": {
-      "heading": "En la última actualización",
-      "added": "cartas añadidas a la lista oficial",
-      "edited": "cartas modificadas en la lista oficial",
-      "faq": "cartas con preguntas y respuestas nuevas o revisadas",
-      "quiet": "La lista oficial de cartas no publicó cambios en esta actualización.",
-      "more": "y {count} más"
-    },
-    "reseed": {
-      "none": "No se reescribió ningún dato de cartas en esta actualización.",
-      "ours": "Reconstruimos los datos de {count} cartas en esta actualización. Es un cambio de nuestro lado, como volver a traducirlas; las cartas en sí no han cambiado en la fuente oficial.",
-      "mixed": "Se reescribieron los datos de {count} cartas en esta actualización, lo que incluye los cambios anteriores y cualquier reconstrucción de nuestro lado."
-    }
-  },
-  "errors": {
-    "retry": "Reintentar",
-    "cards": {
-      "offline": {
-        "title": "No se puede acceder a la base de datos de cartas",
-        "detail": "Comprueba tu conexión e inténtalo de nuevo."
-      },
-      "server": {
-        "title": "La base de datos de cartas no responde",
-        "detail": "Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento."
-      },
-      "timeout": {
-        "title": "La solicitud ha caducado",
-        "detail": "La base de datos de cartas ha tardado demasiado en responder. Inténtalo de nuevo."
-      }
-    },
-    "filterOptions": {
-      "title": "No se han podido cargar las opciones de filtro",
-      "detail": "Las listas siguientes pueden estar incompletas."
-    },
-    "card": {
-      "notFound": {
-        "title": "Carta no encontrada",
-        "detail": "Esta carta no existe. Puede que se haya renumerado o que el enlace sea incorrecto."
-      }
-    },
-    "deck": {
-      "noCode": "No se proporcionó ningún código de mazo.",
-      "invalidCode": "Este código de mazo no es válido",
-      "invalidCodeDetail": "Puede que el enlace esté incompleto o mal escrito. Los códigos de mazo distinguen mayúsculas y minúsculas.",
-      "routeMissing": "No se encontró la página de detalles del mazo."
-    },
-    "status": {
-      "title": "El estado no está disponible",
-      "detail": "El informe de estado aún no se ha publicado o no se pudo obtener."
-    }
-  },
-  "Toggle theme": "Cambiar tema",
-  "Change language": "Cambiar idioma",
-  "Source code on GitHub": "Código fuente en GitHub",
-  "Join the Discord server": "Unirse al servidor de Discord",
-  "About this site": "Acerca de este sitio",
-  "Filter (active)": "Filtro (filtros activos)",
-  "density": {
-    "label": "Densidad de cartas",
-    "comfortable": "Mostrar nombres",
-    "compact": "Solo ilustración"
-  },
-  "filter": {
-    "modified": "Modificado",
-    "clearGroup": "Borrar {group}"
-  },
-  "{total} cards": "{total} cartas",
-  "Card not found": "Carta no encontrada",
-  "Deck": "Mazo",
-  "clipboard": {
-    "copied": "URL del código de mazo copiada.",
-    "unsupported": "Este navegador no puede copiar al portapapeles.",
-    "failed": "No se pudo copiar: inténtalo de nuevo o copia la barra de direcciones."
-  },
-  "More": "Más",
-  "about": {
-    "title": "Acerca de",
-    "description": "Una wiki hecha por fans del Hololive OCG: base de datos de cartas, búsqueda y constructor de mazos.",
-    "theSite": "Sobre este sitio",
-    "theLab": "Parte de tskr/labs",
-    "labBlurb": "Un pequeño laboratorio que crea herramientas web afiladas y sin excesos.",
-    "madeBy": "Hecho por",
-    "contactBlurb": "Para preguntas o consultas comerciales, escríbeme por cualquiera de estas vías.",
-    "privacy": "Privacidad",
-    "disclaimer": "Aviso legal",
-    "supportKofi": "Apoya en Ko-fi",
-    "englishOnlyNote": "Esta sección solo está disponible en inglés, para que su significado sea exacto.",
-    "links": {
-      "website": "lichingchester.dev",
-      "instagram": "Instagram",
-      "email": "Correo electrónico",
-      "kofi": "Apoya en Ko-fi"
-    }
-  },
-  "changelog": {
-    "title": "Novedades",
-    "description": "Notas de versión de Hololive OCG Wiki: qué cambió y cuándo.",
-    "fullHistory": "El historial técnico completo está en",
-    "kind": {
-      "added": "Nuevo",
-      "changed": "Cambiado",
-      "fixed": "Corregido"
-    }
-  },
-  "eventRules": {
-    "title": "Reglas de eventos",
-    "description": "Reglas de construcción de mazo para los eventos oficiales de Hololive OCG, actuales y pasados.",
-    "current": "Actuales",
-    "past": "Anteriores",
-    "none": "Ahora mismo la lista oficial de cartas no tiene reglas de eventos.",
-    "nonePast": "Todavía no hay reglas de eventos anteriores.",
-    "ended": "Finalizado",
-    "original": "Original en japonés",
-    "translation": "Traducción",
-    "unofficial": "Las traducciones no son oficiales. La regla es el texto en japonés.",
-    "untranslated": "Aún sin traducir. Este es el original en japonés.",
-    "seen": "Visto en la lista oficial de cartas: {dates}",
-    "datesNote": "Las fechas indican cuándo vio este wiki las reglas en la lista oficial de cartas, no las fechas del evento.",
-    "show": "Mostrar las reglas",
-    "all": "Todas las reglas de eventos",
-    "error": "No se pudieron cargar las reglas de eventos."
+  "tags": {
+    "0期生": "0th Gen",
+    "1期生": "1st Gen",
+    "2期生": "2nd Gen",
+    "3期生": "3rd Gen",
+    "4期生": "4th Gen",
+    "5期生": "5th Gen",
+    "Advent": "Advent",
+    "Buzzグッズ": "#Buzzグッズ",
+    "DEV_IS": "DEV_IS",
+    "EN": "EN",
+    "FLOW GLOW": "FLOW GLOW",
+    "ID": "ID",
+    "ID1期生": "ID 1st Gen",
+    "ID2期生": "ID 2nd Gen",
+    "ID3期生": "ID 3rd Gen",
+    "JP": "JP",
+    "Justice": "Justice",
+    "Myth": "Myth",
+    "Promise": "Promise",
+    "ReGLOSS": "ReGLOSS",
+    "お酒": "Alcohol",
+    "きのこ": "Mushroom",
+    "こよラボ": "KoyoLabo",
+    "カエラ'sアームズ": "Kaela's Arms",
+    "ケモミミ": "Animal Ears",
+    "ゲーマーズ": "Gamers",
+    "サマー": "Summer",
+    "シューター": "Shooter",
+    "トリ": "Bird",
+    "ハーフエルフ": "Half-Elf",
+    "ベイビー": "Baby",
+    "ホロウィッチ": "HoloWitch",
+    "料理": "Cooking",
+    "歌": "Singing",
+    "海": "Ocean",
+    "白上'sキャラクター": "Shirakami's Character",
+    "秘密結社holoX": "Secret Society holoX",
+    "絵": "Art",
+    "語学": "Languages",
+    "食べ物": "Food",
+    "魔法": "Magic"
   }
 }

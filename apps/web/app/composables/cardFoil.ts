@@ -2,7 +2,7 @@
  * The foil on an opened card: how strong it is, and how it follows a pointer (ADR 0017 D4).
  *
  * Plain functions, so the rarity table and the tilt arithmetic are tested without a browser.
- * `CardArt.vue` is the only caller: it owns the elements and the frame loop.
+ * `useFoil` has the frame loop, and the components have the elements.
  */
 
 import type { RarityCode } from "@holo/schema/enums";
@@ -82,10 +82,13 @@ export function easeAim(current: Aim, target: Aim): { aim: Aim; settled: boolean
  * The foil layers are larger than the card and slide under it. Their gradients never change,
  * so a frame costs the compositor a move and the page no repaint.
  */
-export function foilTransforms({ x, y }: Aim): { card: string; holo: string; glare: string } {
+export function foilTransforms(
+  { x, y }: Aim,
+  maxTilt: number = MAX_TILT,
+): { card: string; holo: string; glare: string } {
   const n = (value: number) => (Object.is(value, -0) ? 0 : value).toFixed(2);
   return {
-    card: `perspective(800px) rotateX(${n(-y * MAX_TILT)}deg) rotateY(${n(x * MAX_TILT)}deg)`,
+    card: `perspective(800px) rotateX(${n(-y * maxTilt)}deg) rotateY(${n(x * maxTilt)}deg)`,
     holo: `translate3d(${n(x * 16)}%, ${n(y * 13)}%, 0)`,
     glare: `translate3d(${n(x * 24)}%, ${n(y * 24)}%, 0)`,
   };

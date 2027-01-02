@@ -10,12 +10,19 @@
  * methods, and no Cloudflare credentials are involved. Answers are kept in memory, so trying
  * the same card ten times costs the live database one read.
  *
+ * **Files the live site does not have yet** come from this computer (ADR 0017): the colours, the
+ * newest set and the update history from `holo-data build`, and the soft and depth pictures. Set
+ * `LOOK_DIR` to where a build put them. Without them the site shows its neutral colours.
+ *
+ * Images are asked for at `/img`, so that the deck picture can be tried before the image host
+ * allows it. `make phone` builds the site that way.
+ *
  * Not the Worker: card pages are served without their injected metadata. Use `make preview`
  * for that.
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { networkInterfaces } from "node:os";
+import { homedir, networkInterfaces } from "node:os";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +30,31 @@ const PORT = Number(process.env.PORT ?? 3100);
 const API_ORIGIN = process.env.API_ORIGIN ?? "https://hololive-ocg-wiki.tskrlabs.com";
 const SITE_DIR =
   process.env.SITE_DIR ?? fileURLToPath(new URL("../.output/public", import.meta.url));
+
+/** Made on this computer, in the order they are looked for. */
+const LOOK_DIR = process.env.LOOK_DIR ?? join(homedir(), ".holo-data", "spotlight");
+const DEPTH_DIR = process.env.HOLO_DEPTH_DIR ?? join(homedir(), ".holo-data", "depth");
+const CONTENT_DIR = fileURLToPath(new URL("../../../content", import.meta.url));
+const IMAGE_ORIGIN = "https://img.hololive-ocg-wiki.tskrlabs.com";
+
+const LOCAL_API = {
+  "/api/spotlight": join(LOOK_DIR, "spotlight.json"),
+  "/api/card-tints": join(LOOK_DIR, "card-tints.json"),
+  "/api/updates": join(CONTENT_DIR, "updates.json"),
+};
+
+/** A file below a folder, or null. `..` does not get out. */
+function inside(folder, name) {
+  const path = normalize(join(folder, decodeURIComponent(name)));
+  return path.startsWith(folder + sep) && existsSync(path) && statSync(path).isFile() ? path : null;
+}
+
+const localImage = (name) =>
+  name.startsWith("depth/")
+    ? inside(DEPTH_DIR, name.slice("depth/".length))
+    : name.startsWith("soft/")
+      ? inside(LOOK_DIR, name)
+      : inside(join(LOOK_DIR, "webp"), name);
 
 const TYPES = {
   ".css": "text/css",
@@ -80,6 +112,22 @@ const server = createServer(async (request, response) => {
   }
   try {
     const { pathname } = new URL(request.url, "http://local");
+    if (LOCAL_API[pathname] && existsSync(LOCAL_API[pathname])) {
+      response.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" });
+      createReadStream(LOCAL_API[pathname]).pipe(response);
+      return;
+    }
+    if (pathname.startsWith("/img/")) {
+      const name = pathname.slice("/img/".length);
+      const image = localImage(name);
+      if (image) {
+        response.writeHead(200, { "content-type": "image/webp", "cache-control": "max-age=3600" });
+        createReadStream(image).pipe(response);
+      } else {
+        response.writeHead(302, { location: `${IMAGE_ORIGIN}/${name}` }).end();
+      }
+      return;
+    }
     if (pathname.startsWith("/api/")) {
       const { status, type, body } = await fromLiveApi(request.url);
       response.writeHead(status, { "content-type": type }).end(body);
