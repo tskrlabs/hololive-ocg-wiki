@@ -1,0 +1,1383 @@
+{
+  "terms": [
+    {
+      "id": "archive_zone",
+      "source": "アーカイブ（ゾーン）",
+      "match": "アーカイブ(?:の|から(?!ホロ)|に(?!で))",
+      "locales": {
+        "tc": {"use": "存檔區", "wordings": [
+          {"text": "存檔區", "pages": 339, "listed": true},
+          {"text": "檔案區", "pages": 237},
+          {"text": "歸檔區", "pages": 22},
+          {"text": "封存區", "pages": 52},
+          {"text": "Archive", "pages": 135},
+          {"text": "棄牌區", "pages": 0},
+          {"text": "存檔", "pages": 2, "weak": true}
+        ]},
+        "en": {"use": "Archive", "wordings": [
+          {"text": "Archive", "pages": 817, "listed": true},
+          {"text": "discard pile", "pages": 0}
+        ]},
+        "ko": {"use": "아카이브", "wordings": [
+          {"text": "아카이브", "pages": 806, "listed": true},
+          {"text": "Archive", "pages": 11}
+        ]},
+        "th": {"use": "อาร์ไคฟ์", "wordings": [
+          {"text": "อาร์ไคฟ์", "pages": 655, "listed": true},
+          {"text": "Archive", "pages": 152},
+          {"text": "อาไคฟ์", "pages": 0}
+        ]},
+        "id": {"use": "Arsip", "wordings": [
+          {"text": "Archive", "pages": 330},
+          {"text": "Arsip", "pages": 487, "listed": true}
+        ]},
+        "es": {"use": "Archivo", "wordings": [
+          {"text": "Archivo", "pages": 694, "listed": true},
+          {"text": "Archive", "pages": 117}
+        ]}
+      }
+    },
+    {
+      "id": "archive_verb",
+      "source": "アーカイブする（動詞）",
+      "match": "アーカイブ(?:する|し|で|され)",
+      "locales": {
+        "tc": {"use": "存入存檔區", "note": "Counted as one construction: 'put into the archive zone' leads on 424 pages, written with any of five zone names. This is that construction with the zone name listed above it. As an exact wording the verb 存檔 is on more pages.", "wordings": [
+          {"text": "存入存檔區", "match": "(?:存入|放入|置入|送入|放到|送到|移至|放置到|送至|置於)[^，。：]{0,6}存檔區", "pages": 137, "listed": true},
+          {"text": "存入檔案區", "match": "(?:存入|放入|置入|送入|放到|送到|移至|放置到|送至|置於)[^，。：]{0,6}檔案區", "pages": 194},
+          {"text": "存入Archive", "match": "(?:存入|放入|置入|送入|放到|送到|移至|放置到|送至|置於)[^，。：]{0,6}Archive", "pages": 69},
+          {"text": "存入封存區", "match": "(?:存入|放入|置入|送入|放到|送到|移至|放置到|送至|置於)[^，。：]{0,6}封存區", "pages": 17},
+          {"text": "存入歸檔區", "match": "(?:存入|放入|置入|送入|放到|送到|移至|放置到|送至|置於)[^，。：]{0,6}歸檔區", "pages": 7},
+          {"text": "歸檔", "match": "歸檔(?!區)", "pages": 58},
+          {"text": "封存", "match": "封存(?!區)", "pages": 66},
+          {"text": "存檔", "match": "存檔(?!區)", "pages": 238},
+          {"text": "Archive", "match": "archiv", "pages": 107, "weak": true},
+          {"text": "存入", "match": "~存入", "pages": 0, "weak": true},
+          {"text": "棄置", "match": "棄", "pages": 0, "weak": true}
+        ]},
+        "en": {"use": "Archive", "wordings": [
+          {"text": "Archive", "match": "archiv", "pages": 926, "listed": true},
+          {"text": "discard", "pages": 0}
+        ]},
+        "ko": {"use": "아카이브", "wordings": [
+          {"text": "아카이브", "pages": 844, "listed": true},
+          {"text": "Archive", "match": "archiv", "pages": 79}
+        ]},
+        "th": {"use": "อาร์ไคฟ์", "wordings": [
+          {"text": "อาร์ไคฟ์", "pages": 708, "listed": true},
+          {"text": "Archive", "match": "archiv", "pages": 202},
+          {"text": "อาไคฟ์", "pages": 0}
+        ]},
+        "id": {"use": "mengarsipkan", "wordings": [
+          {"text": "menaruh ke Archive", "match": "(?:taruh|menaruh|letakkan|tempatkan|masukkan)[^.]{0,140}?(?:archive|arsip)", "pages": 9},
+          {"text": "mengarsipkan", "match": "arsipkan", "pages": 797, "listed": true},
+          {"text": "meng-Archive", "match": "archive", "pages": 107, "weak": true},
+          {"text": "arsip", "pages": 3, "weak": true}
+        ]},
+        "es": {"use": "archivar", "wordings": [
+          {"text": "archivar", "match": "archiv[aáeéoóu]", "pages": 920, "listed": true},
+          {"text": "enviar al Archivo", "match": "al archive", "pages": 0},
+          {"text": "Archive", "match": "archive", "pages": 0},
+          {"text": "descartar", "match": "descart", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "cheer",
+      "source": "エール",
+      "match": "エール(?!デッキ)",
+      "inside": ["cheer_deck"],
+      "locales": {
+        "tc": {"use": "應援", "wordings": [
+          {"text": "應援", "pages": 704, "listed": true},
+          {"text": "Cheer", "pages": 226},
+          {"text": "能量", "pages": 124},
+          {"text": "Yell", "pages": 0},
+          {"text": "エール", "pages": 38},
+          {"text": "加油", "pages": 4},
+          {"text": "聲援", "pages": 0}
+        ]},
+        "en": {"use": "Cheer", "wordings": [
+          {"text": "Cheer", "pages": 1026, "listed": true},
+          {"text": "Yell", "pages": 72}
+        ]},
+        "ko": {"use": "에일", "wordings": [
+          {"text": "에일", "pages": 631, "listed": true},
+          {"text": "옐", "pages": 0},
+          {"text": "엘르", "pages": 47},
+          {"text": "엘", "pages": 137},
+          {"text": "에르", "pages": 19},
+          {"text": "Cheer", "pages": 8},
+          {"text": "Yell", "pages": 0},
+          {"text": "응원", "pages": 220}
+        ]},
+        "th": {"use": "เยล", "wordings": [
+          {"text": "เยล", "pages": 683, "listed": true},
+          {"text": "เอิล", "pages": 95},
+          {"text": "เอเนอร์", "pages": 34},
+          {"text": "เอล", "pages": 0},
+          {"text": "พลังงาน", "pages": 44},
+          {"text": "เอเนอจี", "pages": 0},
+          {"text": "Cheer", "pages": 140},
+          {"text": "Yell", "pages": 5},
+          {"text": "เชียร์", "pages": 65},
+          {"text": "エール", "pages": 0}
+        ]},
+        "id": {"use": "Cheer", "wordings": [
+          {"text": "Cheer", "pages": 781, "listed": true},
+          {"text": "Yell", "pages": 65},
+          {"text": "El / Eru / Elmu / Ekoru", "match": "\\b(?:el|eru|elmu|ekoru|eel|ale|ell)\\b", "pages": 154},
+          {"text": "energi", "pages": 8},
+          {"text": "エール", "pages": 43}
+        ]},
+        "es": {"use": "Cheer", "wordings": [
+          {"text": "Cheer", "pages": 893, "listed": true},
+          {"text": "Yell", "pages": 12},
+          {"text": "ánimo", "pages": 30, "weak": true},
+          {"text": "energía", "pages": 35, "weak": true},
+          {"text": "apoyo", "pages": 56, "weak": true},
+          {"text": "Ailes / Ale", "match": "\\bail?es\\b|\\bales?\\b", "pages": 4}
+        ]}
+      }
+    },
+    {
+      "id": "cheer_deck",
+      "source": "エールデッキ",
+      "match": "エールデッキ",
+      "locales": {
+        "tc": {"use": "應援牌庫", "wordings": [
+          {"text": "應援牌庫", "pages": 258, "listed": true},
+          {"text": "應援牌組", "pages": 38},
+          {"text": "應援牌堆", "pages": 13},
+          {"text": "Cheer牌庫", "match": "cheers?\\s?牌庫", "pages": 54},
+          {"text": "Cheer牌組", "match": "cheers?\\s?牌組", "pages": 2},
+          {"text": "Cheer Deck", "match": "cheer deck", "pages": 5},
+          {"text": "能量牌庫", "pages": 64},
+          {"text": "能量牌組", "pages": 0},
+          {"text": "加油牌庫", "pages": 4}
+        ]},
+        "en": {"use": "Cheer Deck", "wordings": [
+          {"text": "Cheer Deck", "pages": 424, "listed": true},
+          {"text": "Yell Deck", "pages": 15}
+        ]},
+        "ko": {"use": "에일 덱", "wordings": [
+          {"text": "에일 덱", "match": "에일\\s?덱", "pages": 268, "listed": true},
+          {"text": "옐 덱", "match": "옐\\s?덱", "pages": 0},
+          {"text": "엘 덱", "match": "엘\\s?덱", "pages": 95},
+          {"text": "엘르 덱", "match": "엘르\\s?덱", "pages": 9},
+          {"text": "에르 덱", "match": "에르\\s?덱", "pages": 12},
+          {"text": "Cheer 덱", "match": "cheer\\s?(?:덱|deck)", "pages": 2},
+          {"text": "응원 덱", "match": "응원\\s?덱", "pages": 57}
+        ]},
+        "th": {"use": "เยลเด็ค", "wordings": [
+          {"text": "เยลเด็ค", "match": "เยล\\s?เด็[คก]", "pages": 163, "listed": true},
+          {"text": "เด็คเยล", "match": "เด็[คก]\\s?เยล", "pages": 146},
+          {"text": "Cheer Deck", "match": "cheer\\s?(?:deck|เด็[คก])|เด็[คก]\\s?cheer", "pages": 23},
+          {"text": "Yell Deck", "match": "yell\\s?(?:deck|เด็[คก])|เด็[คก]\\s?yell", "pages": 0},
+          {"text": "เด็คเชียร์", "match": "เด็[คก]\\s?เชียร์|เชียร์\\s?เด็[คก]", "pages": 16},
+          {"text": "เด็คพลังงาน", "match": "เด็[คก]\\s?พลังงาน", "pages": 28},
+          {"text": "เอิลเด็ค", "match": "เอิล\\s?เด็[คก]|เด็[คก]\\s?เอิล", "pages": 38},
+          {"text": "เอเนอร์เด็ค", "match": "เอเนอร์\\s?เด็[คก]|เด็[คก]\\s?เอเนอร์", "pages": 17}
+        ]},
+        "id": {"use": "Cheer Deck", "wordings": [
+          {"text": "Cheer Deck", "match": "cheer[ -]?dec?k", "pages": 249, "listed": true},
+          {"text": "Deck Cheer", "match": "dec?k cheer", "pages": 76},
+          {"text": "Yell Deck", "match": "yell[ -]?dec?k", "pages": 2},
+          {"text": "Deck Yell", "match": "dec?k yell", "pages": 12},
+          {"text": "Deck El / Eru / Elmu", "match": "dec?k (?:el|eru|elmu|ekoru|ale|ell)\\b|\\b(?:el|eru|elmu|ekoru|ale|ell)[ -]?dec?k", "pages": 67},
+          {"text": "Deck Energi", "match": "dec?k energi", "pages": 0}
+        ]},
+        "es": {"use": "mazo de Cheer", "wordings": [
+          {"text": "mazo de Cheer", "match": "mazo de (?:tu )?cheers?", "pages": 320, "listed": true},
+          {"text": "Cheer Deck", "match": "cheer[ -]?deck", "pages": 46},
+          {"text": "mazo Cheer", "pages": 27},
+          {"text": "mazo Yell", "match": "mazo (?:de )?yell", "pages": 0},
+          {"text": "mazo de Ailes", "match": "mazo de ail?es", "pages": 4},
+          {"text": "mazo de ánimo", "match": "mazo de ánimos?", "pages": 20},
+          {"text": "mazo de apoyo", "pages": 3},
+          {"text": "mazo de energía", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "deck",
+      "source": "デッキ",
+      "match": "(?<!エール)デッキ",
+      "inside": ["cheer_deck"],
+      "locales": {
+        "tc": {"use": "牌庫", "wordings": [
+          {"text": "牌庫", "pages": 1268, "listed": true},
+          {"text": "牌組", "pages": 419},
+          {"text": "牌堆", "pages": 84},
+          {"text": "卡組", "pages": 0},
+          {"text": "Deck", "pages": 0}
+        ]},
+        "en": {"use": "deck", "wordings": [
+          {"text": "deck", "pages": 1777, "listed": true}
+        ]},
+        "ko": {"use": "덱", "wordings": [
+          {"text": "덱", "pages": 2006, "listed": true}
+        ]},
+        "th": {"use": "เด็ค", "wordings": [
+          {"text": "เด็ค", "pages": 1966, "listed": true},
+          {"text": "เด็ค (เด็ก)", "match": "เด็ก", "pages": 0},
+          {"text": "Deck", "pages": 3},
+          {"text": "สำรับ", "pages": 9},
+          {"text": "กองการ์ด", "pages": 0}
+        ]},
+        "id": {"use": "Deck", "wordings": [
+          {"text": "Deck", "pages": 1049, "listed": true},
+          {"text": "Dek", "match": "\\bdek", "pages": 934}
+        ]},
+        "es": {"use": "mazo", "wordings": [
+          {"text": "mazo", "pages": 1870, "listed": true},
+          {"text": "Deck", "pages": 60}
+        ]}
+      }
+    },
+    {
+      "id": "hand",
+      "source": "手札",
+      "match": "手札",
+      "locales": {
+        "tc": {"use": "手牌", "wordings": [
+          {"text": "手牌", "pages": 1470, "listed": true},
+          {"text": "手札", "pages": 0}
+        ]},
+        "en": {"use": "hand", "wordings": [
+          {"text": "hand", "pages": 1475, "listed": true}
+        ]},
+        "ko": {"use": "패", "wordings": [
+          {"text": "손패", "pages": 303},
+          {"text": "패", "pages": 1175, "listed": true}
+        ]},
+        "th": {"use": "มือ", "wordings": [
+          {"text": "มือ", "pages": 1475, "listed": true}
+        ]},
+        "id": {"use": "tangan", "wordings": [
+          {"text": "tangan", "pages": 1401, "listed": true},
+          {"text": "hand", "match": "\\bhand\\b", "pages": 29},
+          {"text": "left in Japanese", "match": "手札", "pages": 52}
+        ]},
+        "es": {"use": "mano", "wordings": [
+          {"text": "mano", "pages": 1475, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "holo_power",
+      "source": "ホロパワー",
+      "match": "ホロパワー",
+      "locales": {
+        "tc": {"use": "Holopower", "wordings": [
+          {"text": "Holopower", "pages": 217, "listed": true},
+          {"text": "Holo Power", "match": "holo\\s+power", "pages": 55},
+          {"text": "Holo能量", "match": "holo\\s?能量", "pages": 25},
+          {"text": "ホロパワー", "pages": 16},
+          {"text": "能量", "pages": 5, "weak": true}
+        ]},
+        "en": {"use": "Holopower", "wordings": [
+          {"text": "Holo Power", "match": "holo[ -]power", "pages": 122},
+          {"text": "Holopower", "pages": 196, "listed": true}
+        ]},
+        "ko": {"use": "홀로파워", "wordings": [
+          {"text": "홀로파워", "pages": 310, "listed": true},
+          {"text": "홀로 파워", "match": "홀로\\s파워", "pages": 8},
+          {"text": "Holo Power", "match": "holo\\s?power", "pages": 0}
+        ]},
+        "th": {"use": "โฮโลพาวเวอร์", "wordings": [
+          {"text": "โฮโลพาวเวอร์", "match": "โฮโล\\s?พาวเวอร์", "pages": 276, "listed": true},
+          {"text": "Holo Power", "match": "holo\\s?power", "pages": 28},
+          {"text": "พลังโฮโล", "pages": 9}
+        ]},
+        "id": {"use": "Holo Power", "wordings": [
+          {"text": "Holo Power", "match": "holo[ -]power", "pages": 266, "listed": true},
+          {"text": "Holopower", "pages": 50},
+          {"text": "Kekuatan Holo", "pages": 0}
+        ]},
+        "es": {"use": "Holo Power", "wordings": [
+          {"text": "Holo Power", "match": "holo[ -]power", "pages": 205, "listed": true},
+          {"text": "Holopower", "pages": 103},
+          {"text": "Holopoder", "pages": 5}
+        ]}
+      }
+    },
+    {
+      "id": "stage",
+      "source": "ステージ",
+      "match": "(?<!推し)ステージ",
+      "locales": {
+        "tc": {"use": "舞台", "wordings": [
+          {"text": "舞台", "pages": 1122, "listed": true},
+          {"text": "Stage", "pages": 0}
+        ]},
+        "en": {"use": "Stage", "wordings": [
+          {"text": "Stage", "pages": 1145, "listed": true}
+        ]},
+        "ko": {"use": "스테이지", "wordings": [
+          {"text": "스테이지", "pages": 1151, "listed": true}
+        ]},
+        "th": {"use": "สเตจ", "wordings": [
+          {"text": "สเตจ", "pages": 990, "listed": true},
+          {"text": "เวที", "pages": 2},
+          {"text": "Stage", "pages": 157}
+        ]},
+        "id": {"use": "Stage", "wordings": [
+          {"text": "Stage", "pages": 1037, "listed": true},
+          {"text": "panggung", "pages": 88}
+        ]},
+        "es": {"use": "escenario", "wordings": [
+          {"text": "escenario", "pages": 948, "listed": true},
+          {"text": "Stage", "pages": 199, "weak": true}
+        ]}
+      }
+    },
+    {
+      "id": "center",
+      "source": "センター",
+      "match": "センター",
+      "locales": {
+        "tc": {"use": "中心", "wordings": [
+          {"text": "中心", "pages": 718, "listed": true},
+          {"text": "中央", "pages": 158},
+          {"text": "Center", "pages": 234},
+          {"text": "中衛", "pages": 42},
+          {"text": "中間", "pages": 59},
+          {"text": "中場", "pages": 6},
+          {"text": "中位", "pages": 35}
+        ]},
+        "en": {"use": "Center", "wordings": [
+          {"text": "Center", "match": "cent(?:er|re)", "pages": 1262, "listed": true}
+        ]},
+        "ko": {"use": "센터", "wordings": [
+          {"text": "센터", "pages": 1262, "listed": true},
+          {"text": "Center", "pages": 0}
+        ]},
+        "th": {"use": "เซ็นเตอร์", "wordings": [
+          {"text": "เซ็นเตอร์", "pages": 1153, "listed": true},
+          {"text": "เซนเตอร์", "pages": 0},
+          {"text": "Center", "pages": 51},
+          {"text": "ตรงกลาง", "pages": 6},
+          {"text": "กลาง", "pages": 52, "weak": true}
+        ]},
+        "id": {"use": "Center", "wordings": [
+          {"text": "Center", "pages": 1087, "listed": true},
+          {"text": "tengah", "pages": 71},
+          {"text": "pusat", "pages": 64}
+        ]},
+        "es": {"use": "central", "wordings": [
+          {"text": "central", "pages": 870, "listed": true},
+          {"text": "Center", "pages": 76},
+          {"text": "centro", "pages": 327}
+        ]}
+      }
+    },
+    {
+      "id": "collab",
+      "source": "コラボ",
+      "match": "コラボ(?!エフェクト|パソコン)",
+      "inside": ["collab_effect"],
+      "locales": {
+        "tc": {"use": "合作", "wordings": [
+          {"text": "合作", "pages": 672, "listed": true},
+          {"text": "Collab", "pages": 164},
+          {"text": "聯動", "pages": 23},
+          {"text": "協作", "pages": 4}
+        ]},
+        "en": {"use": "Collab", "wordings": [
+          {"text": "Collaboration", "pages": 95},
+          {"text": "Collab", "pages": 790, "listed": true}
+        ]},
+        "ko": {"use": "콜라보", "wordings": [
+          {"text": "콜라보", "pages": 858, "listed": true},
+          {"text": "컬래버", "pages": 0},
+          {"text": "Collab", "pages": 0}
+        ]},
+        "th": {"use": "คอลแลบ", "wordings": [
+          {"text": "คอลแลบ", "pages": 559, "listed": true},
+          {"text": "คอลแล็บ", "pages": 0},
+          {"text": "คอลลาบ", "pages": 82},
+          {"text": "โคแลบ", "pages": 62},
+          {"text": "โคลแลบ", "pages": 0},
+          {"text": "โคลาโบ", "pages": 83},
+          {"text": "คอลแลป", "pages": 0},
+          {"text": "Collab", "pages": 68},
+          {"text": "คอลาโบ", "pages": 0}
+        ]},
+        "id": {"use": "Collab", "wordings": [
+          {"text": "Collab", "pages": 479, "listed": true},
+          {"text": "Kolaborasi", "pages": 282},
+          {"text": "Kolab", "pages": 89}
+        ]},
+        "es": {"use": "colaboración", "wordings": [
+          {"text": "colaboración", "match": "colaborac", "pages": 711, "listed": true},
+          {"text": "colaborativo / colaborador", "match": "colaborati|colaborador", "pages": 58},
+          {"text": "Collab", "pages": 85}
+        ]}
+      }
+    },
+    {
+      "id": "back",
+      "source": "バック",
+      "match": "バック(?=ホロメン|ポジション|の|に|から|[、。])",
+      "locales": {
+        "tc": {"use": "後排", "wordings": [
+          {"text": "後台", "pages": 158},
+          {"text": "後備", "pages": 85},
+          {"text": "Back", "pages": 74},
+          {"text": "後排", "pages": 179, "listed": true},
+          {"text": "後衛", "pages": 35},
+          {"text": "後方", "pages": 10},
+          {"text": "後場", "pages": 57},
+          {"text": "後位", "pages": 5}
+        ]},
+        "en": {"use": "Back", "wordings": [
+          {"text": "Back", "pages": 603, "listed": true}
+        ]},
+        "ko": {"use": "백", "wordings": [
+          {"text": "백", "pages": 607, "listed": true},
+          {"text": "Back", "pages": 0}
+        ]},
+        "th": {"use": "แบ็ก", "wordings": [
+          {"text": "แบ็ค", "pages": 49},
+          {"text": "แบ็ก", "pages": 530, "listed": true},
+          {"text": "แบค", "pages": 0},
+          {"text": "แบก", "pages": 0},
+          {"text": "Back", "pages": 17},
+          {"text": "ด้านหลัง", "pages": 11},
+          {"text": "แถวหลัง", "pages": 0}
+        ]},
+        "id": {"use": "Back", "wordings": [
+          {"text": "Back", "pages": 494, "listed": true},
+          {"text": "belakang", "pages": 107}
+        ]},
+        "es": {"use": "retaguardia", "wordings": [
+          {"text": "retaguardia", "pages": 176, "listed": true},
+          {"text": "Back", "pages": 94},
+          {"text": "trasera", "match": "traser", "pages": 91},
+          {"text": "de atrás", "match": "atrás", "pages": 99},
+          {"text": "reserva", "pages": 28},
+          {"text": "respaldo", "pages": 92},
+          {"text": "posterior", "pages": 9},
+          {"text": "banca", "match": "\\bbanca\\b", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "holomem",
+      "source": "ホロメン",
+      "match": "(?<!推し)ホロメン",
+      "inside": ["oshi_holomem"],
+      "locales": {
+        "tc": {"use": "Holomen", "wordings": [
+          {"text": "Holomen", "pages": 3492, "listed": true},
+          {"text": "Holo成員", "match": "holo\\s?成員", "pages": 1344},
+          {"text": "Holomem", "pages": 34},
+          {"text": "成員", "pages": 33},
+          {"text": "ホロメン", "pages": 104}
+        ]},
+        "en": {"use": "holomem", "wordings": [
+          {"text": "holomem", "pages": 4423, "listed": true},
+          {"text": "holomen", "pages": 564},
+          {"text": "member", "pages": 10}
+        ]},
+        "ko": {"use": "홀로멘", "wordings": [
+          {"text": "홀로멘", "pages": 3104, "listed": true},
+          {"text": "홀로멤", "pages": 1847},
+          {"text": "홀로맨", "pages": 47},
+          {"text": "Holomem", "pages": 0}
+        ]},
+        "th": {"use": "โฮโลเมน", "wordings": [
+          {"text": "โฮโลเมน", "pages": 3238, "listed": true},
+          {"text": "โฮโลเมม", "pages": 1030},
+          {"text": "โฮโลเม็ม", "pages": 475},
+          {"text": "โฮโลเม็ง", "pages": 188},
+          {"text": "โฮโลเม็น", "pages": 0},
+          {"text": "Holomem", "pages": 13},
+          {"text": "Holomen", "pages": 57}
+        ]},
+        "id": {"use": "Holomen", "wordings": [
+          {"text": "Holomen", "pages": 4234, "listed": true},
+          {"text": "Holomem", "pages": 557},
+          {"text": "Holo Member", "match": "holo[ -]?member", "pages": 51},
+          {"text": "anggota", "pages": 6},
+          {"text": "left in Japanese", "match": "ホロメン", "pages": 147}
+        ]},
+        "es": {"use": "holomen", "wordings": [
+          {"text": "holomen", "pages": 4223, "listed": true},
+          {"text": "holomem", "pages": 713},
+          {"text": "HoloMember / HoloMiembro", "match": "holo[ -]?mi?embe?ro?", "pages": 4},
+          {"text": "miembro", "pages": 0, "weak": true}
+        ]}
+      }
+    },
+    {
+      "id": "oshi_holomem",
+      "source": "推しホロメン",
+      "match": "推しホロメン",
+      "locales": {
+        "tc": {"use": "推Holomen", "wordings": [
+          {"text": "推Holomen", "match": "推\\s?holomen", "pages": 232, "listed": true},
+          {"text": "推しHolomen", "match": "推し\\s?holomen", "pages": 151},
+          {"text": "推Holomem", "match": "推し?\\s?holomem", "pages": 5},
+          {"text": "推Holo成員", "match": "推し?\\s?holo\\s?成員", "pages": 72},
+          {"text": "主推成員", "pages": 0},
+          {"text": "Oshi", "pages": 0},
+          {"text": "推", "pages": 73, "weak": true}
+        ]},
+        "en": {"use": "oshi holomem", "wordings": [
+          {"text": "oshi holomem", "pages": 475, "listed": true},
+          {"text": "oshi", "pages": 63, "weak": true}
+        ]},
+        "ko": {"use": "오시 홀로멘", "wordings": [
+          {"text": "오시 홀로멘", "match": "오시\\s?홀로멘", "pages": 346, "listed": true},
+          {"text": "오시 홀로멤", "match": "오시\\s?홀로멤", "pages": 173},
+          {"text": "최애 홀로멤", "match": "최애\\s?홀로멤", "pages": 0},
+          {"text": "오시", "pages": 10, "weak": true},
+          {"text": "최애", "pages": 0, "weak": true}
+        ]},
+        "th": {"use": "โอชิโฮโลเมน", "wordings": [
+          {"text": "โอชิโฮโลเมน", "match": "โอชิ\\s?โฮโลเมน", "pages": 375, "listed": true},
+          {"text": "โอชิโฮโลเมม", "match": "โอชิ\\s?โฮโลเมม", "pages": 63},
+          {"text": "โอชิโฮโลเม็ม", "match": "โอชิ\\s?โฮโลเม็ม", "pages": 38},
+          {"text": "โอชิโฮโลเม็ง", "match": "โอชิ\\s?โฮโลเม็ง", "pages": 62},
+          {"text": "โฮโลเมนโอชิ", "match": "โฮโลเม\\S{1,2}\\s?(?:ที่เป็น)?โอชิ", "pages": 0},
+          {"text": "โอชิ", "pages": 0, "weak": true},
+          {"text": "Oshi", "pages": 0, "weak": true}
+        ]},
+        "id": {"use": "Oshi Holomen", "wordings": [
+          {"text": "Oshi Holomen", "match": "oshi[ -]?holomen", "pages": 353, "listed": true},
+          {"text": "Oshi Holomem", "match": "oshi[ -]?holomem", "pages": 103},
+          {"text": "Holomen Oshi", "match": "holomen (?:yang )?oshi", "pages": 6},
+          {"text": "Oshi", "pages": 33, "weak": true}
+        ]},
+        "es": {"use": "oshi holomen", "wordings": [
+          {"text": "oshi holomen", "pages": 221, "listed": true},
+          {"text": "oshi holomem", "pages": 51},
+          {"text": "holomen oshi", "match": "holomem? (?:de )?(?:tu )?oshi|holomen (?:de )?(?:tu )?oshi", "pages": 54},
+          {"text": "holomen favorito", "match": "favorit", "pages": 88},
+          {"text": "oshi", "pages": 124, "weak": true}
+        ]}
+      }
+    },
+    {
+      "id": "oshi_skill",
+      "source": "推しスキル",
+      "match": "推しスキル",
+      "locales": {
+        "tc": {"use": "推し技能", "wordings": [
+          {"text": "主推技能", "pages": 0},
+          {"text": "推し技能", "match": "推し\\s?技能", "pages": 535, "listed": true},
+          {"text": "推技能", "match": "推\\s?技能", "pages": 194},
+          {"text": "Oshi Skill", "match": "oshi\\s?(?:skill|技能)", "pages": 0},
+          {"text": "推技", "match": "推し?技", "pages": 2}
+        ]},
+        "en": {"use": "Oshi Skill", "wordings": [
+          {"text": "Oshi Skill", "pages": 779, "listed": true}
+        ]},
+        "ko": {"use": "오시 스킬", "wordings": [
+          {"text": "오시 스킬", "match": "오시\\s?스킬", "pages": 799, "listed": true},
+          {"text": "최애 스킬", "match": "최애\\s?스킬", "pages": 0}
+        ]},
+        "th": {"use": "สกิลโอชิ", "wordings": [
+          {"text": "โอชิสกิล", "match": "โอชิ\\s?สกิล", "pages": 243},
+          {"text": "สกิลโอชิ", "match": "สกิล\\s?(?:sp\\s?)?โอชิ", "pages": 510, "listed": true},
+          {"text": "Oshi Skill", "match": "oshi\\s?(?:skill|สกิล)|สกิล\\s?oshi", "pages": 43}
+        ]},
+        "id": {"use": "Oshi Skill", "wordings": [
+          {"text": "Oshi Skill", "match": "oshi[ -]?skill", "pages": 405, "listed": true},
+          {"text": "Skill Oshi", "match": "skill (?:sp )?oshi", "pages": 205},
+          {"text": "left in Japanese / Chinese", "match": "推し?(?:スキル|技能)", "pages": 126},
+          {"text": "Keahlian / Kemampuan Oshi", "match": "(?:keahlian|kemampuan) (?:sp )?oshi", "pages": 7, "weak": true}
+        ]},
+        "es": {"use": "Habilidad de Oshi", "wordings": [
+          {"text": "Habilidad de Oshi", "match": "habilidad(?:es)? (?:sp )?del? (?:sp )?(?:oshi|推し)", "pages": 290, "listed": true},
+          {"text": "Habilidad Oshi", "match": "habilidad(?:es)? (?:sp )?(?:oshi|推し)", "pages": 263},
+          {"text": "Oshi Skill", "match": "oshi ?skill", "pages": 94},
+          {"text": "habilidad", "pages": 149, "weak": true}
+        ]}
+      }
+    },
+    {
+      "id": "arts",
+      "source": "アーツ",
+      "match": "アーツ",
+      "locales": {
+        "tc": {"use": "藝術", "wordings": [
+          {"text": "藝術技", "pages": 203},
+          {"text": "藝術", "pages": 1285, "listed": true},
+          {"text": "藝能", "pages": 176},
+          {"text": "Arts", "pages": 467},
+          {"text": "Art", "match": "art", "pages": 85},
+          {"text": "技藝", "pages": 0},
+          {"text": "アーツ", "pages": 50},
+          {"text": "招式", "pages": 14},
+          {"text": "技能", "pages": 61, "weak": true}
+        ]},
+        "en": {"use": "Arts (one: Art)", "wordings": [
+          {"text": "Arts / Art", "match": "\\barts?\\b", "pages": 2339, "listed": true}
+        ]},
+        "ko": {"use": "아츠", "wordings": [
+          {"text": "아츠", "pages": 2339, "listed": true},
+          {"text": "Arts", "pages": 0},
+          {"text": "아트", "pages": 0}
+        ]},
+        "th": {"use": "อาร์ต", "wordings": [
+          {"text": "อาร์ตส์", "pages": 18},
+          {"text": "อาร์ต", "pages": 1513, "listed": true},
+          {"text": "อาร์ท", "pages": 0},
+          {"text": "Arts", "pages": 184},
+          {"text": "ศิลปะ", "pages": 513},
+          {"text": "ศิลป์", "pages": 72},
+          {"text": "อาตส์", "pages": 39}
+        ]},
+        "id": {"use": "Arts", "wordings": [
+          {"text": "Arts", "pages": 2209, "listed": true},
+          {"text": "Art", "match": "\\bart\\b", "pages": 25},
+          {"text": "seni", "match": "\\bseni\\b", "pages": 6},
+          {"text": "left in Japanese", "match": "アーツ", "pages": 105}
+        ]},
+        "es": {"use": "Arte (plural: Artes)", "wordings": [
+          {"text": "Arte / Artes", "match": "\\bartes?\\b", "pages": 1382, "listed": true},
+          {"text": "Art / Arts", "match": "\\barts?\\b", "pages": 953}
+        ]}
+      }
+    },
+    {
+      "id": "special_damage",
+      "source": "特殊ダメージ",
+      "match": "特殊ダメージ",
+      "locales": {
+        "tc": {"use": "特殊傷害", "wordings": [
+          {"text": "特殊傷害", "pages": 678, "listed": true}
+        ]},
+        "en": {"use": "special damage", "wordings": [
+          {"text": "special damage", "pages": 678, "listed": true}
+        ]},
+        "ko": {"use": "특수 대미지", "wordings": [
+          {"text": "특수 대미지", "match": "특수\\s?대미지", "pages": 541, "listed": true},
+          {"text": "특수 데미지", "match": "특수\\s?데미지", "pages": 131},
+          {"text": "특수 피해", "match": "특수\\s?피해", "pages": 6}
+        ]},
+        "th": {"use": "ความเสียหายพิเศษ", "wordings": [
+          {"text": "ความเสียหายพิเศษ", "pages": 463, "listed": true},
+          {"text": "ดาเมจพิเศษ", "pages": 120},
+          {"text": "Special Damage", "match": "special\\s?damage", "pages": 4},
+          {"text": "สเปเชียลดาเมจ", "match": "สเปเชียล\\s?ดาเมจ", "pages": 0},
+          {"text": "แดเมจพิเศษ", "pages": 91}
+        ]},
+        "id": {"use": "damage spesial", "wordings": [
+          {"text": "special damage", "pages": 209},
+          {"text": "damage spesial", "match": "damage\\s?(?:\\d+ )?spesial|spesial damage", "pages": 323, "listed": true},
+          {"text": "damage khusus", "pages": 114},
+          {"text": "kerusakan spesial", "match": "kerusakan (?:spesial|khusus)", "pages": 9},
+          {"text": "left in Japanese", "match": "特殊ダメージ|特殊傷害", "pages": 29}
+        ]},
+        "es": {"use": "daño especial", "wordings": [
+          {"text": "daño especial", "match": "daño especial|especial de daño|daños? especiales", "pages": 678, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "life",
+      "source": "ライフ",
+      "match": "ライフ",
+      "locales": {
+        "tc": {"use": "生命值", "wordings": [
+          {"text": "生命值", "pages": 373, "listed": true},
+          {"text": "生命", "pages": 113},
+          {"text": "Life", "pages": 22}
+        ]},
+        "en": {"use": "Life", "wordings": [
+          {"text": "Life", "pages": 494, "listed": true}
+        ]},
+        "ko": {"use": "라이프", "wordings": [
+          {"text": "라이프", "pages": 494, "listed": true},
+          {"text": "생명", "pages": 0}
+        ]},
+        "th": {"use": "ไลฟ์", "wordings": [
+          {"text": "ไลฟ์", "pages": 273, "listed": true},
+          {"text": "Life", "pages": 60},
+          {"text": "พลังชีวิต", "pages": 0},
+          {"text": "ชีวิต", "pages": 161, "weak": true}
+        ]},
+        "id": {"use": "Life", "wordings": [
+          {"text": "Life", "pages": 468, "listed": true},
+          {"text": "nyawa", "pages": 14}
+        ]},
+        "es": {"use": "Vida", "wordings": [
+          {"text": "Vida", "pages": 433, "listed": true},
+          {"text": "Life", "pages": 61}
+        ]}
+      }
+    },
+    {
+      "id": "down",
+      "source": "ダウン",
+      "match": "ダウン",
+      "locales": {
+        "tc": {"use": "倒下", "wordings": [
+          {"text": "倒下", "pages": 702, "listed": true},
+          {"text": "擊倒", "pages": 175},
+          {"text": "Down", "pages": 26},
+          {"text": "擊破", "pages": 0},
+          {"text": "倒地", "pages": 0}
+        ]},
+        "en": {"use": "Downed", "wordings": [
+          {"text": "Downed", "match": "\\bdown(?:ed|s|ing)?\\b", "pages": 786, "listed": true},
+          {"text": "Knocked Out", "match": "knock(?:ed|s|ing)?[ -](?:out|down)", "pages": 116},
+          {"text": "defeated", "match": "defeat", "pages": 0}
+        ]},
+        "ko": {"use": "다운", "wordings": [
+          {"text": "다운", "pages": 906, "listed": true}
+        ]},
+        "th": {"use": "ดาวน์", "wordings": [
+          {"text": "ดาวน์", "pages": 748, "listed": true},
+          {"text": "Down", "pages": 100},
+          {"text": "ล้ม", "pages": 66},
+          {"text": "น็อก", "match": "น็อ[กค]|knock", "pages": 0}
+        ]},
+        "id": {"use": "Down", "wordings": [
+          {"text": "Down", "match": "\\bdown\\b|-down|didown", "pages": 703, "listed": true},
+          {"text": "Knock Out", "match": "knock", "pages": 129},
+          {"text": "KO", "match": "\\bk\\.?o\\b", "pages": 0},
+          {"text": "tumbang", "pages": 42},
+          {"text": "dikalahkan", "match": "kalah", "pages": 8},
+          {"text": "jatuh", "pages": 40}
+        ]},
+        "es": {"use": "derribado", "wordings": [
+          {"text": "derribado", "match": "derrib", "pages": 330, "listed": true},
+          {"text": "Down", "match": "\\bdown", "pages": 156},
+          {"text": "fuera de combate", "match": "fuera|noque|\\bk\\.?o\\b", "pages": 192},
+          {"text": "derrotado", "match": "derrot", "pages": 56},
+          {"text": "caiga", "match": "\\bcae|\\bcaiga|caíd", "pages": 40, "weak": true},
+          {"text": "debilitado", "match": "debilit", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "heal",
+      "source": "回復",
+      "match": "回復",
+      "locales": {
+        "tc": {"use": "回復", "wordings": [
+          {"text": "回復", "pages": 131, "listed": true},
+          {"text": "恢復", "pages": 2},
+          {"text": "治療", "pages": 0}
+        ]},
+        "en": {"use": "heal", "wordings": [
+          {"text": "heal", "pages": 106, "listed": true},
+          {"text": "restore", "match": "restor", "pages": 12},
+          {"text": "recover", "pages": 16}
+        ]},
+        "ko": {"use": "회복", "wordings": [
+          {"text": "회복", "pages": 133, "listed": true}
+        ]},
+        "th": {"use": "ฟื้นฟู", "wordings": [
+          {"text": "ฟื้นฟู", "pages": 125, "listed": true},
+          {"text": "ฟื้น", "pages": 10},
+          {"text": "รักษา", "pages": 0},
+          {"text": "ฮีล", "pages": 0}
+        ]},
+        "id": {"use": "pulihkan", "wordings": [
+          {"text": "pulihkan", "match": "pulih", "pages": 116, "listed": true},
+          {"text": "sembuhkan", "match": "sembuh", "pages": 0},
+          {"text": "heal", "pages": 0}
+        ]},
+        "es": {"use": "curar", "wordings": [
+          {"text": "curar", "match": "\\bcur[aáe]", "pages": 99, "listed": true},
+          {"text": "recuperar", "match": "recuper", "pages": 35},
+          {"text": "restaurar", "match": "restaur", "pages": 2}
+        ]}
+      }
+    },
+    {
+      "id": "baton_touch",
+      "source": "バトンタッチ",
+      "match": "バトンタッチ",
+      "locales": {
+        "tc": {"use": "Baton Touch", "wordings": [
+          {"text": "換位", "pages": 34},
+          {"text": "Baton Touch", "match": "baton\\s?touch", "pages": 87, "listed": true},
+          {"text": "交棒", "pages": 3},
+          {"text": "接力", "pages": 41},
+          {"text": "接棒", "pages": 16},
+          {"text": "交接", "pages": 0},
+          {"text": "換手", "pages": 0},
+          {"text": "交替", "pages": 4}
+        ]},
+        "en": {"use": "Baton Touch", "wordings": [
+          {"text": "Baton Touch", "match": "baton[ -]?touch", "pages": 192, "listed": true},
+          {"text": "Baton Pass", "match": "baton[ -]?pass", "pages": 4}
+        ]},
+        "ko": {"use": "Baton Touch", "wordings": [
+          {"text": "배턴 터치", "match": "배턴\\s?터치", "pages": 48},
+          {"text": "바톤 터치", "match": "바톤\\s?터치", "pages": 52},
+          {"text": "바통 터치", "match": "바통\\s?터치", "pages": 26},
+          {"text": "Baton Touch", "match": "baton\\s?touch", "pages": 73, "listed": true}
+        ]},
+        "th": {"use": "Baton Touch", "wordings": [
+          {"text": "บาตองทัช", "match": "บาตอง\\s?ทัช", "pages": 0},
+          {"text": "บาตอนทัช", "match": "บาตอน\\s?ทัช", "pages": 0},
+          {"text": "แบตันทัช", "match": "แบ[ตท][ัอ]น\\s?ทัช", "pages": 36},
+          {"text": "บาตันทัช", "match": "บาตัน\\s?ทัช", "pages": 37},
+          {"text": "Baton Touch", "match": "baton\\s?touch", "pages": 108, "listed": true},
+          {"text": "mixed Thai and Japanese", "match": "ンタッチ", "pages": 8},
+          {"text": "สลับ (swap)", "match": "สลับ", "pages": 20, "weak": true},
+          {"text": "other …ทัช", "match": "ทัช", "pages": 2, "weak": true}
+        ]},
+        "id": {"use": "Baton Touch", "wordings": [
+          {"text": "Baton Touch", "match": "baton[ -]?touch", "pages": 191, "listed": true},
+          {"text": "Baton Pass", "match": "baton pass", "pages": 0}
+        ]},
+        "es": {"use": "Baton Touch", "wordings": [
+          {"text": "Baton Touch", "match": "baton[ -]?touch", "pages": 149, "listed": true},
+          {"text": "Pase de Bastón", "match": "(?:pase|relevo|cambio|toque)", "pages": 39}
+        ]}
+      }
+    },
+    {
+      "id": "bloom",
+      "source": "Bloom",
+      "match": "Bloom|ブルーム(?!ステージ)",
+      "locales": {
+        "tc": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 544, "listed": true},
+          {"text": "綻放", "pages": 174},
+          {"text": "開花", "pages": 1}
+        ]},
+        "en": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 713, "listed": true}
+        ]},
+        "ko": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 408, "listed": true},
+          {"text": "블룸", "pages": 353}
+        ]},
+        "th": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 496, "listed": true},
+          {"text": "บลูม", "pages": 228}
+        ]},
+        "id": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 682, "listed": true},
+          {"text": "mekar", "pages": 0}
+        ]},
+        "es": {"use": "Bloom", "wordings": [
+          {"text": "Bloom", "pages": 711, "listed": true},
+          {"text": "florecer", "match": "florec", "pages": 4}
+        ]}
+      }
+    },
+    {
+      "id": "collab_effect",
+      "source": "コラボエフェクト",
+      "match": "コラボエフェクト",
+      "locales": {
+        "tc": {"use": "合作效果", "wordings": [
+          {"text": "合作效果", "pages": 233, "listed": true},
+          {"text": "聯動效果", "pages": 11},
+          {"text": "Collab Effect", "match": "collab\\s?(?:effect|效果)", "pages": 12}
+        ]},
+        "en": {"use": "Collab Effect", "wordings": [
+          {"text": "Collab Effect", "pages": 147, "listed": true},
+          {"text": "Collaboration Effect", "pages": 135}
+        ]},
+        "ko": {"use": "콜라보 이펙트", "wordings": [
+          {"text": "콜라보 이펙트", "match": "콜라보\\s?이펙트", "pages": 222, "listed": true},
+          {"text": "콜라보 효과", "match": "콜라보\\s?효과", "pages": 56}
+        ]},
+        "th": {"use": "คอลแลบเอฟเฟกต์", "wordings": [
+          {"text": "คอลแลบเอฟเฟกต์", "match": "คอล[แล]+[็]?[าบ]+\\s?เอฟเฟ[กค]ต์", "pages": 177, "listed": true},
+          {"text": "Collab Effect", "match": "collab\\s?effect", "pages": 53},
+          {"text": "เอฟเฟกต์คอลแลบ", "match": "เอฟเฟ[กค]ต์\\s?คอล", "pages": 41}
+        ]},
+        "id": {"use": "Efek Kolaborasi", "wordings": [
+          {"text": "Collab Effect", "match": "collab (?:effect|efek)", "pages": 39},
+          {"text": "Efek Kolaborasi", "pages": 178, "listed": true},
+          {"text": "Efek Collab", "pages": 4},
+          {"text": "Kolaborasi Efek", "match": "kolaborasi (?:efek|effect)", "pages": 9},
+          {"text": "left in Japanese", "match": "コラボエフェクト", "pages": 19}
+        ]},
+        "es": {"use": "efecto de colaboración", "wordings": [
+          {"text": "efecto de colaboración", "pages": 184, "listed": true},
+          {"text": "Collab Effect", "match": "collab effect|efecto collab", "pages": 46}
+        ]}
+      }
+    },
+    {
+      "id": "colorless",
+      "source": "無色",
+      "match": "無色",
+      "locales": {
+        "tc": {"use": "無色", "wordings": [
+          {"text": "無色", "pages": 192, "listed": true}
+        ]},
+        "en": {"use": "Colorless", "wordings": [
+          {"text": "Colorless", "match": "colou?rless", "pages": 192, "listed": true}
+        ]},
+        "ko": {"use": "무색", "wordings": [
+          {"text": "무색", "pages": 192, "listed": true}
+        ]},
+        "th": {"use": "ไร้สี", "wordings": [
+          {"text": "ไร้สี", "pages": 145, "listed": true},
+          {"text": "ไม่มีสี", "pages": 19},
+          {"text": "Colorless", "pages": 0}
+        ]},
+        "id": {"use": "tak berwarna", "wordings": [
+          {"text": "tak berwarna", "pages": 105, "listed": true},
+          {"text": "Colorless", "pages": 42},
+          {"text": "tanpa warna", "pages": 44},
+          {"text": "tidak berwarna", "pages": 3},
+          {"text": "netral", "pages": 0}
+        ]},
+        "es": {"use": "incoloro", "wordings": [
+          {"text": "incoloro", "match": "incolor", "pages": 190, "listed": true},
+          {"text": "Colorless", "pages": 2}
+        ]}
+      }
+    },
+    {
+      "id": "main_step",
+      "source": "メインステップ",
+      "match": "メインステップ",
+      "locales": {
+        "tc": {"use": "主要階段", "wordings": [
+          {"text": "主要步驟", "pages": 20},
+          {"text": "主要階段", "pages": 28, "listed": true},
+          {"text": "Main Step", "pages": 0}
+        ]},
+        "en": {"use": "Main Step", "wordings": [
+          {"text": "Main Step", "pages": 43, "listed": true},
+          {"text": "Main Phase", "pages": 5}
+        ]},
+        "ko": {"use": "메인 스텝", "wordings": [
+          {"text": "메인 스텝", "match": "메인\\s?스텝", "pages": 48, "listed": true}
+        ]},
+        "th": {"use": "เมนสเต็ป", "wordings": [
+          {"text": "เมนสเต็ป", "match": "เมน\\s?สเต็ป", "pages": 38, "listed": true},
+          {"text": "Main Step", "match": "main\\s?step", "pages": 10},
+          {"text": "ขั้นตอนหลัก", "pages": 0},
+          {"text": "เมนเฟส", "pages": 0}
+        ]},
+        "id": {"use": "Main Step", "wordings": [
+          {"text": "Main Step", "pages": 48, "listed": true},
+          {"text": "Langkah Utama", "match": "(?:langkah|fase|tahap) utama", "pages": 0}
+        ]},
+        "es": {"use": "Paso principal", "wordings": [
+          {"text": "Main Step", "pages": 23},
+          {"text": "Paso principal", "match": "(?:paso|fase|etapa) principal", "pages": 25, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "performance_step",
+      "source": "パフォーマンスステップ",
+      "match": "パフォーマンスステップ",
+      "locales": {
+        "tc": {"use": "表演步驟", "wordings": [
+          {"text": "表演步驟", "pages": 78, "listed": true},
+          {"text": "表演階段", "pages": 26},
+          {"text": "Performance Step", "match": "performance\\s?(?:step|階段|步驟)", "pages": 2},
+          {"text": "演出", "pages": 0}
+        ]},
+        "en": {"use": "Performance Step", "wordings": [
+          {"text": "Performance Step", "pages": 104, "listed": true},
+          {"text": "Performance Phase", "pages": 2}
+        ]},
+        "ko": {"use": "퍼포먼스 스텝", "wordings": [
+          {"text": "퍼포먼스 스텝", "match": "퍼포먼스\\s?스텝", "pages": 106, "listed": true}
+        ]},
+        "th": {"use": "เพอร์ฟอร์แมนซ์สเต็ป", "wordings": [
+          {"text": "เพอร์ฟอร์แมนซ์สเต็ป", "match": "เพอร์ฟอร์แมน[ซส]?์?\\s?สเต็ป", "pages": 69, "listed": true},
+          {"text": "Performance Step", "match": "performance\\s?step", "pages": 37},
+          {"text": "ขั้นตอนการแสดง", "match": "ขั้นตอน(?:การ)?(?:แสดง|เพอร์)", "pages": 0}
+        ]},
+        "id": {"use": "Performance Step", "wordings": [
+          {"text": "Performance Step", "pages": 95, "listed": true},
+          {"text": "Langkah Performa", "match": "(?:langkah|fase|tahap) perform", "pages": 11}
+        ]},
+        "es": {"use": "paso de Performance", "wordings": [
+          {"text": "Performance Step", "pages": 32},
+          {"text": "paso de Performance", "match": "(?:paso|fase|etapa) de (?:performance|actuación|presentación|rendimiento)", "pages": 74, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "end_step",
+      "source": "エンドステップ",
+      "match": "エンドステップ",
+      "locales": {
+        "tc": {"use": "結束步驟", "tie": true, "wordings": [
+          {"text": "結束步驟", "pages": 4, "listed": true},
+          {"text": "結束階段", "pages": 4},
+          {"text": "End Step", "pages": 0}
+        ]},
+        "en": {"use": "End Step", "wordings": [
+          {"text": "End Step", "pages": 7, "listed": true},
+          {"text": "End Phase", "pages": 0}
+        ]},
+        "ko": {"use": "엔드 스텝", "wordings": [
+          {"text": "엔드 스텝", "match": "엔드\\s?스텝", "pages": 8, "listed": true}
+        ]},
+        "th": {"use": "เอนด์สเต็ป", "wordings": [
+          {"text": "เอนด์สเต็ป", "match": "เอ็?นด์\\s?สเต็ป", "pages": 7, "listed": true},
+          {"text": "End Step", "match": "end\\s?step", "pages": 1}
+        ]},
+        "id": {"use": "End Step", "tie": true, "wordings": [
+          {"text": "End Step", "pages": 4, "listed": true},
+          {"text": "Langkah Akhir", "match": "(?:langkah|fase|tahap) akhir", "pages": 4}
+        ]},
+        "es": {"use": "paso final", "wordings": [
+          {"text": "End Step", "pages": 1},
+          {"text": "paso final", "match": "(?:paso|fase|etapa) (?:de )?fin", "pages": 6, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "once_turn",
+      "source": "ターンに1回",
+      "match": "ターンに(?:1|１|一)回",
+      "locales": {
+        "tc": {"use": "每回合1次", "wordings": [
+          {"text": "每回合1次", "match": "每(?:個)?回合(?:限)?\\s?(?:1|一)\\s?次", "pages": 744, "listed": true},
+          {"text": "每回合只能1次", "match": "(?:每|1|一)(?:個)?回合(?:僅能|只能|僅可|最多|中?只)[^，。]{0,6}(?:1|一)\\s?次", "pages": 101},
+          {"text": "1回合1次", "match": "(?:1|一)\\s?回合\\s?(?:1|一)\\s?次", "pages": 0}
+        ]},
+        "en": {"use": "once per turn", "wordings": [
+          {"text": "once per turn", "pages": 842, "listed": true},
+          {"text": "once each turn", "match": "once (?:each|a|every) turn", "pages": 0}
+        ]},
+        "ko": {"use": "턴에 1번", "wordings": [
+          {"text": "턴에 1번", "match": "턴에\\s?(?:1|한)\\s?번", "pages": 830, "listed": true},
+          {"text": "턴에 1회", "match": "턴에\\s?(?:1|한)\\s?회", "pages": 4},
+          {"text": "턴당 1회", "match": "턴\\s?당\\s?(?:1|한)\\s?(?:회|번)", "pages": 11}
+        ]},
+        "th": {"use": "1 ครั้งต่อเทิร์น", "wordings": [
+          {"text": "1 ครั้งต่อเทิร์น", "match": "(?:1|หนึ่ง)\\s?ครั้ง\\s?ต่อ\\s?(?:1\\s?)?เทิร์น", "pages": 650, "listed": true},
+          {"text": "เทิร์นละ 1 ครั้ง", "match": "เทิร์นละ\\s?(?:1|หนึ่ง)?\\s?ครั้ง", "pages": 118},
+          {"text": "ครั้งเดียวต่อเทิร์น", "match": "ครั้งเดียว\\s?ต่อ\\s?(?:1\\s?)?เทิร์น", "pages": 59}
+        ]},
+        "id": {"use": "sekali per giliran", "wordings": [
+          {"text": "sekali per giliran", "match": "sekali (?:per|setiap|tiap|dalam satu) giliran", "pages": 766, "listed": true},
+          {"text": "1 kali per giliran", "match": "(?:1|satu) ?(?:kali|x) (?:per|setiap|tiap|dalam (?:1|satu)) giliran", "pages": 66},
+          {"text": "sekali per turn", "match": "per turn", "pages": 6}
+        ]},
+        "es": {"use": "una vez por turno", "wordings": [
+          {"text": "una vez por turno", "match": "(?:una|1) (?:sola )?vez por turno", "pages": 842, "listed": true},
+          {"text": "una vez cada turno", "match": "vez (?:cada|en cada) turno", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "once_game",
+      "source": "ゲームに1回",
+      "match": "ゲームに(?:1|１|一)回",
+      "locales": {
+        "tc": {"use": "每場對戰1次", "wordings": [
+          {"text": "每場對戰1次", "match": "每(?:場)?對戰(?:限)?\\s?(?:1|一)\\s?次", "pages": 410, "listed": true},
+          {"text": "每場遊戲1次", "match": "每(?:場|局)?遊戲(?:限)?\\s?(?:1|一)\\s?次", "pages": 67},
+          {"text": "每場比賽1次", "match": "每場比賽(?:1|一)次", "pages": 0}
+        ]},
+        "en": {"use": "once per game", "wordings": [
+          {"text": "once per game", "pages": 477, "listed": true},
+          {"text": "once each game", "match": "once (?:each|a|every) game", "pages": 0}
+        ]},
+        "ko": {"use": "게임에 1번", "wordings": [
+          {"text": "게임에 1번", "match": "게임에\\s?(?:1|한)\\s?번", "pages": 477, "listed": true},
+          {"text": "게임에 1회", "match": "게임에\\s?(?:1|한)\\s?회", "pages": 0},
+          {"text": "게임당 1회", "match": "게임\\s?당\\s?(?:1|한)\\s?(?:회|번)", "pages": 0}
+        ]},
+        "th": {"use": "1 ครั้งต่อเกม", "wordings": [
+          {"text": "1 ครั้งต่อเกม", "match": "(?:1|หนึ่ง)\\s?ครั้ง\\s?ต่อ\\s?(?:1\\s?)?เกม", "pages": 474, "listed": true},
+          {"text": "เกมละ 1 ครั้ง", "match": "เกมละ\\s?(?:1|หนึ่ง)?\\s?ครั้ง", "pages": 0}
+        ]},
+        "id": {"use": "sekali per permainan", "wordings": [
+          {"text": "sekali per permainan", "match": "sekali (?:per|setiap|tiap|dalam) permainan", "pages": 415, "listed": true},
+          {"text": "sekali per game", "match": "sekali (?:per|setiap|tiap|dalam) game", "pages": 61},
+          {"text": "1 kali per permainan", "match": "(?:1|satu) ?(?:kali|x) (?:per|setiap|tiap|dalam) permainan", "pages": 0},
+          {"text": "1 kali per game", "match": "(?:1|satu) ?(?:kali|x) (?:per|setiap|tiap|dalam) game", "pages": 1}
+        ]},
+        "es": {"use": "una vez por partida", "wordings": [
+          {"text": "una vez por partida", "match": "(?:una|1) (?:sola )?vez por partida", "pages": 477, "listed": true},
+          {"text": "una vez por juego", "match": "vez por juego", "pages": 0}
+        ]}
+      }
+    },
+    {
+      "id": "die",
+      "source": "サイコロ",
+      "match": "サイコロ",
+      "locales": {
+        "tc": {"use": "骰子", "wordings": [
+          {"text": "骰", "pages": 362, "listed": true}
+        ]},
+        "en": {"use": "die", "wordings": [
+          {"text": "die / dice", "match": "\\b(?:die|dice)\\b", "pages": 348, "listed": true}
+        ]},
+        "ko": {"use": "주사위", "wordings": [
+          {"text": "주사위", "pages": 362, "listed": true}
+        ]},
+        "th": {"use": "ลูกเต๋า", "wordings": [
+          {"text": "ลูกเต๋า", "pages": 362, "listed": true},
+          {"text": "เต๋า", "pages": 0}
+        ]},
+        "id": {"use": "dadu", "wordings": [
+          {"text": "dadu", "pages": 354, "listed": true}
+        ]},
+        "es": {"use": "dado", "wordings": [
+          {"text": "dado", "pages": 362, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "reveal",
+      "source": "公開",
+      "match": "公開",
+      "locales": {
+        "tc": {"use": "公開", "wordings": [
+          {"text": "公開", "pages": 834, "listed": true},
+          {"text": "展示", "pages": 0},
+          {"text": "翻開", "pages": 0}
+        ]},
+        "en": {"use": "reveal", "wordings": [
+          {"text": "reveal", "pages": 827, "listed": true}
+        ]},
+        "ko": {"use": "공개", "wordings": [
+          {"text": "공개", "pages": 834, "listed": true}
+        ]},
+        "th": {"use": "เปิดเผย", "wordings": [
+          {"text": "เปิดเผย", "pages": 737, "listed": true},
+          {"text": "อวด", "pages": 64},
+          {"text": "โชว์", "pages": 0},
+          {"text": "เปิด", "pages": 33, "weak": true},
+          {"text": "แสดง", "pages": 0, "weak": true}
+        ]},
+        "id": {"use": "ungkapkan", "wordings": [
+          {"text": "ungkapkan", "match": "ungkap", "pages": 582, "listed": true},
+          {"text": "perlihatkan", "match": "perlihat|diperlihat|memperlihat", "pages": 91},
+          {"text": "buka", "pages": 154},
+          {"text": "tunjukkan", "match": "tunjuk", "pages": 8}
+        ]},
+        "es": {"use": "revelar", "wordings": [
+          {"text": "revelar", "match": "revel", "pages": 802, "listed": true},
+          {"text": "mostrar", "match": "muestr|mostr", "pages": 22}
+        ]}
+      }
+    },
+    {
+      "id": "tool",
+      "source": "ツール",
+      "match": "ツール",
+      "locales": {
+        "tc": {"use": "工具", "wordings": [
+          {"text": "工具", "pages": 177, "listed": true},
+          {"text": "道具", "pages": 6},
+          {"text": "Tool", "pages": 23}
+        ]},
+        "en": {"use": "Tool", "wordings": [
+          {"text": "Tool", "pages": 203, "listed": true}
+        ]},
+        "ko": {"use": "툴", "wordings": [
+          {"text": "툴", "pages": 198, "listed": true},
+          {"text": "도구", "pages": 5}
+        ]},
+        "th": {"use": "ทูล", "wordings": [
+          {"text": "ทูล", "pages": 84, "listed": true},
+          {"text": "Tool", "pages": 63},
+          {"text": "เครื่องมือ", "pages": 56},
+          {"text": "อุปกรณ์", "pages": 10}
+        ]},
+        "id": {"use": "Tool", "wordings": [
+          {"text": "Tool", "pages": 199, "listed": true},
+          {"text": "Alat", "pages": 4}
+        ]},
+        "es": {"use": "Tool", "wordings": [
+          {"text": "Tool", "pages": 107, "listed": true},
+          {"text": "herramienta", "pages": 96}
+        ]}
+      }
+    },
+    {
+      "id": "mascot",
+      "source": "マスコット",
+      "match": "マスコット",
+      "locales": {
+        "tc": {"use": "吉祥物", "wordings": [
+          {"text": "吉祥物", "pages": 196, "listed": true},
+          {"text": "Mascot", "pages": 4}
+        ]},
+        "en": {"use": "Mascot", "wordings": [
+          {"text": "Mascot", "pages": 200, "listed": true}
+        ]},
+        "ko": {"use": "마스코트", "wordings": [
+          {"text": "마스코트", "pages": 200, "listed": true}
+        ]},
+        "th": {"use": "มาสคอต", "wordings": [
+          {"text": "มาสคอต", "pages": 151, "listed": true},
+          {"text": "มาสค็อต", "pages": 0},
+          {"text": "Mascot", "pages": 59}
+        ]},
+        "id": {"use": "Mascot", "wordings": [
+          {"text": "Mascot", "pages": 147, "listed": true},
+          {"text": "Maskot", "pages": 53}
+        ]},
+        "es": {"use": "mascota", "wordings": [
+          {"text": "mascota", "pages": 137, "listed": true},
+          {"text": "Mascot", "pages": 63}
+        ]}
+      }
+    },
+    {
+      "id": "fan",
+      "source": "ファン",
+      "match": "ファン(?!タ)",
+      "locales": {
+        "tc": {"use": "粉絲", "wordings": [
+          {"text": "粉絲", "pages": 153, "listed": true},
+          {"text": "Fan", "pages": 13}
+        ]},
+        "en": {"use": "Fan", "wordings": [
+          {"text": "Fan", "match": "\\bfans?\\b", "pages": 166, "listed": true}
+        ]},
+        "ko": {"use": "팬", "wordings": [
+          {"text": "팬", "pages": 166, "listed": true}
+        ]},
+        "th": {"use": "แฟน", "wordings": [
+          {"text": "แฟน", "pages": 139, "listed": true},
+          {"text": "Fan", "pages": 27}
+        ]},
+        "id": {"use": "Fan", "wordings": [
+          {"text": "Fan", "match": "\\bfans?\\b", "pages": 164, "listed": true},
+          {"text": "Penggemar", "pages": 0}
+        ]},
+        "es": {"use": "fan", "wordings": [
+          {"text": "fan", "match": "\\bfans?\\b", "pages": 166, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "item",
+      "source": "アイテム",
+      "match": "アイテム",
+      "locales": {
+        "tc": {"use": "道具", "wordings": [
+          {"text": "道具", "pages": 16, "listed": true},
+          {"text": "物品", "pages": 0},
+          {"text": "Item", "pages": 0}
+        ]},
+        "en": {"use": "Item", "wordings": [
+          {"text": "Item", "pages": 16, "listed": true}
+        ]},
+        "ko": {"use": "아이템", "wordings": [
+          {"text": "아이템", "pages": 16, "listed": true}
+        ]},
+        "th": {"use": "ไอเท็ม", "wordings": [
+          {"text": "ไอเทม", "pages": 3},
+          {"text": "ไอเท็ม", "pages": 13, "listed": true},
+          {"text": "Item", "pages": 0}
+        ]},
+        "id": {"use": "Item", "wordings": [
+          {"text": "Item", "pages": 14, "listed": true}
+        ]},
+        "es": {"use": "Item", "tie": true, "wordings": [
+          {"text": "objeto", "pages": 7},
+          {"text": "ítem", "pages": 2},
+          {"text": "Item", "pages": 7, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "opponent",
+      "source": "相手",
+      "match": "相手",
+      "locales": {
+        "tc": {"use": "對手", "wordings": [
+          {"text": "對手", "pages": 1811, "listed": true},
+          {"text": "對方", "pages": 11}
+        ]},
+        "en": {"use": "opponent", "wordings": [
+          {"text": "opponent", "pages": 1818, "listed": true}
+        ]},
+        "ko": {"use": "상대", "wordings": [
+          {"text": "상대", "pages": 1831, "listed": true}
+        ]},
+        "th": {"use": "ฝ่ายตรงข้าม", "wordings": [
+          {"text": "คู่แข่ง", "pages": 282},
+          {"text": "คู่ต่อสู้", "pages": 625},
+          {"text": "ฝ่ายตรงข้าม", "pages": 934, "listed": true},
+          {"text": "อีกฝ่าย", "pages": 7}
+        ]},
+        "id": {"use": "lawan", "wordings": [
+          {"text": "lawan", "pages": 1760, "listed": true}
+        ]},
+        "es": {"use": "oponente", "wordings": [
+          {"text": "oponente", "pages": 1785, "listed": true},
+          {"text": "rival", "pages": 14}
+        ]}
+      }
+    },
+    {
+      "id": "position_only",
+      "source": "[センターポジション限定]",
+      "match": "ポジション限定",
+      "locales": {
+        "tc": {"use": "[僅限中心位置]", "wordings": [
+          {"text": "僅限X位置", "match": "僅限|只限", "pages": 206, "listed": true},
+          {"text": "限X位置", "match": "限", "pages": 110},
+          {"text": "只能在X位置", "match": "只能在", "pages": 0}
+        ]},
+        "en": {"use": "[Center Position only]", "wordings": [
+          {"text": "X Position only", "match": "positions? only", "pages": 316, "listed": true},
+          {"text": "Only in X Position", "match": "only (?:in|at|while|when)", "pages": 0}
+        ]},
+        "ko": {"use": "[센터 포지션 한정]", "wordings": [
+          {"text": "X 포지션 한정", "match": "한정", "pages": 316, "listed": true},
+          {"text": "X 포지션 전용", "match": "전용", "pages": 0}
+        ]},
+        "th": {"use": "[เฉพาะตำแหน่งเซ็นเตอร์]", "wordings": [
+          {"text": "เฉพาะตำแหน่ง X", "match": "เฉพาะ", "pages": 305, "listed": true},
+          {"text": "จำกัดตำแหน่ง X", "match": "จำกัด", "pages": 76}
+        ]},
+        "id": {"use": "[Hanya Posisi Center]", "wordings": [
+          {"text": "Hanya Posisi X", "match": "hanya (?:untuk )?(?:posisi|center|collab|kolab|back|tengah|belakang)", "pages": 175, "listed": true},
+          {"text": "Khusus Posisi X", "match": "khusus[^\\]\\n]{0,24}?(?:posisi|position|center|collab|kolab|back|tengah|pusat|belakang)", "pages": 129},
+          {"text": "Posisi X saja", "match": "saja|terbatas", "pages": 8}
+        ]},
+        "es": {"use": "[Solo posición central]", "wordings": [
+          {"text": "Solo posición X", "match": "s[oó]lo", "pages": 316, "listed": true}
+        ]}
+      }
+    },
+    {
+      "id": "your",
+      "source": "自分の",
+      "match": "自分の",
+      "locales": {
+        "tc": {"use": "自己", "wordings": [
+          {"text": "自己", "pages": 4695, "listed": true},
+          {"text": "你", "pages": 40, "weak": true}
+        ]},
+        "en": {"use": "your", "wordings": [
+          {"text": "your", "pages": 4341, "listed": true}
+        ]},
+        "ko": {"use": "자신", "wordings": [
+          {"text": "자신", "pages": 4714, "listed": true}
+        ]},
+        "th": {"use": "คุณ", "wordings": [
+          {"text": "คุณ", "pages": 4002, "listed": true},
+          {"text": "เรา", "pages": 62},
+          {"text": "ตนเอง / ตัวเอง", "match": "ตนเอง|ตัวเอง", "pages": 494, "weak": true}
+        ]},
+        "id": {"use": "milikmu", "wordings": [
+          {"text": "milikmu", "pages": 2585, "listed": true},
+          {"text": "-mu", "match": "[a-z]-?mu\\b(?<!milikmu)(?<!kamu)(?<!semu)(?<!temu)", "pages": 1030, "weak": true},
+          {"text": "Anda", "match": "\\banda\\b", "pages": 302},
+          {"text": "kamu", "pages": 325, "weak": true}
+        ]},
+        "es": {"use": "tu", "wordings": [
+          {"text": "tu", "match": "\\btus?\\b", "pages": 4298, "listed": true},
+          {"text": "propio", "match": "propi", "pages": 18, "weak": true}
+        ]}
+      }
+    }
+  ]
+}

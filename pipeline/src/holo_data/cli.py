@@ -7,7 +7,10 @@ steps that cost money or touch production are explicit.
     holo-data scrape              official site -> raw HTML + images   (local, free)
     holo-data transform           re-transform the scrape, no refetch  (local, free)
     holo-data images              PNG -> WebP                          (local, free)
-    holo-data translate-units     Poe API, content-addressed           ($$ — never implicit)
+    holo-data export-translations prompts for a translator, as files   (local, free)
+    holo-data import-translations check the replies, fill the cache    (local, free)
+    holo-data check-terms         wordings outside the term list       (local, free)
+    holo-data translate-units     the fallback: Poe API                ($$ — never implicit)
     holo-data build               merge + validate -> cards.json       (local, free)
     holo-data verify              diff against v1's data               (local, free)
     holo-data verify-images       coverage; --remote re-checks bytes   (local / ~2.4k reqs)
@@ -59,8 +62,10 @@ from . import publish as publish_module
 from . import verify_images as verify_images_module
 from .scrape import card_list, extract, fetch
 from .scrape import report as scrape_report
-from .translate import backup, batcher, mask_table, masking, poe, runner
+from .translate import backup, batcher, handoff, mask_table, masking, poe, runner
 from .translate import normalise as normalise_module
+from .translate import prompts_v2
+from .translate import terms as terms_module
 from .translate import units as units_module
 from .translate.cache import TranslationCache
 from .translate import cache_v2 as cache_v2_module
@@ -272,6 +277,26 @@ def images(
 
 # --- translate ---------------------------------------------------------------
 
+def _translatable_cards() -> list[dict]:
+    """The scraped entries worth translating. Exits when there is no scrape.
+
+    From the scrape and never from `cards.json`: see `translate-units` for why.
+    """
+    cards = transform.load_i18n()
+    if not cards:
+        typer.echo("no cards found — run `holo-data scrape` first", err=True)
+        raise typer.Exit(1)
+
+    # A set-aside entry does not ship, so it is not worth paying to translate.
+    publishable = notices_module.without_set_aside(cards)
+    if len(publishable) != len(cards):
+        typer.echo(
+            f"⚠ {len(cards) - len(publishable)} unrecognised entry(ies) left out — "
+            "`holo-data build` lists them for review"
+        )
+    return publishable
+
+
 @app.command("translate-units")
 def translate_units(
     locale: Optional[str] = typer.Option(
@@ -288,7 +313,10 @@ def translate_units(
     ),
     model: str = typer.Option(poe.DEFAULT_MODEL, "--model"),
 ) -> None:
-    """Translate stale units into the content-addressed cache. Costs money — D10.
+    """The fallback: translate through the Poe API. Costs money — D10.
+
+    Card updates are translated from files (`export-translations`, ADR 0016). This stays
+    for when that is not possible. It sends the same prompts, term list included.
 
     The v2 path: distinct strings batched by kind, names and tags masked out, one
     translation per source string rather than one per card printing it.
@@ -307,20 +335,7 @@ def translate_units(
     `translations.ja`, which `build` passes through unchanged — verified over the 2,463
     shared cards at the time of the fix.
     """
-    cards = transform.load_i18n()
-    if not cards:
-        typer.echo("no cards found — run `holo-data scrape` first", err=True)
-        raise typer.Exit(1)
-
-    # A set-aside entry does not ship, so it is not worth paying to translate.
-    publishable = notices_module.without_set_aside(cards)
-    if len(publishable) != len(cards):
-        typer.echo(
-            f"⚠ {len(cards) - len(publishable)} unrecognised entry(ies) left out — "
-            "`holo-data build` lists them for review"
-        )
-    cards = publishable
-
+    cards = _translatable_cards()
     all_units = units_module.collect(cards)
     work = [
         unit
@@ -332,6 +347,7 @@ def translate_units(
     tags = glossary_module.Glossary.load("tags")
     table = mask_table.combined_table(names, tags)
     restorer = mask_table.Restorer(names, tags)
+    term_list = terms_module.TermList.load()
 
     cache = TranslationCacheV2.load()
     locales = [locale] if locale else poe.target_locales()
@@ -392,7 +408,7 @@ def translate_units(
         report = asyncio.run(
             runner.run_locale(
                 work, cache, table, restorer, loc,
-                model=model, on_progress=_progress(loc),
+                model=model, terms=term_list.pairs(loc), on_progress=_progress(loc),
             )
         )
         # Saved per locale, not at the end: a run is 34 calls and losing all of them to
@@ -418,6 +434,267 @@ def translate_units(
     typer.echo("  next: `holo-data normalise-cache --write` — a fresh run reintroduces")
     typer.echo("        the deterministic defects, so this is part of translating, not")
     typer.echo("        a separate cleanup. Then `build`, publish and seed.")
+
+
+@app.command("export-translations")
+def export_translations(
+    directory: Optional[Path] = typer.Option(
+        None, "--dir", help="where to put the job (default: a dated folder in ~/.holo-data)"
+    ),
+    locale: Optional[str] = typer.Option(None, "--locale", help="one locale only"),
+    retry: Optional[Path] = typer.Option(
+        None, "--retry", help="only the strings the last import of this job rejected"
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="count the strings, write nothing"
+    ),
+) -> None:
+    """Write every string waiting for translation as prompt files. Spends nothing.
+
+    The job goes to a folder outside the repo: `job/` is the translator's, `manifest.json`
+    beside it is for the import. Start a fresh translator **in `job/`**, so that it sees the
+    prompts and nothing else, and bring the replies back with `import-translations`.
+
+    Q&A is always included. Leaving it out is what makes `build` fail on new official FAQs
+    while the plan says there is nothing to do.
+    """
+    cards = _translatable_cards()
+    units = units_module.collect(cards)
+    in_notices = units_module.collect([c for c in cards if transform.is_notice(c)])
+    cache = TranslationCacheV2.load()
+    locales = [_known_locale(locale)] if locale else prompts_v2.target_locales()
+
+    try:
+        context = handoff.Context.load()
+        only = handoff.load_rejects(retry) if retry else None
+    except (handoff.HandoffError, terms_module.TermListError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+
+    waiting = {
+        loc: [
+            unit
+            for unit in units.values()
+            if cache.is_waiting(loc, unit)
+            and (only is None or unit.key in only.get(loc, ()))
+        ]
+        for loc in locales
+    }
+    batches = handoff.plan(waiting, context)
+    for loc in locales:
+        notices = sum(1 for unit in waiting[loc] if unit.key in in_notices)
+        note = f", {notices} of them in a rules notice" if notices else ""
+        typer.echo(
+            f"  {loc}: {len(waiting[loc])} text(s) to translate "
+            f"in {len(batches.get(loc, []))} prompt(s){note}"
+        )
+
+    if not batches:
+        typer.echo("✓ nothing is waiting for translation")
+        return
+    if dry_run:
+        return
+
+    target = directory or handoff.new_directory()
+    try:
+        handoff.export(batches, context, target)
+    except handoff.HandoffError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+
+    target = target.expanduser().resolve()
+    typer.echo(f"\n✓ job written to {target}")
+    typer.echo(f"  start a fresh translator in {target / 'job'}")
+    typer.echo("  and tell it: Read INSTRUCTIONS.md and do what it says.")
+    typer.echo("  then: holo-data import-translations DIR --model MODEL")
+    typer.echo("  Until then, leave the scrape, the glossary and the term list alone:")
+    typer.echo("  the import refuses replies to prompts that no longer match.")
+
+
+@app.command("import-translations")
+def import_translations(
+    directory: Path = typer.Argument(..., help="the folder `export-translations` wrote"),
+    model: str = typer.Option(
+        ..., "--model", help="the model that translated, e.g. claude-opus-5-6"
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="check the replies, write nothing"
+    ),
+) -> None:
+    """Check a translator's replies and put the good ones in the cache. Spends nothing.
+
+    Refuses, and writes nothing, if the strings, glossary, term list, prompts or ids are no
+    longer what was exported: a reply can only be read against the prompt it answers.
+
+    A reply that is missing, broken or lost a placeholder costs only its own strings. They
+    are listed, and `export-translations --retry DIR` asks for exactly those again. Strings
+    that are already translated, and every `manual` entry, are left alone, so importing the
+    same replies twice changes nothing.
+
+    `--model` is recorded on each entry. The pipeline cannot know it: ask the translator.
+    """
+    model = model.strip()
+    if not model:
+        typer.echo("--model must name the model that translated", err=True)
+        raise typer.Exit(1)
+
+    units = units_module.collect(_translatable_cards())
+    cache = TranslationCacheV2.load()
+    try:
+        context = handoff.Context.load()
+        manifest = handoff.Manifest.load(directory)
+        problems, batches = handoff.problems(manifest, directory, units, context)
+    except (handoff.HandoffError, terms_module.TermListError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+
+    if problems:
+        typer.echo("refusing to import, nothing was written:", err=True)
+        for problem in problems[:10]:
+            typer.echo(f"  {problem}", err=True)
+        if len(problems) > 10:
+            typer.echo(f"  … and {len(problems) - 10} more", err=True)
+        typer.echo("  Undo the change, or export again and translate again.", err=True)
+        raise typer.Exit(1)
+
+    result = handoff.read_replies(
+        manifest, directory, batches, cache, context.restorer
+    )
+    for loc, accepted in result.accepted.items():
+        for key, value in accepted.items():
+            cache.put(loc, units[key], value, model=model)
+    if not dry_run:
+        if result.accepted:
+            cache.save()
+        handoff.save_rejects(directory, result.rejects)
+
+    for loc, total in manifest.unit_counts().items():
+        rejected = sum(1 for reject in result.rejects if reject.locale == loc)
+        typer.echo(
+            f"  {loc}: {len(result.accepted.get(loc, {}))} of {total} accepted, "
+            f"{rejected} rejected, {result.skipped.get(loc, 0)} already translated"
+        )
+
+    if result.rejects:
+        typer.echo("\nrejected or missing, still untranslated:")
+        # A missing file is one fact, not forty.
+        grouped: dict[tuple[str, str], list[str]] = {}
+        for reject in result.rejects:
+            grouped.setdefault((reject.file, reject.reason), []).append(reject.key)
+        for (file, reason), keys in grouped.items():
+            shown = keys[0] if len(keys) == 1 else f"{len(keys)} strings"
+            typer.echo(f"  {file}: {shown}: {reason}")
+
+    if dry_run:
+        typer.echo("\ndry run: nothing was written")
+        return
+    written = sum(len(accepted) for accepted in result.accepted.values())
+    typer.echo(f"\n✓ {written} translation(s) written, by {model}")
+    if result.rejects:
+        typer.echo(f"  the full list is in {directory / 'rejects.json'}")
+        typer.echo("  next: `holo-data export-translations --retry DIR` for just those")
+    else:
+        typer.echo("  next: `holo-data normalise-cache --write`, then `check-terms`")
+
+
+@app.command("check-terms")
+def check_terms(
+    job: Optional[list[Path]] = typer.Option(
+        None, "--job", help="only the strings of this job; repeat for its retries"
+    ),
+    locale: Optional[str] = typer.Option(None, "--locale", help="one locale only"),
+    everything: bool = typer.Option(
+        False, "--all", help="also the entries from before models were recorded"
+    ),
+) -> None:
+    """Flag translations that word a game term differently from the list. Changes nothing.
+
+    A report to read, never a gate: it does not reject or rewrite anything and always
+    succeeds. By default it reads the entries with a recorded model, which are the ones made
+    with the term list. `--job` narrows that to one update.
+
+    Two kinds of line. **Other wording**: a known alternative was used. **Not found**: the
+    Japanese has the term and the translation has no wording we know, which is usually fine
+    ("draw 1 card" needs no "deck") and sometimes a new wording.
+    """
+    units = units_module.collect(_translatable_cards())
+    cache = TranslationCacheV2.load()
+    locales = [_known_locale(locale)] if locale else prompts_v2.target_locales()
+    try:
+        context = handoff.Context.load()
+        wanted = (
+            set().union(*(handoff.Manifest.load(path).keys() for path in job))
+            if job
+            else None
+        )
+    except (handoff.HandoffError, terms_module.TermListError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+
+    table, restorer = context.table, context.restorer
+    for loc in locales:
+        entries = {
+            key: entry
+            for key, entry in cache.entries.get(loc, {}).items()
+            if key in units
+            and (wanted is None or (loc, key) in wanted)
+            and (everything or entry.model is not None)
+            and units[key].kind not in terms_module.UNCHECKED_KINDS
+        }
+        # Titles only: what card text quotes in 「」.
+        quotes = {
+            unit.value: entry.value
+            for key, unit in units.items()
+            if unit.kind in terms_module.UNCHECKED_KINDS
+            and (entry := cache.get(loc, key)) is not None
+            and isinstance(entry.value, str)
+        } if entries else {}
+        findings = [
+            finding
+            for key, entry in entries.items()
+            for finding in context.terms.check(
+                units[key], entry.value, loc, table, restorer, quotes
+            )
+        ]
+        other = [f for f in findings if f.used]
+        absent = [f for f in findings if not f.used]
+        typer.echo(
+            f"{loc}: {len(entries)} text(s) checked, {len(other)} other wording(s), "
+            f"{len(absent)} not found"
+        )
+        for finding in other:
+            use = finding.term.choices[loc].use
+            typer.echo(
+                f"  {finding.term.source} → {use}: uses {', '.join(finding.used)}"
+                f"  [{_short_key(finding.key)}]"
+            )
+        by_term: dict[str, list[terms_module.Finding]] = {}
+        for finding in absent:
+            by_term.setdefault(finding.term.id, []).append(finding)
+        for group in by_term.values():
+            term = group[0].term
+            keys = ", ".join(_short_key(f.key) for f in group[:5])
+            more = f" and {len(group) - 5} more" if len(group) > 5 else ""
+            typer.echo(
+                f"  {term.source} → {term.choices[loc].use}: not found in "
+                f"{len(group)}  [{keys}{more}]"
+            )
+
+
+def _short_key(key: str) -> str:
+    """Enough of a unit key to `grep` the cache for."""
+    kind, _, digest = key.partition(":")
+    return f"{kind}:{digest[:12]}"
+
+
+def _known_locale(locale: str) -> str:
+    if locale not in prompts_v2.LOCALE_NAMES:
+        typer.echo(
+            f"unknown locale {locale!r}; one of {', '.join(prompts_v2.LOCALE_NAMES)}",
+            err=True,
+        )
+        raise typer.Exit(1)
+    return locale
 
 
 @app.command()

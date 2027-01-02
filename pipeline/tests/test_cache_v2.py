@@ -319,3 +319,48 @@ class TestQaMigration:
 
         kinds = {key.split(":")[0] for key in v2.entries["en"]}
         assert kinds == {"qa"}
+
+
+class TestTheRecordedModel:
+    """Which model wrote an entry, for the entries made since that was recorded."""
+
+    #: One of each kind of old entry, and a field order `to_json` has to reproduce.
+    OLD = {
+        "version": 2,
+        "locales": {
+            "en": {
+                "art_name:a": {"hash": "a", "value": "Konkon"},
+                "art_name:b": {"hash": "b", "value": "By hand", "source": "manual"},
+                "qa:c": {"hash": "c", "value": {"answer": "はい"}, "source": "legacy"},
+            }
+        },
+    }
+
+    def test_old_entries_are_unchanged_by_load_and_save(self, tmp_path):
+        path = tmp_path / "cache.json"
+        text = json.dumps(self.OLD, ensure_ascii=False, indent=2) + "\n"
+        path.write_text(text, encoding="utf-8")
+
+        TranslationCacheV2.load(path).save(path)
+
+        assert path.read_text(encoding="utf-8") == text
+
+    def test_adding_a_new_entry_marks_only_that_one(self, tmp_path):
+        path = tmp_path / "cache.json"
+        path.write_text(json.dumps(self.OLD), encoding="utf-8")
+        cache = TranslationCacheV2.load(path)
+        cache.put("en", unit(value="新"), "New", model="some-model")
+        cache.save(path)
+
+        saved = json.loads(path.read_text(encoding="utf-8"))["locales"]["en"]
+        added = saved.pop(unit(value="新").key)
+        assert added["model"] == "some-model"
+        assert saved == self.OLD["locales"]["en"]
+
+    def test_the_model_survives_load_and_save(self, tmp_path):
+        path = tmp_path / "cache.json"
+        cache = TranslationCacheV2()
+        cache.put("en", unit(), "Konkon", model="some-model")
+        cache.save(path)
+        TranslationCacheV2.load(path).save(path)
+        assert TranslationCacheV2.load(path).get("en", unit().key).model == "some-model"

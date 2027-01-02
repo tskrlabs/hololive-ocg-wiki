@@ -108,6 +108,24 @@ _CONTEXT_NOTE = """
 - `context` 本身不需要翻譯，也不要出現在回覆中。"""
 
 
+# The term list (`terms.py`), in every prompt that is given one. It says "as the table has
+# it" about capitals because live English writes `Stage` but `deck`, and a model does not.
+_TERMS_HEADER = """
+**固定用語表**
+- 下列日文遊戲用語一律採用右側的譯法，不要改用同義詞。表中的寫法優先於上面的一般規則。
+- 大小寫照表中的寫法；可依文法調整詞形、單複數與語序。
+- 譯文自然省略的用語不必硬加上去。
+- `[[N0]]` 佔位符、〈 〉內的卡名，以及卡名、技能名等標題，不受此表限制。
+"""
+
+
+def terms_block(pairs: list[tuple[str, str]]) -> str:
+    """The term list as a prompt section, or nothing for an empty list."""
+    if not pairs:
+        return ""
+    return _TERMS_HEADER + "\n" + "\n".join(f"- {ja} → {use}" for ja, use in pairs)
+
+
 def kind_rule(kind: str) -> str:
     """The instruction block for one field kind."""
     return _KIND_RULES.get(kind, _KIND_RULES["ability_text"])
@@ -117,7 +135,13 @@ def is_prose(kind: str) -> bool:
     return kind in PROSE_KINDS or kind == QA_KIND
 
 
-def build_prompt(kind: str, locale: str, payload: str, with_context: bool) -> str:
+def build_prompt(
+    kind: str,
+    locale: str,
+    payload: str,
+    with_context: bool,
+    terms: list[tuple[str, str]] | None = None,
+) -> str:
     """Assemble the full prompt for one batch.
 
     Args:
@@ -125,6 +149,7 @@ def build_prompt(kind: str, locale: str, payload: str, with_context: bool) -> st
         locale: target locale code.
         payload: the JSON batch, already serialised.
         with_context: whether any unit carries a context block.
+        terms: `(Japanese, wording to use)` for this locale, from `TermList.pairs`.
     """
     language = LOCALE_NAMES.get(locale, locale)
     parts = [
@@ -133,6 +158,8 @@ def build_prompt(kind: str, locale: str, payload: str, with_context: bool) -> st
     ]
     if with_context:
         parts.append(_CONTEXT_NOTE)
+    if terms:
+        parts.append(terms_block(terms))
     parts.append(f"\n**輸入**\n```json\n{payload}\n```")
     return "\n".join(parts)
 
@@ -150,4 +177,5 @@ __all__ = [
     "is_prose",
     "kind_rule",
     "target_locales",
+    "terms_block",
 ]

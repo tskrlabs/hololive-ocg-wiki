@@ -82,11 +82,17 @@ class Entry:
     source_hash: str
     value: Any
     source: Source = "machine"
+    #: The model that wrote `value`, as the caller named it. None on everything cached
+    #: before this was recorded; those stay unmarked rather than being guessed at, and
+    #: `to_json` writes them back exactly as they were read.
+    model: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         out: dict[str, Any] = {"hash": self.source_hash, "value": self.value}
         if self.source != "machine":
             out["source"] = self.source
+        if self.model is not None:
+            out["model"] = self.model
         return out
 
     @classmethod
@@ -95,6 +101,7 @@ class Entry:
             source_hash=raw["hash"],
             value=raw["value"],
             source=raw.get("source", "machine"),
+            model=raw.get("model"),
         )
 
 
@@ -138,7 +145,8 @@ class TranslationCacheV2:
           "version": 2,
           "locales": {
             "en": {
-              "art_name:9f86d081…": {"hash": "9f86d081…", "value": "Konkon"},
+              "art_name:9f86d081…": {"hash": "9f86d081…", "value": "Konkon",
+                                     "model": "claude-opus-5-6"},
               "qa:e3b0c442…":       {"hash": "e3b0c442…", "value": {…},
                                      "source": "legacy"}
             }
@@ -201,11 +209,13 @@ class TranslationCacheV2:
         unit: Unit,
         translated: Any,
         source: Source = "machine",
+        model: str | None = None,
     ) -> None:
         self.entries.setdefault(locale, {})[unit.key] = Entry(
             source_hash=unit_hash(unit.value),
             value=translated,
             source=source,
+            model=model,
         )
 
     def put_raw(
@@ -219,6 +229,18 @@ class TranslationCacheV2:
         )
 
     # --- Staleness ---
+
+    def is_waiting(self, locale: str, unit: Unit) -> bool:
+        """Whether an outside translation may be written here.
+
+        `stale`, plus one refusal: a `manual` entry is never replaced, even one whose
+        stored hash no longer matches. `stale` may list that for a person to look at; a
+        file import must not settle it.
+        """
+        entry = self.get(locale, unit.key)
+        if entry is not None and entry.source == "manual":
+            return False
+        return not self.is_fresh(locale, unit)
 
     def stale(self, locale: str, units: Iterable[Unit]) -> list[Unit]:
         """Units with no current translation for this locale.

@@ -181,7 +181,7 @@ class TestStats:
 
 
 class TestTheUnitsSourceIsTheScrape:
-    """`translate-units` must read the scrape, never the build.
+    """Every translation command must read the scrape, never the build.
 
     A regression guard, and the bug it guards is a deadlock rather than a wrong number:
     `build` refuses to write a card whose locales are missing, so on a new card set the
@@ -213,10 +213,16 @@ class TestTheUnitsSourceIsTheScrape:
 
         from holo_data import cli
 
-        source = inspect.getsource(cli.translate_units)
+        shared = inspect.getsource(cli._translatable_cards)
+        assert "transform.load_i18n()" in shared
+        assert "build_module.load()" not in shared
 
-        assert "transform.load_i18n()" in source
-        assert "build_module.load()" not in source
+        for command in (
+            cli.translate_units, cli.export_translations, cli.import_translations
+        ):
+            source = inspect.getsource(command)
+            assert "_translatable_cards()" in source
+            assert "build_module.load()" not in source
 
 
 class TestAgainstTheRealBuild:
