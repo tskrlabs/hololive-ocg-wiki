@@ -1,6 +1,7 @@
 # ADR 0017 — Spotlight: the card is the event
 
-**Status:** accepted for step 1; step 2 waits for the maintainer to try step 1
+**Status:** the card effects are built; **the rest is paused** while the maintainer tunes the
+design (2027-01-02). The whole redesign will ship as one release, not in the two steps below
 **Date:** 2027-01-02
 **Amends:** [ADR 0009](0009-ui-rework.md) D23 now; D3, D10, D12, D15, D18 and D21 in step 2
 
@@ -11,8 +12,9 @@ ADR 0009 made the site clear and quiet: no accent colour, and nothing that moves
 real cards, and the maintainer picked **Spotlight**: the card in front of you is lit, it moves
 like a card, and the page takes its colour from the art.
 
-That is a large change, so it ships in two steps. The movement comes first, on today's layout,
-because it can be judged on a real phone without touching how anyone finds a card.
+That is a large change, so it was split in two. The movement came first, on today's layout,
+because it can be judged on a real phone without touching how anyone finds a card. The two are
+still built in that order, on one branch, and released together.
 
 ## Decisions
 
@@ -56,8 +58,18 @@ fresh grid and restores its scroll (#59), and that waited for all three. So now:
   request, which used to come first;
 - the morph's guard runs after Nuxt's `navigation-repaint` guard, which waits 100 ms for a
   frame;
+- a card morphs only if it is already in memory. The screen is frozen during the swap, so
+  going forward to a card that has to be fetched opens it plainly when the answer arrives;
 - under reduced motion transitions are 0 s during the swap. The global rule's 0.01 ms applies
   to *every* property, so the grid's height was an animation waiting for a first tick.
+
+**Nor can a tap reach the page while a card moves.** For the 0.4 s of a view transition the
+browser sends every press to `<html>`, whatever `pointer-events` says. So:
+
+- the dialog ignores a press that began during the move; it took the second half of a double
+  tap for a press outside, and closed the card the first half had opened;
+- a tap on the list while a card shrinks back ends the movement and is repeated on the tile it
+  was aimed at. WebKit sends no click for such a tap, only the press and the release.
 
 ### D4. Foil strength is the card's rarity
 
@@ -69,7 +81,8 @@ fresh grid and restores its scroll (#59), and that waited for all three. So now:
 | full | UR, SEC, OUR, HR |
 
 Every opened card tilts. The rainbow and the light follow a mouse, or a sideways drag on touch
-(up and down still scrolls). Without either there is one pass of light on opening and, where
+(up and down still scrolls, two fingers still zoom, and while zoomed in a drag moves the page
+and the foil waits). Without either there is one pass of light on opening and, where
 CSS has scroll timelines, a shine that crosses the card as it scrolls. Reduced motion gets a
 still highlight.
 

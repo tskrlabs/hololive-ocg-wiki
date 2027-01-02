@@ -305,6 +305,10 @@ export const useCardQuery = () => {
     return card;
   }
 
+  /** Would `getCardByKey` answer without a request? */
+  const hasCardByKey = (imageKey: string, locale: Locales): boolean =>
+    byKeyCache.value.has(`key:${imageKey}:${locale}`);
+
   /**
    * Several cards by id, in the order asked for.
    *
@@ -469,6 +473,7 @@ export const useCardQuery = () => {
     loadMore,
     getCardById,
     getCardByKey,
+    hasCardByKey,
     getCardsByIds,
     getCardsByKeys,
     getCardsByCardNumber,

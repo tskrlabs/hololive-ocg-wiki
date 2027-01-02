@@ -14,6 +14,8 @@ import {
   MORPH_NAME,
   morphKind,
   morphMode,
+  passTapsThrough,
+  pressedDuringMorph,
   runMorph,
   visibleShare,
   waitFor,
@@ -268,6 +270,147 @@ describe("runMorph", () => {
     expect(copies).toBe(1);
     expect(document.querySelectorAll(".card-flight")).toHaveLength(0);
     expect(target!.style.visibility).toBe("");
+  });
+});
+
+/** A view transition that changes the page at once and keeps moving until told to stop. */
+function longTransition() {
+  let finish = () => {};
+  document.startViewTransition = ((update: () => Promise<void>) => {
+    const ready = Promise.resolve().then(update);
+    const finished = new Promise<void>((resolve) => { finish = resolve; });
+    return { ready, finished, skipTransition: () => finish() };
+  }) as unknown as typeof document.startViewTransition;
+  return () => finish();
+}
+
+describe("presses while a card moves", () => {
+  const html = document.documentElement;
+  let stop = () => {};
+  let finish = () => {};
+  let running: Promise<void>;
+
+  const press = (type: string, init: PointerEventInit = {}) =>
+    html.dispatchEvent(
+      new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, clientX: 5, clientY: 5, ...init }),
+    );
+  const browserClick = () =>
+    html.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1, clientX: 5, clientY: 5 }),
+    );
+
+  /** Start closing into a tile, and count the clicks that reach it. */
+  async function closing() {
+    finish = longTransition();
+    const { element } = dialog();
+    const target = tile(300);
+    const clicked = vi.fn((event: Event) => event.preventDefault());
+    target.link.addEventListener("click", clicked);
+    document.elementFromPoint = () => target.link;
+    running = runMorph({
+      kind: "close",
+      key: KEY,
+      mode: "transition",
+      navigate: () => { element.remove(); grid(target); },
+      listSettled: () => true,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    return clicked;
+  }
+
+  beforeEach(() => { stop = passTapsThrough(); });
+  afterEach(async () => {
+    finish();
+    await running;
+    stop();
+    document.body.replaceChildren();
+    Reflect.deleteProperty(document, "startViewTransition");
+    Reflect.deleteProperty(document, "elementFromPoint");
+  });
+
+  it("knows a press from during the move, even when asked after it", async () => {
+    await closing();
+    const during = { timeStamp: performance.now() };
+    expect(pressedDuringMorph(during)).toBe(true);
+    finish();
+    await running;
+    expect(pressedDuringMorph(during)).toBe(true);
+    expect(pressedDuringMorph({ timeStamp: performance.now() + 1 })).toBe(false);
+  });
+
+  it("gives a tap to the tile under it once, with the browser's click (Chromium)", async () => {
+    const clicked = await closing();
+    press("pointerdown");
+    press("pointerup");
+    browserClick();
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(clicked).toHaveBeenCalledOnce();
+  });
+
+  it("gives it once without one too (WebKit), and swallows a late one", async () => {
+    const clicked = await closing();
+    press("pointerdown");
+    press("pointerup");
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(clicked).toHaveBeenCalledOnce();
+    browserClick();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(clicked).toHaveBeenCalledOnce();
+  });
+
+  it("does not take a scroll for a tap", async () => {
+    const clicked = await closing();
+    press("pointerdown");
+    press("pointercancel");
+    press("pointerdown");
+    press("pointerup", { clientY: 90 });
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(clicked).not.toHaveBeenCalled();
+  });
+
+  it("gives the second half of a double tap to nobody while a card opens", async () => {
+    finish = longTransition();
+    const source = tile(300);
+    grid(source);
+    const clicked = vi.fn();
+    source.link.addEventListener("click", clicked);
+    document.elementFromPoint = () => source.link;
+    running = runMorph({
+      kind: "open", key: KEY, mode: "transition", navigate: () => void dialog(), listSettled: () => true,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    press("pointerdown");
+    press("pointerup");
+    browserClick();
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(clicked).not.toHaveBeenCalled();
+  });
+});
+
+describe("a cancelled run", () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+    Reflect.deleteProperty(document, "startViewTransition");
+  });
+
+  it("names nothing after it was cancelled", async () => {
+    longTransition();
+    grid(tile(300));
+    const first = runMorph({
+      kind: "open",
+      key: KEY,
+      mode: "transition",
+      // The art arrives late, after the second run has taken over.
+      navigate: () => void setTimeout(dialog, 40),
+      listSettled: () => true,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    const second = runMorph({
+      kind: "open", key: "hBP02/none", mode: "instant", navigate: () => {}, listSettled: () => true,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(named()).toEqual([]);
+    await Promise.all([first, second]);
   });
 });
 

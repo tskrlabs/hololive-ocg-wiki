@@ -33,6 +33,15 @@ const dressed = ref(false);
 /** A pointer is on the card. */
 const lit = ref(false);
 
+/**
+ * The reader has pinched in. A sideways drag then moves around the zoomed page, so the foil
+ * gives it up; otherwise the card's edges could not be reached.
+ */
+const zoomed = ref(false);
+const onZoom = () => {
+  zoomed.value = (window.visualViewport?.scale ?? 1) > 1.01;
+};
+
 let aim: Aim = { x: 0, y: 0 };
 let target: Aim = { x: 0, y: 0 };
 let request = 0;
@@ -70,6 +79,7 @@ function rest() {
 
 function onPointerMove(event: PointerEvent) {
   if (moving.value || !frame.value || isCalm()) return;
+  if (zoomed.value && event.pointerType !== "mouse") return;
   // The frame, not the face: the face is tilted, so its box moves under the pointer and the
   // tilt would chase itself.
   target = aimAt(event.clientX, event.clientY, frame.value.getBoundingClientRect());
@@ -128,6 +138,8 @@ const queueSweep = (delay: number) => {
 };
 
 onMounted(() => {
+  onZoom();
+  window.visualViewport?.addEventListener("resize", onZoom);
   if (!moving.value) queueSweep(300);
 });
 watch(moving, (now) => {
@@ -135,6 +147,7 @@ watch(moving, (now) => {
 });
 
 onBeforeUnmount(() => {
+  window.visualViewport?.removeEventListener("resize", onZoom);
   clearTimeout(sweepTimer);
   cancelAnimationFrame(request);
 });
@@ -147,6 +160,7 @@ watch(() => props.src, () => { failed.value = false; });
   <div
     ref="frame"
     class="card-art"
+    :class="{ zoomed }"
     :data-card-hero="cardKey"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
@@ -165,7 +179,6 @@ watch(() => props.src, () => { failed.value = false; });
         width="400"
         height="559"
         decoding="sync"
-        draggable="false"
         @error="failed = true"
       />
       <span

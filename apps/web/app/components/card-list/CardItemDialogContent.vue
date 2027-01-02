@@ -12,6 +12,7 @@
  * inside itself, and still does not touch the URL; pushing history is commit 9's job.
  */
 import { ExternalLink } from "lucide-vue-next";
+import { pressedDuringMorph } from "@/composables/cardMorph";
 import type { Card } from "@/types/card";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -19,11 +20,17 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 defineProps<{
   item: Card;
 }>();
+
+/** The second half of a double tap is not a press outside the card it opened. */
+const onPressOutside = (event: CustomEvent<{ originalEvent: PointerEvent }>) => {
+  if (pressedDuringMorph(event.detail.originalEvent)) event.preventDefault();
+};
 </script>
 
 <template>
   <DialogContent
     hide-top-right-close
+    @pointer-down-outside="onPressOutside"
     class="grid-rows-[auto_minmax(0,1fr)_auto] p-0 max-h-[90dvh] sm:max-w-lg md:max-w-2xl lg:max-w-4xl"
   >
     <!--

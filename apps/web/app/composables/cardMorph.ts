@@ -144,7 +144,12 @@ export async function waitFor(condition: () => boolean, timeout: number): Promis
   }
 }
 
-/** The longest the screen may hold still while the other side is built. */
+/**
+ * The longest the screen may hold still while the other side is **built**.
+ *
+ * ⚠️ Never a wait for data. The plugin only starts a morph for a card that is already in
+ * memory, so what this covers is the time a slow phone needs to mount the page.
+ */
 const SWAP_TIMEOUT = 700;
 
 export interface MorphContext {
@@ -163,13 +168,16 @@ async function arrival({ kind, key, listSettled }: MorphContext): Promise<HTMLEl
   if (kind === "open") {
     await waitFor(() => dialogArt(key) !== null, SWAP_TIMEOUT);
     const art = visibleDialogArt(key);
-    // The tile just showed this image, so it is in memory. Waiting for the decode stops the
-    // new snapshot from being taken of an empty frame; the cap is for a cold forward.
+    // The tile just showed this image, so it is in memory, and waiting for the decode stops
+    // the new snapshot from being taken of an empty frame. One that still has to download is
+    // not waited for: the screen is frozen here.
     const image = art?.querySelector("img");
-    await Promise.race([
-      image?.decode().catch(() => {}),
-      new Promise((resolve) => setTimeout(resolve, 120)),
-    ]);
+    if (image?.complete) {
+      await Promise.race([
+        image.decode().catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 120)),
+      ]);
+    }
     return art;
   }
   await waitFor(() => dialogArt(key) === null && listSettled(), SWAP_TIMEOUT);
@@ -177,8 +185,126 @@ async function arrival({ kind, key, listSettled }: MorphContext): Promise<HTMLEl
   return tileArt(key);
 }
 
-/** Clears up after the previous run if a new one starts before it has finished. */
-let current: { cancel: () => void } | null = null;
+interface Run {
+  kind: MorphKind;
+  /** Stop here: nothing moves any more and nothing stays named. */
+  cancel: () => void;
+  /** The page is in its new state, whether or not the card is still moving. */
+  swapped: Promise<void>;
+}
+
+/** The run on screen. A new one clears up after it if it has not finished. */
+let current: Run | null = null;
+
+/** When the last run ended, on the clock `event.timeStamp` uses. */
+let lastEnd = Number.NEGATIVE_INFINITY;
+
+/**
+ * Did this press start while a card was moving?
+ *
+ * ⚠️ While a view transition runs, the browser sends every press to `<html>`, wherever it
+ * lands: the page is a picture then. To the dialog that is a press outside, so the second half
+ * of a double tap closed the card the first half had opened.
+ *
+ * Asked about the press and not about now, because a touch is only reported to the dialog once
+ * the finger is up, which can be after the card has come to rest.
+ */
+export function pressedDuringMorph(event: { timeStamp: number }): boolean {
+  return current !== null || event.timeStamp <= lastEnd;
+}
+
+/** How far a finger may wander and still be tapping, and how long it may stay. */
+const TAP_DISTANCE = 10;
+const TAP_TIME = 700;
+
+/** How long after a release a click still belongs to it. */
+const CLICK_WAIT = 60;
+
+/**
+ * Give a tap on the list to what it was aimed at, when the card was still shrinking back.
+ *
+ * The list is on screen and looks ready from the first frame, but for 0.4 s the browser hands
+ * its taps to `<html>`. So the tap ends the movement and is repeated on the live page. Only for
+ * closing: a second tap while a card *opens* is half a double tap, and has nowhere to go.
+ *
+ * ⚠️ Chromium follows such a tap with a click on `<html>`. WebKit sends the press and the
+ * release and then nothing, so there the tap has to be recognised from those two. A scroll is
+ * not a tap: it ends in `pointercancel`, or too far away.
+ *
+ * @returns a function that stops listening
+ */
+export function passTapsThrough(): () => void {
+  interface Tap {
+    run: Run;
+    x: number;
+    y: number;
+    time: number;
+    timer?: ReturnType<typeof setTimeout>;
+    repeated?: boolean;
+  }
+  let tap: Tap | null = null;
+
+  const drop = () => {
+    clearTimeout(tap?.timer);
+    tap = null;
+  };
+
+  const repeat = async (on: Tap) => {
+    clearTimeout(on.timer);
+    on.repeated = true;
+    await on.run.swapped;
+    on.run.cancel();
+    const target = document.elementFromPoint(on.x, on.y);
+    if (!(target instanceof HTMLElement)) return;
+    target
+      .closest<HTMLElement>("a, button, input, select, textarea")
+      ?.focus({ preventScroll: true });
+    target.click();
+  };
+
+  const onPress = (event: PointerEvent) => {
+    drop();
+    if (current?.kind !== "close" || event.target !== document.documentElement) return;
+    if (!event.isPrimary || event.button !== 0) return;
+    tap = { run: current, x: event.clientX, y: event.clientY, time: event.timeStamp };
+  };
+
+  const onRelease = (event: PointerEvent) => {
+    if (!tap || !event.isPrimary) return;
+    const distance = Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+    if (distance > TAP_DISTANCE || event.timeStamp - tap.time > TAP_TIME) return drop();
+    const released = tap;
+    released.timer = setTimeout(() => void repeat(released), CLICK_WAIT);
+  };
+
+  const onClick = (event: MouseEvent) => {
+    // `detail` is 0 for `element.click()`, which is what `repeat` itself sends.
+    if (!tap || event.detail === 0) return;
+    const clicked = tap;
+    drop();
+    if (clicked.repeated) {
+      // The browser's own click, arriving after the tap was already acted on.
+      event.stopPropagation();
+      event.preventDefault();
+    } else if (event.target === document.documentElement) {
+      event.stopPropagation();
+      void repeat(clicked);
+    }
+    // Otherwise the card came to rest under the finger and the click found its own target.
+  };
+
+  const listeners = [
+    ["pointerdown", onPress],
+    ["pointerup", onRelease],
+    ["pointercancel", drop],
+    ["click", onClick],
+  ] as [string, EventListener][];
+  for (const [type, listener] of listeners) window.addEventListener(type, listener, true);
+  return () => {
+    drop();
+    for (const [type, listener] of listeners) window.removeEventListener(type, listener, true);
+  };
+}
 
 /**
  * Run one morph. Resolves when nothing is moving any more.
@@ -197,12 +323,17 @@ export async function runMorph(context: MorphContext): Promise<void> {
       : null;
 
   let cancelled = false;
+  let swapped = () => {};
   const undo: (() => void)[] = [];
-  const run = {
+  const run: Run = {
+    kind,
     cancel: () => {
       cancelled = true;
       undo.splice(0).forEach((step) => step());
     },
+    swapped: new Promise((resolve) => {
+      swapped = resolve;
+    }),
   };
   current = run;
   root.dataset.cardMorph = mode;
@@ -211,16 +342,19 @@ export async function runMorph(context: MorphContext): Promise<void> {
     if (mode === "instant") {
       context.navigate();
       await arrival(context);
+      swapped();
       // The dialog's entrance has to be over before the marker that silences it goes.
       if (kind === "open") await new Promise((resolve) => setTimeout(resolve, 250));
     } else if (mode === "flight") {
       await fly(context, source, undo, () => cancelled);
     } else {
-      await transition(context, source, undo);
+      await transition(context, source, undo, () => cancelled, swapped);
     }
   } finally {
+    swapped();
     if (current === run) {
       current = null;
+      lastEnd = performance.now();
       run.cancel();
       delete root.dataset.cardMorph;
     }
@@ -231,6 +365,8 @@ async function transition(
   context: MorphContext,
   source: HTMLElement | null,
   undo: (() => void)[],
+  isCancelled: () => boolean,
+  swapped: () => void,
 ) {
   const name = (element: HTMLElement) => {
     element.style.viewTransitionName = MORPH_NAME;
@@ -249,7 +385,10 @@ async function transition(
     clearSource?.();
     context.navigate();
     const target = await arrival(context);
-    if (target && context.mode === "transition") name(target);
+    // Cancelled while the page was changing: the clean-up has already run, so a name given
+    // now would stay behind and abort the next transition.
+    if (target && context.mode === "transition" && !isCancelled()) name(target);
+    swapped();
   });
   undo.push(() => running.skipTransition());
 

@@ -49,9 +49,9 @@ function fromLiveApi(url) {
     body: Buffer.from(await response.arrayBuffer()),
   }));
   answers.set(url, answer);
-  // A failure is not an answer worth keeping.
+  // Only a success is worth keeping: a 404 can be fixed and a 429 passes.
   answer.then(
-    ({ status }) => status >= 500 && answers.delete(url),
+    ({ status }) => (status < 200 || status > 299) && answers.delete(url),
     () => answers.delete(url),
   );
   return answer;

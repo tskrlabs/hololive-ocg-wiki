@@ -56,16 +56,7 @@ export const useCardRoute = () => {
    * that reads it (`CardRouteDialog`, above `<NuxtPage>`) are in different trees — the
    * same split that forced the dialog out of the list in the first place.
    */
-  const { lastOpenedKey, openingKey } = useCardMorphState();
-
-  /**
-   * The card as the list already had it, to show while the full one loads (ADR 0017 D3).
-   *
-   * List responses leave out the Q&A and nothing else, so this is the whole card bar its
-   * last block. Without it the dialog waits for a request before it can appear at all, and
-   * a card cannot grow out of a tile into a dialog that is not there yet.
-   */
-  const preview = useState<Card | null>("cardPreview", () => null);
+  const { lastOpenedKey, openingKey, preview } = useCardMorphState();
 
   /**
    * Whether a card dialog should be open, and for which key.

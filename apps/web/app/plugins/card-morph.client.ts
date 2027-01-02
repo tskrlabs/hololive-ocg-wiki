@@ -13,15 +13,24 @@ import {
   type NavigationGuardWithThis,
 } from "vue-router";
 
-import { morphKind, morphMode, dialogArt, runMorph } from "~/composables/cardMorph";
+import {
+  dialogArt,
+  morphKind,
+  morphMode,
+  passTapsThrough,
+  runMorph,
+} from "~/composables/cardMorph";
 import { cardKeyFromPath, isOverlayEntry } from "~/composables/useCardRoute";
+import type { Card, Locales } from "~/types/card";
 
 export default defineNuxtPlugin(() => {
   const router = useRouter();
-  const { moving, openingKey, lastOpenedKey } = useCardMorphState();
+  const { moving, openingKey, lastOpenedKey, preview } = useCardMorphState();
   const scrollMemory = useGridScrollMemory();
   const cardQuery = useCardQuery();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  passTapsThrough();
 
   /** The history entry a back or forward is landing on, until that navigation ends. */
   let popped: { overlay: boolean; uaTransition: boolean } | null = null;
@@ -60,6 +69,17 @@ export default defineNuxtPlugin(() => {
         cardQuery.cards.value.length,
       );
       lastOpenedKey.value = key;
+
+      // ⚠️ A card that has to be fetched does not morph. The screen is frozen while the page
+      // changes, and a request can take seconds. The dialog opens when the answer is here.
+      // A click always has its card; forward usually finds it in the list.
+      const locale = to.path.split("/")[1]!;
+      const inMemory = (card: Card | null | undefined) =>
+        card?.image_key === key && card.locale === locale;
+      if (!inMemory(preview.value)) {
+        preview.value = cardQuery.cards.value.find(inMemory) ?? null;
+      }
+      if (!preview.value && !cardQuery.hasCardByKey(key, locale as Locales)) return;
     }
 
     const mode = morphMode({
