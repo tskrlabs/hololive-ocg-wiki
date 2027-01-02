@@ -32,6 +32,88 @@
       "note": "#27 — the rule matches on a card-name substring, and every locale translates those card names (Gaming PC / 電競電腦), so leaving `パソコン` here made the rule unfollowable: no card on the site displays that string."
     },
     {
+      "kind": "qa",
+      "source": {
+        "title": "Q242（2024.12.12）",
+        "question": "hBP02-032〈宝鐘マリン〉の《ブルームエフェクト》「宝鐘の海賊団」の、「自分のブルームエフェクト「宝鐘の海賊団」はターンに1回しか使えない。」とは、[ターンに1回]とどう違うのですか？",
+        "answer": "[ターンに1回]とは、その能力ごとにターンに1回しか使えないという意味ですが、《ブルームエフェクト》「宝鐘の海賊団」はこの名称の《ブルームエフェクト》自体がターンに1回しか使えないという意味になります。例としてhBP02-032〈宝鐘マリン〉が既に《ブルームエフェクト》「宝鐘の海賊団」を使った状態でステージにいるときに、再度hBP02-032〈宝鐘マリン〉にBloomしても、《ブルームエフェクト》「宝鐘の海賊団」は発揮しません。",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]",
+          "card_number": [
+            "hBP02-032"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q242（2024.12.12）",
+        "question": "Pada 《Bloom Effect》 \"Kru bajak laut Houshou\" milik hBP02-032〈Houshou Marine〉, apa perbedaan antara \"Bloom Effect milikmu 'Kru bajak laut Houshou' hanya bisa digunakan 1 kali per giliran.\" dengan [1 kali per giliran]?",
+        "answer": "[1 kali per giliran] berarti setiap kemampuan tersebut hanya bisa digunakan 1 kali per giliran, tetapi 《Bloom Effect》 \"Kru bajak laut Houshou\" berarti 《Bloom Effect》 dengan nama ini sendiri hanya bisa digunakan 1 kali per giliran. Sebagai contoh, jika hBP02-032〈Houshou Marine〉 sudah berada di Stage setelah menggunakan 《Bloom Effect》 \"Kru bajak laut Houshou\", lalu di-Bloom lagi menjadi hBP02-032〈Houshou Marine〉, maka 《Bloom Effect》 \"Kru bajak laut Houshou\" tidak akan aktif.",
+        "related_cards": {
+          "raw_html": "[hBP02-032 ： 宝鐘マリン]",
+          "card_number": [
+            "hBP02-032"
+          ]
+        }
+      },
+      "note": "#81: stray backslashes, and the skill under another name than its card."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q370（2025.04.28）",
+        "question": "自分のhBP01-081〈星街すいせい〉のアーツ「輝く彗星」を使い、hBP01-116〈うぱお〉が付いているセンターホロメンの〈天音かなた〉をダウンさせました。その後ダウン処理を行い、自分のhBP01-007〈星街すいせい〉のSP推しスキル「シューティングスター」を使い、相手のバックホロメンのhBP01-116〈うぱお〉が付いているバックホロメンの〈天音かなた〉をダウンさせました。この場合、それぞれのhBP01-116〈うぱお〉の能力はいつ処理されますか？",
+        "answer": "処理の優先順位として、ルールとして処理されるもの（ダウン処理など）が優先的にすべて処理されます。次にターンプレイヤー側で処理すべき能力（使った時に発揮される能力など）が優先的にすべて処理されます。そして最後に、非ターンプレイヤー側で処理すべき能力（ダメージを与えられた時に発揮される能力など）がすべて処理されます。hBP01-116〈うぱお〉は非ターンプレイヤー側で処理すべき能力となるため、すべて最後に処理されます。",
+        "related_cards": {
+          "raw_html": "[hBP01-007 ： 星街すいせい]\n[hBP01-116 ： うぱお]\n[hBP01-081 ： 星街すいせい]",
+          "card_number": [
+            "hBP01-007",
+            "hBP01-116",
+            "hBP01-081"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q370（2025.04.28）",
+        "question": "Saya menggunakan Arts “Komet Bersinar” milik hBP01-081〈Hoshimachi Suisei〉 saya, lalu membuat 〈Amane Kanata〉 dari Center holomem lawan yang dipasangi hBP01-116〈Upao〉 menjadi Down. Setelah itu saya melakukan pemrosesan Down, lalu menggunakan skill oshi SP “Bintang Jatuh” milik hBP01-007〈Hoshimachi Suisei〉 saya, dan membuat 〈Amane Kanata〉 dari Back holomem lawan yang dipasangi hBP01-116〈Upao〉 menjadi Down. Dalam kasus ini, kapan kemampuan masing-masing hBP01-116〈Upao〉 diproses?",
+        "answer": "Dalam urutan prioritas pemrosesan, hal-hal yang diproses sebagai aturan (seperti pemrosesan Down) diproses semuanya terlebih dahulu. Berikutnya, kemampuan yang harus diproses di sisi pemain yang sedang giliran (seperti kemampuan yang aktif saat digunakan) diproses semuanya terlebih dahulu. Dan terakhir, kemampuan yang harus diproses di sisi pemain yang bukan sedang giliran (seperti kemampuan yang aktif saat menerima damage) diproses semuanya. Karena hBP01-116〈Upao〉 adalah kemampuan yang harus diproses di sisi pemain yang bukan sedang giliran, semuanya diproses paling akhir.",
+        "related_cards": {
+          "raw_html": "[hBP01-007 ： 星街すいせい]\n[hBP01-116 ： うぱお]\n[hBP01-081 ： 星街すいせい]",
+          "card_number": [
+            "hBP01-007",
+            "hBP01-116",
+            "hBP01-081"
+          ]
+        }
+      },
+      "note": "#81: named the Mascot twice and lost whose holomem it is."
+    },
+    {
+      "kind": "qa",
+      "source": {
+        "title": "Q429（2025.08.22）",
+        "question": "hBP04-094〈まいたけダンス〉は、ステージにエールが2枚付いている〈儒烏風亭らでん〉とエールが1枚付いているホロメンがいる時、〈儒烏風亭らでん〉にエールを1枚も付け替えずに使うことはできますか？",
+        "answer": "いいえ、できません。サポートカードは、指定されたカードを選ぶことができず、能力が発揮されても状況が変化しない場合は、使用することができません。",
+        "related_cards": {
+          "raw_html": "[hBP04-094 ： まいたけダンス]",
+          "card_number": [
+            "hBP04-094"
+          ]
+        }
+      },
+      "value": {
+        "title": "Q429（2025.08.22）",
+        "question": "Saat di Stage ada 〈Juufuutei Raden〉 yang memiliki 2 Cheer terpasang dan ada holomen lain yang memiliki 1 Cheer terpasang, apakah hBP04-094〈Tarian Maitake〉 bisa digunakan tanpa memindahkan 1 Cheer pun ke 〈Juufuutei Raden〉?",
+        "answer": "Tidak, tidak bisa. Support card tidak dapat digunakan jika kartu yang ditentukan tidak bisa dipilih dan keadaan tidak berubah meskipun kemampuannya aktif.",
+        "related_cards": {
+          "raw_html": "[hBP04-094 ： まいたけダンス]",
+          "card_number": [
+            "hBP04-094"
+          ]
+        }
+      },
+      "note": "#81: both conditions have to hold, not either."
+    },
+    {
       "kind": "skill_effect",
       "source": "[ターンに1回]自分のデッキから、カード名に「パソコン」を含むアイテム1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
       "value": "[Sekali per giliran] Ungkapkan 1 Item dari deckmu yang nama kartunya mengandung 「PC」, lalu tambahkan ke tanganmu. Kemudian kocok deckmu.",

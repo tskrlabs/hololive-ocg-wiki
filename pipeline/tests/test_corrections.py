@@ -323,7 +323,7 @@ class TestTheCommittedFile:
 
     def test_the_f003_strings_are_committed(self):
         tc = C.Corrections.load("tc")
-        by_source = {c.source: c.value for c in tc.items}
+        by_source = {c.source: c.value for c in tc.items if isinstance(c.source, str)}
 
         assert by_source["おつルーナ"] == "辛苦啦露娜～"
         assert by_source["ぐっどないと～"] == "晚安～"
