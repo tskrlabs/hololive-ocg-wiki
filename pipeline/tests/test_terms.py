@@ -1,7 +1,7 @@
 """Tests for the term list and the check that reads translations against it.
 
 Two halves. The committed `glossary/terms.json` has to stay usable and has to follow the
-owner's rule, and the check has to flag wordings without tripping over names.
+maintainer's rule, and the check has to flag wordings without tripping over names.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ class TestTheCommittedList:
                 assert [w.listed for w in found] == [True], (term.id, locale, choice.use)
 
     def test_the_listed_wording_is_the_one_on_most_pages(self, terms):
-        """The owner's rule (ADR 0016). An exception must say why in a `note`."""
+        """The maintainer's rule (ADR 0016). An exception must say why in a `note`."""
         for term in terms.terms:
             for locale, choice in term.choices.items():
                 listed = next(w for w in choice.wordings if w.listed)
