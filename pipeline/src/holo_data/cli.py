@@ -59,6 +59,8 @@ from . import migrate_images as migrate_module
 from . import notices as notices_module
 from . import paths, r2, transform, verify as verify_module
 from . import publish as publish_module
+from . import spotlight as spotlight_module
+from . import updates as updates_module
 from . import verify_images as verify_images_module
 from .scrape import card_list, extract, fetch
 from .scrape import report as scrape_report
@@ -910,7 +912,7 @@ def build(
 
     # The dropdown values for /api/filter-options. Built here, beside the data they
     # summarise, so they can never describe a different cards.json than the one shipped.
-    options = build_module.save_filter_options(collection, ["ja", *locales])
+    options = build_module.save_filter_options(collection, ["ja", *locales], cache_v2)
     typer.echo(
         f"✓ wrote {len(options)} filter-options files — "
         f"{sum(options.values()) / 1024:.0f} KB total"
@@ -926,6 +928,45 @@ def build(
         f"{urls_size / 1024:.0f} KB"
     )
     typer.echo("  commit it — `make check` fails if it is stale")
+
+    _save_look(collection, cache_v2)
+
+
+def _save_look(collection, cache_v2) -> None:
+    """The colours, the newest set and the copy limits (ADR 0017).
+
+    Last, and never fatal: the cards are built, and the site draws without any of this.
+    """
+    try:
+        look = spotlight_module.save(collection, cache_v2, _progress("colours"))
+    except Exception as exc:  # noqa: BLE001 — a page colour must not fail a card update
+        typer.echo("")
+        typer.echo(f"⚠ no new colours or newest set: {exc}", err=True)
+        typer.echo("  The cards are fine to publish. The site keeps the old look.", err=True)
+        return
+
+    typer.echo(
+        f"✓ wrote {paths.card_tints_json()} — colours for {look.tints} cards, "
+        f"{look.new_tints} new"
+    )
+    if look.no_image:
+        typer.echo(
+            f"  ⚠ {len(look.no_image)} without an image get the neutral colour. Run "
+            "`holo-data images`, then `build` again.",
+            err=True,
+        )
+    shown = look.featured
+    typer.echo(
+        f"✓ wrote {paths.spotlight_json()} — newest set "
+        + (f"{shown.code} ({shown.name['ja']}), {len(shown.row)} in the row" if shown else "none")
+        + f", {look.limits} copy limits, {look.depth} with depth art"
+    )
+    if look.untranslated:
+        typer.echo(
+            f"  ⚠ the set's name is still Japanese in: {', '.join(look.untranslated)}. "
+            "It is in the next translation export.",
+            err=True,
+        )
 
 
 def _report_notices(synced: notices_module.SyncReport, archive_changed: bool) -> None:
@@ -978,6 +1019,65 @@ def _report_set_aside(entries: list[dict]) -> None:
         if text:
             typer.echo(f"        {text[:120]}", err=True)
     typer.echo(f"  full entries: {paths.set_aside_json()}", err=True)
+
+
+# --- depth -------------------------------------------------------------------
+
+@app.command()
+def depth(
+    line: int = typer.Option(
+        None, help="Where the printed text begins, in percent. Default 55, or as approved."
+    ),
+    only: list[str] = typer.Option(None, help="Just these image keys."),
+    force: bool = typer.Option(False, help="Make the layers again."),
+    approve: bool = typer.Option(
+        False, "--approve", help="Approve the cards named with --only, after looking."
+    ),
+) -> None:
+    """Cut the character out of OUR art, for the cards that can lean (ADR 0017).
+
+    Optional, and never part of a card update: an unapproved card shows its plain art. Look at
+    every preview leaning both ways before approving. Leave a card out when text or a frame
+    crosses the character, when a piece of it is missing, or when the edge shows.
+    """
+    from . import depth as depth_module
+
+    collection = build_module.load()
+    if collection is None:
+        typer.echo("no cards.json — run `holo-data build` first", err=True)
+        raise typer.Exit(1)
+
+    approved = spotlight_module.approved_depth()
+    keys = [c.image_key for c in depth_module.candidates(collection.cards)]
+    if only:
+        unknown = [key for key in only if key not in keys]
+        if unknown:
+            typer.echo(f"not {depth_module.RARITY} cards: {', '.join(unknown)}", err=True)
+            raise typer.Exit(1)
+        keys = list(only)
+
+    if approve:
+        if not only:
+            typer.echo("name the cards you looked at with --only", err=True)
+            raise typer.Exit(1)
+        depth_module.approve({key: line or approved.get(key, 55) for key in keys})
+        typer.echo(f"✓ approved {len(keys)} card(s) — commit {paths.depth_approved_json()}")
+        return
+
+    cutter = depth_module.Cutter()
+    folder = paths.DEPTH_DIR / "preview"
+    folder.mkdir(parents=True, exist_ok=True)
+    for index, key in enumerate(keys):
+        at = line or approved.get(key, depth_module.DEFAULT_LINE)
+        made = depth_module.make(key, cutter, at, force)
+        target = folder / f"{key.replace('/', '_')}.webp"
+        if made or not target.exists():
+            depth_module.preview(key, at).save(target, quality=85)
+        typer.echo(
+            f"  {index + 1}/{len(keys)} {key}  {'made' if made else 'already there'}"
+            f"{'' if key in approved else '  not approved yet'}"
+        )
+    typer.echo(f"✓ previews in {folder}")
 
 
 # --- verify ------------------------------------------------------------------
@@ -1123,6 +1223,17 @@ def publish(
         f"  artifacts: {len(plan.artifact_uploads):5d} to upload, "
         f"{plan.artifacts_unchanged} unchanged"
     )
+
+    if plan.look_images:
+        typer.echo(
+            f"  {len(plan.look_images)} of the images are soft copies or depth layers"
+        )
+    if plan.incomplete_depth:
+        typer.echo(
+            f"  ⚠ {len(plan.incomplete_depth)} approved card(s) have no depth layers here or "
+            "in the bucket, and show their plain art. `holo-data depth` makes them.",
+            err=True,
+        )
 
     if plan.total_uploads == 0:
         typer.echo("✓ everything is already published — nothing to do")
@@ -1577,6 +1688,7 @@ def seed(
             pruned=plan.missing_ids if prune else (),
         )
         _upload_status(status)
+        _record_update(updates_module.from_plan(plan, collection.cards))
 
         typer.echo("")
         typer.echo(f"✓ seeded {len(plan.to_write)} card(s)")
@@ -1614,6 +1726,28 @@ def _upload_status(status: dict) -> None:
     except Exception as exc:  # noqa: BLE001 — a status page must not fail a good seed
         typer.echo(f"  status.json not uploaded: {exc}")
         typer.echo("  (the seed itself succeeded; re-upload with `holo-data publish`)")
+
+
+def _record_update(update) -> None:
+    """Add this run to the history and push it, as `_upload_status` does and as gently."""
+    log = updates_module.load()
+    grown = updates_module.record(log, update)
+    if grown is log:
+        return
+    path = updates_module.save(grown)
+    typer.echo(f"  ✓ updated {path} — commit it")
+    try:
+        config = r2.load_config()
+        r2.upload(
+            r2.client(config),
+            config.artifacts_bucket,
+            r2.UploadItem("updates.json", path, "new"),
+            r2.ARTIFACT_CACHE_CONTROL,
+        )
+        typer.echo("  uploaded updates.json to R2")
+    except Exception as exc:  # noqa: BLE001 — a status page must not fail a good seed
+        typer.echo(f"  updates.json not uploaded: {exc}")
+        typer.echo("  (the seed itself succeeded; `holo-data publish` uploads it too)")
 
 
 # --- status ------------------------------------------------------------------

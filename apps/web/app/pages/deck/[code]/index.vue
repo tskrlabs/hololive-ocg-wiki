@@ -1,70 +1,53 @@
 <script setup lang="ts">
-import { sectionByKey } from "~/composables/deckSections";
-import { toast } from "vue-sonner";
-import type { Deck } from "~/types/deck";
-import { Database, Scaling } from "lucide-vue-next";
+/**
+ * A deck from a link: to look at, and to save when the reader says so (ADR 0017 D6).
+ *
+ * ⚠️ The route and the code are frozen. Links to decks are in chats nobody can edit, back to the
+ * first version of the site, and `deckCode.decode` still reads all of them.
+ */
+import { Share2 } from "lucide-vue-next";
+
+import { decode } from "~/composables/deckCode";
+import { sameDeck } from "~/composables/decks-states";
 
 const { t, locale } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
 const decks = useDecks();
-const deck = ref<Deck | null>(null);
+const editor = useDeckEditor();
+const dialogs = useDialogs();
+const { go } = usePageNav();
+const { show } = useNotice();
+const { deckName } = useDeckNames();
 
-const compactModeState = ref(false);
+const code = computed(() => String(route.params.code ?? ""));
+const deck = computed(() => decode(code.value));
 
-// SEO meta tags
-const title = ref("Deck Detail Page");
-const description = ref(
-  "View and manage your Hololive OCG deck configuration."
-);
+/** What the reader already has under the same id. */
+const mine = computed(() => (deck.value ? decks.find(deck.value.id) : null));
+const isSaved = computed(() => !!deck.value && !!mine.value && sameDeck(mine.value, deck.value));
 
-onMounted(() => {
-  if (!route.params.code) {
-    toast.error(t("errors.deck.noCode"));
-    return;
-  }
-
-  const code = route.params.code as string;
-
-  const checked = decks.checkForDeckCode(code);
-
-  if (checked) {
-    deck.value = checked;
-
-    if (checked.name) {
-      if (checked.author) {
-        title.value = `${checked.name} by ${checked.author}`;
-        description.value = t("deck.seo.descriptionWithAuthor", {
-          deckName: checked.name,
-          author: checked.author,
-          mainCount: checked.mainCardIds.length,
-          yellCount: checked.yellCardIds.length,
-          oshiCount: checked.oshiCardIds.length,
-        });
-      } else {
-        title.value = checked.name;
-        description.value = t("deck.seo.description", {
-          deckName: checked.name,
-          mainCount: checked.mainCardIds.length,
-          yellCount: checked.yellCardIds.length,
-          oshiCount: checked.oshiCardIds.length,
-        });
-      }
-    }
-  } else {
-    // `duration: Infinity` was here, which made this the one toast in the app that never
-    // goes away — on a page that then renders nothing, so the message sat over an empty
-    // screen with the close button as the only exit (#57). The page's own empty state
-    // says the same thing and stays put, which is what a permanent condition wants; the
-    // toast reports the event and leaves.
-    toast.error(t("errors.deck.invalidCode"));
-  }
+const title = computed(() => {
+  if (!deck.value) return t("errors.deck.invalidCode");
+  const name = deckName(deck.value);
+  return deck.value.author ? `${name} by ${deck.value.author}` : name;
 });
-
+const description = computed(() => {
+  if (!deck.value) return t("errors.deck.invalidCodeDetail");
+  const counts = {
+    deckName: deckName(deck.value),
+    mainCount: deck.value.mainCardIds.length,
+    yellCount: deck.value.yellCardIds.length,
+    oshiCount: deck.value.oshiCardIds.length,
+  };
+  return deck.value.author
+    ? t("deck.seo.descriptionWithAuthor", { ...counts, author: deck.value.author })
+    : t("deck.seo.description", counts);
+});
 useSeoMeta({
   title,
   description,
-  robots: "noindex, nofollow", // Don't index dynamic deck pages
+  robots: "noindex, nofollow",
   ogTitle: title,
   ogDescription: description,
   ogType: "website",
@@ -72,144 +55,77 @@ useSeoMeta({
   twitterTitle: title,
   twitterDescription: description,
 });
+useHead({ htmlAttrs: { lang: locale.value } });
 
-useHead({
-  htmlAttrs: {
-    lang: locale.value,
-  },
-});
+const save = (how: "new" | "copy" | "replace") => {
+  if (!deck.value) return;
+  decks.saveShared(deck.value, how);
+  show(t(how === "replace" ? "Deck updated successfully" : "Deck imported successfully"), {
+    action: editor.undoAction(),
+  });
+  go(localePath("/deck"));
+};
+const openMine = () => {
+  decks.setCurrentDeck(deck.value!.id);
+  go(localePath("/deck"));
+};
 </script>
 
 <template>
-  <AppHeader>
-    <!--
-      Back to the grid, beside the header's wordmark (D27).
-
-      `localePath` rather than the bare `$router.push("/")` this was: `strategy: "prefix"`
-      means every locale's home has one, so pushing `/` sent a `ja` reader to the
-      unprefixed root — which is not a route. The composable was already imported here for
-      the card links and simply was not used on this one.
-    -->
-    <Button variant="ghost" size="sm" as-child>
-      <NuxtLink :to="localePath('/')">
-        <Database class="size-3 md:size-4" aria-hidden="true" />
-        {{ $t("Card List") }}
-      </NuxtLink>
-    </Button>
-  </AppHeader>
-
-  <!--
-    The shell is now exactly one viewport tall (#44), so the page no longer scrolls as a
-    whole and this region owns its own scrolling. `min-h-0` lets it shrink below its
-    content, which is what allows it to scroll rather than pushing the footer away.
-  -->
-  <main class="grow min-h-0 overflow-y-auto p-2 md:p-4">
-    <div v-if="deck" class="flex flex-col gap-2 md:gap-4">
-      <div class="flex gap-2">
-        <div
-          class="flex items-center grow border rounded-md px-2 md:px-3 py-1 bg-gray-100/95 dark:bg-gray-800/95"
-        >
-          <div class="flex items-center gap-2">
-            <h1 class="text-md md:text-lg font-semibold">{{ deck.name }}</h1>
-            <span
-              v-if="deck.author"
-              class="text-sm text-gray-500 dark:text-gray-400"
-            >
-              by {{ deck.author }}
-            </span>
-          </div>
-        </div>
-
-        <div class="flex items-center">
-          <Toggle size="lg" variant="outline" v-model="compactModeState">
-            <Scaling />
-            <span class="hidden md:inline"> {{ $t("Compact Mode") }} </span>
-          </Toggle>
-        </div>
-      </div>
-
-      <!--
-        `DeckDetailCompactModeCardList` was deleted here. It had been commented out at
-        this, its only call site — so it was dead code that `make check` still typechecked
-        and every reader still had to rule out. Compact mode is not lost: it is the
-        `is-compact-mode` prop below, which is what the toggle has actually driven.
-      -->
-      <div class="border rounded-lg p-2 md:p-3 flex flex-col gap-3">
-        <div class="flex items-center gap-2">
-          <div class="text-md md:text-lg font-semibold">
-            {{ $t("Oshi") }}
-          </div>
-          <DeckSectionBadge
-            :deck="deck"
-            :section="sectionByKey('oshi')"
-          />
-        </div>
-
-        <DeckDetailCardList
-          :card-ids="deck.oshiCardIds"
-          :is-compact-mode="compactModeState"
-        />
-      </div>
-
-      <div class="border rounded-lg p-2 md:p-3 flex flex-col gap-3">
-        <div class="flex items-center gap-2">
-          <div class="text-md md:text-lg font-semibold">
-            {{ $t("Main Deck") }}
-          </div>
-          <DeckSectionBadge
-            :deck="deck"
-            :section="sectionByKey('main')"
-          />
-        </div>
-
-        <DeckDetailCardList
-          :card-ids="deck.mainCardIds"
-          :is-compact-mode="compactModeState"
-        />
-      </div>
-
-      <div class="border rounded-lg p-2 md:p-3 flex flex-col gap-3">
-        <div class="flex items-center gap-2">
-          <div class="text-md md:text-lg font-semibold">
-            {{ $t("Yell Deck") }}
-          </div>
-          <DeckSectionBadge
-            :deck="deck"
-            :section="sectionByKey('yell')"
-          />
-        </div>
-
-        <DeckDetailCardList
-          :card-ids="deck.yellCardIds"
-          :is-compact-mode="compactModeState"
-        />
-      </div>
-    </div>
-
-    <!--
-      An undecodable code used to render an empty page under a toast that never expired
-      (#57). A deck code that does not decode is permanent, not retryable — so this says
-      so and offers the way out, the same shape the card page's 404 uses.
-    -->
-    <div
-      v-else
-      class="flex min-h-[50vh] flex-col items-center justify-center text-center"
-    >
-      <p class="text-xl font-medium">{{ $t("errors.deck.invalidCode") }}</p>
-      <p class="mt-1 text-sm text-muted-foreground">
-        {{ $t("errors.deck.invalidCodeDetail") }}
+  <div class="page">
+    <template v-if="deck">
+      <p><span class="state">{{ $t("deck.shared") }}</span></p>
+      <h1 class="page-title mt-2">{{ deckName(deck) }}</h1>
+      <p v-if="deck.author" class="mt-1 text-[17px] text-muted-foreground">
+        {{ $t("Author") }}: {{ deck.author }}
       </p>
-      <Button variant="outline" size="sm" class="mt-4" as-child>
-        <NuxtLink :to="localePath('/')">{{ $t("Card List") }}</NuxtLink>
-      </Button>
-    </div>
-  </main>
 
-  <AppFooter>
-    <AppFooterDeckDetailStatus />
+      <!-- The old site replaced the saved deck here without a word. -->
+      <div v-if="mine && !isSaved" class="ask" data-ask>
+        <b>{{ $t("deck.haveOther") }}</b>
+        <span>{{ $t("deck.nothingChangesYet") }}</span>
+      </div>
 
-    <div class="ml-auto flex items-center gap-2">
-      <AppFooterDeckDetailOptionsButton />
-    </div>
-  </AppFooter>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button v-if="isSaved" type="button" class="btn btn-primary" @click="openMine">
+          {{ $t("deck.alreadySaved") }}
+        </button>
+        <template v-else-if="mine">
+          <button type="button" class="btn btn-primary" @click="save('copy')">
+            {{ $t("deck.saveCopy") }}
+          </button>
+          <button type="button" class="btn" @click="save('replace')">
+            {{ $t("deck.replaceMine") }}
+          </button>
+        </template>
+        <button v-else type="button" class="btn btn-primary" @click="save('new')">
+          {{ $t("deck.saveToMine") }}
+        </button>
+        <button type="button" class="btn" @click="dialogs.open('share', `code:${code}`)">
+          <Share2 aria-hidden="true" />{{ $t("deck.share") }}
+        </button>
+      </div>
+      <DeckBody :deck="deck" readonly />
+    </template>
+
+    <template v-else>
+      <h1 class="page-title">{{ $t("errors.deck.invalidCode") }}</h1>
+      <p class="my-3">{{ $t("errors.deck.invalidCodeDetail") }}</p>
+      <button type="button" class="btn" @click="dialogs.open('import')">
+        {{ $t("deck.tryAnother") }}
+      </button>
+    </template>
+  </div>
 </template>
+
+<style scoped>
+.ask {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--foreground);
+  border-radius: 14px;
+  background: var(--card);
+}
+</style>

@@ -10,6 +10,7 @@ dependencies = ["holo-schema", "holo-pipeline"]
 # here and forward to the pipeline's own. Defined in both places rather than only here:
 # the pipeline package must still declare what *it* needs to be installable alone.
 publish = ["holo-pipeline[publish]"]
+depth = ["holo-pipeline[depth]"]
 
 [tool.uv.workspace]
 members = ["packages/schema", "pipeline"]

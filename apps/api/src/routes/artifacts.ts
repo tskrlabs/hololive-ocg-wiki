@@ -22,7 +22,14 @@ import { Hono } from "hono";
 import type { Context } from "hono";
 
 import type { Env } from "../types.ts";
-import { failure, INFO_TTL, NOTICES_TTL, STATUS_TTL } from "../lib/respond.ts";
+import {
+  failure,
+  INFO_TTL,
+  LOOK_MISSING_TTL,
+  LOOK_TTL,
+  NOTICES_TTL,
+  STATUS_TTL,
+} from "../lib/respond.ts";
 
 export const artifacts = new Hono<{ Bindings: Env }>();
 
@@ -113,3 +120,36 @@ artifacts.get("/notices", (c) => noticeList(c, "notices.json"));
  * version of this Worker was deployed.
  */
 artifacts.get("/notices/past", (c) => noticeList(c, "past-notices.json"));
+
+/**
+ * What the site knows beyond the cards (ADR 0017), or the empty version of it.
+ *
+ * Empty rather than a 404, for the reason the notices are: the site draws without any of
+ * these, and a card update published by an older pipeline leaves all three out. An error
+ * would only teach the client to ignore errors here.
+ */
+async function optional(
+  c: Context<{ Bindings: Env }>,
+  key: string,
+  empty: Record<string, unknown>,
+): Promise<Response> {
+  const object = await c.env.ARTIFACTS.get(key);
+  c.header("Cache-Control", `public, max-age=${object ? LOOK_TTL : LOOK_MISSING_TTL}`);
+  if (!object) return c.json({ schema_version: 1, ...empty });
+
+  c.header("Content-Type", "application/json; charset=utf-8");
+  return c.body(object.body);
+}
+
+/** `/api/spotlight`: the newest set, the copy limits that are not 4, the depth art. */
+artifacts.get("/spotlight", (c) =>
+  optional(c, "spotlight.json", { generated_at: null, copy_limits: {}, depth: {} }),
+);
+
+/** `/api/card-tints`: two colours per card. Large, so the site asks for it on its own. */
+artifacts.get("/card-tints", (c) =>
+  optional(c, "card-tints.json", { generated_at: null, tints: {} }),
+);
+
+/** `/api/updates`: what each card update changed, newest first. */
+artifacts.get("/updates", (c) => optional(c, "updates.json", { updates: [] }));

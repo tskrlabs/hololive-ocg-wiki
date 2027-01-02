@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "FeaturedSet": {
+      "additionalProperties": false,
+      "description": "The newest large set, for the row at the top of the card list.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "ja",
+              "en",
+              "tc",
+              "id",
+              "ko",
+              "th",
+              "es"
+            ]
+          },
+          "title": "Name",
+          "type": "object"
+        },
+        "card_count": {
+          "minimum": 1,
+          "title": "Card Count",
+          "type": "integer"
+        },
+        "row": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Row",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "card_count",
+        "row"
+      ],
+      "title": "FeaturedSet",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`spotlight.json`, served by `/api/spotlight`.",
+  "properties": {
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "featured": {
+      "$ref": "#/$defs/FeaturedSet"
+    },
+    "copy_limits": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Copy Limits",
+      "type": "object"
+    },
+    "depth": {
+      "additionalProperties": {
+        "maximum": 95,
+        "minimum": 20,
+        "type": "integer"
+      },
+      "title": "Depth",
+      "type": "object"
+    }
+  },
+  "required": [
+    "generated_at"
+  ],
+  "title": "Spotlight",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

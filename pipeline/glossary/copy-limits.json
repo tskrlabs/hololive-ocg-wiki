@@ -1,0 +1,9 @@
+{
+  "note": "Cards the official deck building rules limit to fewer than 4 copies. Cards with no limit are not listed: they say so themselves, and `holo-data build` reads it from the Japanese text.",
+  "source": "https://hololive-official-cardgame.com/rules/deck-building-rule/",
+  "read_on": "2027-01-02",
+  "limits": {
+    "hBP01-030": { "limit": 1, "since": "2026-06-19" },
+    "hBP07-101": { "limit": 1, "since": "2026-06-19" }
+  }
+}

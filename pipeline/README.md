@@ -17,6 +17,7 @@ holo-data import-translations  # replies -> the cache             (local, free)
 holo-data check-terms     # wordings outside the term list       (local, free)
 holo-data translate-units # the fallback: Poe API                ($$ — needs --confirm)
 holo-data build           # merge + validate -> cards.json       (local, free)
+holo-data depth           # optional: cut out OUR characters     (local, free; needs --extra depth)
 holo-data verify          # diff against v1's data               (local, free)
 holo-data verify-images   # coverage; --remote re-checks bytes   (local / ~2.4k reqs)
 holo-data status          # what is on disk right now
@@ -257,6 +258,24 @@ card update**, because nothing can rebuild it. See
   `build` carries it across, for ended notices too.
 - An entry with no card number that is not a known notice is left out, listed, and written to
   `build/set-aside.json` for review. An entry *with* a number still stops the build.
+
+## The site's look comes out of `build` too
+
+Colours per card (`tints.py`), the newest set, the copy limits and the soft pictures for its row
+(`spotlight.py`), and one line of history per update (`updates.py`, written by `seed`). See
+[ADR 0017](../docs/adr/0017-spotlight.md). Everything is optional for the site, so a failure
+here prints a warning and never stops a card update.
+
+`holo-data depth` is separate and by hand. It cuts the character out of an OUR card so the site
+can lean it, and writes a preview of each one leaning both ways. Look at every preview, then
+approve the good ones by name; only cards in `depth/approved.json` are used. The layers stay in
+`~/.holo-data/depth`, so any checkout on the same computer can publish them.
+
+```bash
+uv sync --extra depth
+uv run holo-data depth                              # layers and previews, ~2 s a card
+uv run holo-data depth --approve --only hBP10/hBP10-006_OUR
+```
 
 ## Working state
 

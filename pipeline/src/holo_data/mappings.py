@@ -113,3 +113,10 @@ LABELS: dict[str, list[str]] = {
     "arts": ["アーツ", "Arts", "arts"],
     "card_number": ["カードナンバー", "Card Number", "card_number"],
 }
+
+
+# --- Products ------------------------------------------------------------------
+
+#: `card_sets` mixes two things: the products a card came in, and the events it may be used
+#: in, which the official list prints with this in front.
+USABLE_CARDS_PREFIX = "【使用可能カード】"

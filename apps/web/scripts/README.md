@@ -1,6 +1,28 @@
 # Demo scripts
 
-Browser-console snippets for exercising states the UI cannot reach on its own.
+Ways to see what `make dev` cannot show on its own.
+
+## `phone-preview.mjs` — the site on a real phone, with the real cards
+
+```bash
+make phone        # builds the site, then prints the address to open on the phone
+```
+
+The phone has to be on the same network, and the computer's firewall has to allow Node. Cards
+come from the live site's public API, read only: nothing can be written and no credentials are
+used. `PORT=3200 make phone` if 3100 is taken.
+
+To judge the card effects (ADR 0017), open these from the grid rather than by link:
+
+| Foil | Cards |
+|---|---|
+| strongest | `hBP01-006` SEC, `hBP01-007` SEC: dark art shows foil best |
+| medium | `hBP01-014` RR |
+| lightest | `hBP01-020` R |
+| none, tilt only | `hBP01-011` C |
+
+Set the filter **Set code** to hBP01 to have them all near each other. Drag sideways on the
+opened card for the foil; scroll it for the shine.
 
 ## `demo-legacy-deck.js` — the ADR 0014 deck migration
 

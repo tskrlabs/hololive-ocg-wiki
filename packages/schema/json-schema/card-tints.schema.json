@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "`card-tints.json`, served by `/api/card-tints`.\n\n`image_key` to `[hue, chroma, hue, chroma]`. Lightness is never published: the site fixes\nit, so that text stays readable whatever the art is.",
+  "properties": {
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "tints": {
+      "additionalProperties": {
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+          {
+            "maximum": 359,
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "maximum": 400,
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "maximum": 359,
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "maximum": 400,
+            "minimum": 0,
+            "type": "integer"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Tints",
+      "type": "object"
+    }
+  },
+  "required": [
+    "generated_at"
+  ],
+  "title": "CardTints",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -39,6 +39,10 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Iterator, Literal
 
+from holo_schema.enums import LOCALE_VALUES, SOURCE_LOCALE
+
+from ..mappings import USABLE_CARDS_PREFIX
+
 # Every field kind that gets translated, and whether it is a short label or prose.
 #
 # The distinction drives prompt selection: labels are titles (keep them punchy, preserve
@@ -50,6 +54,7 @@ LABEL_KINDS = (
     "keyword_name",
     "skill_name",
     "skill_timing",
+    "set_name",
 )
 PROSE_KINDS = (
     "ability_text",
@@ -64,7 +69,7 @@ ALL_KINDS = (*LABEL_KINDS, *PROSE_KINDS, QA_KIND)
 
 Kind = Literal[
     "card_name", "tag", "art_name", "keyword_name", "skill_name", "skill_timing",
-    "ability_text", "extra", "art_effect", "keyword_effect", "skill_effect", "qa",
+    "set_name", "ability_text", "extra", "art_effect", "keyword_effect", "skill_effect", "qa",
 ]
 
 
@@ -202,23 +207,43 @@ def collect(cards: list[dict[str, Any]], source_locale: str = "ja") -> dict[str,
     art occurrences" is the number worth reporting.
     """
     units: dict[str, Unit] = {}
+    decided = _decided_sets()
+
+    def add(kind: str, value: Any, context: Context) -> None:
+        key = unit_key(kind, value)
+        existing = units.get(key)
+        if existing is None:
+            units[key] = Unit(kind=kind, value=value, context=context, occurrences=1)
+        else:
+            existing.occurrences += 1
 
     for card in cards:
+        # Product names, so the newest set has a name to show in every language (ADR 0017).
+        # Not for a product the glossary already names, which is where a person's choice is.
+        for name in card.get("card_sets") or []:
+            if name not in decided and not name.startswith(USABLE_CARDS_PREFIX):
+                add("set_name", name, Context())
+
         translation = (card.get("translations") or {}).get(source_locale)
         if not translation:
             continue
 
         for kind, value, context in iter_fields(translation):
-            key = unit_key(kind, value)
-            existing = units.get(key)
-            if existing is None:
-                units[key] = Unit(
-                    kind=kind, value=value, context=context, occurrences=1
-                )
-            else:
-                existing.occurrences += 1
+            add(kind, value, context)
 
     return units
+
+
+def _decided_sets() -> set[str]:
+    """Products the glossary names in every language we translate into."""
+    from ..glossary import load_all  # here: the glossary package imports this one's masks
+
+    targets = [locale for locale in LOCALE_VALUES if locale != SOURCE_LOCALE]
+    return {
+        name
+        for name, entry in load_all()["sets"].entries.items()
+        if all(entry.has(locale) for locale in targets)
+    }
 
 
 @dataclass

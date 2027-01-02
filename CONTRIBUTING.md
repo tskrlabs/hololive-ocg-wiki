@@ -143,6 +143,9 @@ fix a button label.**
 `make preview` rehearses production — the Worker serving the site and the API on one port —
 and is worth running for anything that touches routing or the API.
 
+`make phone` serves the built site to a phone on your network with the real cards, read only.
+It is the one to use for anything you have to feel: scrolling, touch, animation.
+
 **`make check` is the authoritative bar, and it is run before merging.** If you cannot run
 all of it, that is fine: run what applies and say so in the PR.
 

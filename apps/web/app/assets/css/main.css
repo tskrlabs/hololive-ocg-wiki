@@ -9,6 +9,7 @@
  *
  * What animates, and nothing else: skeleton shimmer (1.5s, `--muted`), drawer and dialog
  * (200ms ease-out transform + opacity), tile hover (120ms). Grid updates do not animate.
+ * The opened card is the exception, and has its own file: `card-effects.css` (ADR 0017).
  * Every duration here is overridden by the `prefers-reduced-motion` rule in `tailwind.css`.
  */
 

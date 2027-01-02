@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-07-25T00:00:00Z",
+  "schema_version": 1,
+  "featured": {
+    "code": "hBP01",
+    "name": {
+      "ja": "ブースターパック「ブルーミングレディアンス」",
+      "en": "Booster Pack \"Blooming Radiance\"",
+      "tc": "擴充包「Blooming Radiance」",
+      "id": "Booster Pack \"Blooming Radiance\"",
+      "ko": "부스터 팩 \"Blooming Radiance\"",
+      "th": "บูสเตอร์แพ็ค \"Blooming Radiance\"",
+      "es": "Booster Pack \"Blooming Radiance\""
+    },
+    "card_count": 7,
+    "row": [
+      "hBP01/hBP01-006_SEC",
+      "hBP01/hBP01-001_OUR",
+      "hBP01/hBP01-014_UR"
+    ]
+  },
+  "copy_limits": {
+    "hBP01-028": 0,
+    "hBP01-030": 1,
+    "hBP07-101": 1
+  },
+  "depth": {}
+}

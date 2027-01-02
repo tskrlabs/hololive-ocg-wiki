@@ -8,44 +8,23 @@
   "Close": "Close",
   "Search": "Search",
   "Copied": "Copied",
-  "Expand": "Expand",
-  "Collapse": "Collapse",
   "Oshi": "Oshi",
   "Main Deck": "Main Deck",
-  "Yell Deck": "Yell Deck",
-  "Select one deck to edit": "Select one deck to edit",
   "Options": "Options",
-  "Copy Deck Code URL": "Copy Deck Code URL",
-  "Go to Detail Page": "Go to Detail Page",
   "Delete": "Delete",
   "Sure?": "Sure?",
-  "Cancel": "Cancel",
-  "Deck name is required.": "Deck name is required.",
-  "Deck created successfully!": "Deck created successfully!",
   "New Deck": "New Deck",
   "Deck Name": "Deck Name",
   "Author": "Author",
-  "Create Deck": "Create Deck",
   "Card List": "Card List",
-  "Saved In Local Storage": "Saved In Local Storage",
-  "Can Import/Update This Deck": "Can Import/Update This Deck",
-  "Import This Deck": "Import This Deck",
   "Official Site": "Official Site",
-  "No cards to display": "No cards to display",
-  "Invalid deck code": "Invalid deck code",
   "Deck updated successfully": "Deck updated successfully",
   "Deck imported successfully": "Deck imported successfully",
-  "Failed to import deck from code": "Failed to import deck from code",
-  "Compact Mode": "Compact Mode",
   "Applying filters": "Applying filters",
   "Loading cards": "Loading cards",
-  "Loading more cards": "Loading more cards",
   "No cards found": "No cards found",
-  "Showing {count} of {total} cards": "Showing {count} of {total} cards",
   "Try adjusting your filters": "Try adjusting your filters",
-  "No filter changes detected, skipping filter application": "No filter changes detected, skipping filter application",
   "Filter": "Filter",
-  "Filtering": "Filtering",
   "Loading": "Loading",
   "Change name": "Change name",
   "Change tag": "Change tag",
@@ -54,7 +33,6 @@
   "Apply Filters": "Apply Filters",
   "No Changes": "No Changes",
   "Same Number Cards": "Same Number Cards",
-  "No other cards found with the same number": "No other cards found with the same number",
   "Search cards": "Search cards",
   "fields": {
     "name": "Name",
@@ -70,14 +48,10 @@
     "tags": "Tags",
     "extra": "Extra",
     "arts": "Arts",
-    "keyword": "Keyword",
     "oshiStageSkill": "Oshi Stage Skill",
     "oshiSkill": "Oshi Skill",
     "spOshiSkill": "SP Oshi Skill",
     "batonTouchCount": "Baton Touch",
-    "cost": "Holopower",
-    "damage": "Damage",
-    "tokkouColor": "Tokkou Color",
     "ability": "Ability Text"
   },
   "keywordType": {
@@ -134,6 +108,341 @@
     "spot": "Spot"
   },
   "Show original names": "Show original names",
+  "deck": {
+    "seo": {
+      "descriptionWithAuthor": "Hololive OCG deck \"{deckName}\" created by {author}. View deck composition with {mainCount} main deck cards, {yellCount} yell cards, and {oshiCount} oshi card(s).",
+      "description": "Hololive OCG deck \"{deckName}\". View deck composition with {mainCount} main deck cards, {yellCount} yell cards, and {oshiCount} oshi card(s)."
+    },
+    "addedPartial": "Added {added} of {requested}; {section} is full",
+    "sectionFull": "{section} is full",
+    "deleted": "Deleted \"{name}\".",
+    "panel": {
+      "open": "Open deck",
+      "close": "Close deck"
+    },
+    "removeAllCopies": "Remove all copies of {name}",
+    "myDecks": "My Decks",
+    "migration": {
+      "updated": "Updated {count} deck(s) to the latest card numbering.",
+      "unresolvedTitle": "Card not found",
+      "unresolvedDetail": "The official list no longer has this card.",
+      "unresolvedUnknown": "This card could not be identified. It may have come from an edited or non-standard deck code.",
+      "unresolvedBrowseSet": "Browse {set}",
+      "unresolvedRemove": "Remove from deck"
+    },
+    "share": "Share",
+    "undo": "Undo",
+    "undone": "Undone.",
+    "untitled": "Untitled",
+    "newName": "New deck",
+    "started": "New deck started. Tap + on a card.",
+    "nameIt": "Name it",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "duplicated": "Copied as “{name}”.",
+    "stopBuilding": "Close this deck",
+    "clear": "Take out all cards",
+    "cleared": "Took out {count} cards.",
+    "canUndo": "You can undo this",
+    "save": "Save",
+    "authorHint": "optional, shown when you share",
+    "openLink": "Open a link or code",
+    "pasteLink": "Paste a deck link or a deck code",
+    "look": "Look at the deck",
+    "lookHint": "You see the deck first. Nothing is saved until you say so.",
+    "noneOpen": "No deck open",
+    "noneOpenHint": "Start one and add cards with the + on each card. You can name it later.",
+    "none": "No decks yet.",
+    "openNow": "Open now",
+    "openDeck": "Open",
+    "empty": "This deck is empty.",
+    "addCards": "Add cards",
+    "chooseOshi": "Choose an oshi",
+    "noOshi": "No oshi",
+    "oshiChanged": "Oshi changed.",
+    "useThisOne": "Use this one",
+    "support": "Support",
+    "view": "View",
+    "viewList": "List",
+    "viewPictures": "Pictures",
+    "complete": "complete",
+    "toGo": "{count} to go",
+    "tooMany": "{count} too many",
+    "addOne": "Add one",
+    "addMany": "Add {count}",
+    "removeOne": "Remove one",
+    "removeCount": "Remove all {count}",
+    "removedAll": "Removed all {count} copies of {name}.",
+    "removed": "Removed.",
+    "chooseAmount": "{count} in the deck. Choose a number",
+    "startsNew": "Starts a new deck",
+    "inDeck": "{count} in {name}",
+    "inDeckOf": "{count} of {limit} in {name}",
+    "withOtherArt": "{count} of {limit}, other art included",
+    "moreOtherArt": "{count} more with other art",
+    "limitedToOne": "Limited to 1 copy",
+    "noLimit": "No limit on copies",
+    "limitLabel": "limit {limit}",
+    "overLimit": "Over the limit of copies",
+    "overLimitNote": "Over the limit: {count} copies of {number}, {limit} allowed.",
+    "copiesAllowed": "{count} copies, {limit} allowed",
+    "officialRules": "Official deck building rules",
+    "shared": "Shared deck",
+    "haveOther": "You already have a different version of this deck",
+    "nothingChangesYet": "Nothing changes until you choose.",
+    "saveCopy": "Save as a copy",
+    "replaceMine": "Replace mine",
+    "saveToMine": "Save to my decks",
+    "alreadySaved": "Saved already. Open it",
+    "tryAnother": "Try another link or code",
+    "copyLink": "Copy link",
+    "copyCode": "Copy code",
+    "copyList": "Copy card list",
+    "linkCopied": "Link copied.",
+    "codeCopied": "Code copied.",
+    "listCopied": "Card list copied.",
+    "linkHint": "The link holds the whole deck and never expires.",
+    "linkTooLong": "It is too long for one Discord message. Share the code as a file, or the card list.",
+    "savePicture": "Save picture",
+    "copyPicture": "Copy picture",
+    "pictureCopied": "Picture copied.",
+    "pictureFailed": "The picture could not be made.",
+    "pictureOf": "Picture of the deck {name}",
+    "backup": "Keep a copy",
+    "backupHint": "Decks live in this browser only. Clearing browser data deletes them, and they do not follow you to another device. A backup file brings them back.",
+    "saveBackup": "Save a backup file",
+    "restore": "Bring back a backup",
+    "backupSaved": "Backup saved: {count} deck(s).",
+    "restored": "{count} deck(s) brought back. Your other decks are unchanged.",
+    "nothingToRestore": "You already have every deck in this file.",
+    "notABackup": "This is not a deck backup file."
+  },
+  "status": {
+    "title": "Data Status",
+    "description": "Card database status: which cards are new, updated, or missing from the official source.",
+    "lastUpdated": "Last Updated",
+    "source": {
+      "added": "cards added to the official card list",
+      "edited": "cards the official card list changed",
+      "faq": "cards with new or revised Q&A",
+      "quiet": "The official card list published no changes in this update.",
+      "more": "and {count} more"
+    },
+    "tabCards": "Cards",
+    "tabSite": "This site",
+    "updates": "Card updates",
+    "sameAsOfficial": "cards in the database",
+    "newestSet": "newest set, {count} cards",
+    "inTotal": "{count} cards in total",
+    "where": "Cards come from the official Japanese card list. New sets usually appear here after the list adds them.",
+    "officialList": "Official card list"
+  },
+  "errors": {
+    "retry": "Retry",
+    "cards": {
+      "offline": {
+        "title": "Can't reach the card database",
+        "detail": "Check your connection and try again."
+      },
+      "server": {
+        "title": "The card database isn't responding",
+        "detail": "Something went wrong on our side. Try again in a moment."
+      },
+      "timeout": {
+        "title": "The request timed out",
+        "detail": "The card database took too long to answer. Try again."
+      }
+    },
+    "filterOptions": {
+      "title": "Filter options couldn't be loaded",
+      "detail": "The lists below may be incomplete."
+    },
+    "card": {
+      "notFound": {
+        "detail": "This card doesn't exist. It may have been renumbered, or the link may be wrong."
+      }
+    },
+    "deck": {
+      "invalidCode": "This deck code isn't valid",
+      "invalidCodeDetail": "The link may be incomplete or mistyped. Deck codes are case-sensitive."
+    },
+    "status": {
+      "title": "Status isn't available",
+      "detail": "The status report hasn't been published yet, or couldn't be reached."
+    }
+  },
+  "Change language": "Change language",
+  "Source code on GitHub": "Source code on GitHub",
+  "Join the Discord server": "Join the Discord server",
+  "About this site": "About this site",
+  "Filter (active)": "Filter (filters active)",
+  "density": {
+    "label": "Card density",
+    "comfortable": "Show card names",
+    "compact": "Art only"
+  },
+  "filter": {
+    "modified": "Modified",
+    "clearGroup": "Clear {group}",
+    "any": "Any",
+    "remove": "Remove filter"
+  },
+  "{total} cards": "{total} cards",
+  "Card not found": "Card not found",
+  "Deck": "Deck",
+  "clipboard": {
+    "failed": "Couldn't copy. Try again, or copy the address bar."
+  },
+  "More": "More",
+  "about": {
+    "title": "About",
+    "description": "A fan-made wiki for the Hololive Official Card Game: card database, search, and deck builder.",
+    "labBlurb": "A small lab building sharp, no-bloat tools for the web.",
+    "madeBy": "Made by",
+    "contactBlurb": "For questions or business enquiries, reach out any of these ways.",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "supportKofi": "Support on Ko-fi",
+    "englishOnlyNote": "This section is available in English only, so its meaning stays exact.",
+    "free": "Free, open source, no ads and no accounts.",
+    "cardsHeading": "Where the cards come from",
+    "cardsText": "From the official Japanese card list, translated into 7 languages by a language model. Translations are unofficial: if something matters for a game, the Japanese text counts.",
+    "mistakeHeading": "Found a mistake?",
+    "mistakeText": "Tell us on Discord, or open an issue on GitHub."
+  },
+  "changelog": {
+    "title": "What's New",
+    "description": "Release notes for the Hololive OCG Wiki — what changed, and when.",
+    "kind": {
+      "added": "New",
+      "changed": "Changed",
+      "fixed": "Fixed"
+    },
+    "whatChanged": "What changed",
+    "onGithub": "Full history on GitHub"
+  },
+  "eventRules": {
+    "title": "Event Rules",
+    "description": "Deck construction rules for official Hololive OCG events, current and past.",
+    "current": "Current",
+    "past": "Past",
+    "none": "The official card list has no event rules right now.",
+    "nonePast": "No past event rules yet.",
+    "ended": "Ended",
+    "original": "Japanese original",
+    "translation": "Translation",
+    "unofficial": "Translations are unofficial. The Japanese text is the rule.",
+    "untranslated": "Not translated yet. This is the Japanese original.",
+    "seen": "Seen on the official card list: {dates}",
+    "datesNote": "Dates are when this wiki saw the rules on the official card list, not the dates of the event.",
+    "show": "Show the rules",
+    "error": "The event rules couldn't be loaded.",
+    "enlarge": "Show the picture larger",
+    "showCards": "Show usable cards"
+  },
+  "bar": {
+    "skip": "Skip to content",
+    "oshi": "Oshi",
+    "main": "Main",
+    "yell": "Cheer",
+    "foldHand": "Show or hide the cards of your deck",
+    "back": "Back"
+  },
+  "card": {
+    "copy": "Copy",
+    "tapToCopy": "Tap to copy",
+    "copyHint": "Tap any text to copy it.",
+    "allWithTag": "All cards with this tag",
+    "noQna": "No Q&A for this card yet.",
+    "officialId": "Number on the official site",
+    "special": "+{amount} vs {color}"
+  },
+  "list": {
+    "all": "All cards",
+    "results": "Results"
+  },
+  "newest": {
+    "title": "Newest set",
+    "count": "Newest set, {count} cards.",
+    "showAll": "Show them all",
+    "previous": "Previous card",
+    "next": "Next card"
+  },
+  "display": {
+    "title": "Display",
+    "theme": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "on": "On",
+    "off": "Off",
+    "depth": "Depth art",
+    "depthHint": "On some rare cards the character moves a little when you tilt the card.",
+    "motion": "Motion",
+    "motionHint": "Calm turns the moving light, the tilt and the animations off.",
+    "full": "Full",
+    "calm": "Calm"
+  },
+  "support": {
+    "title": "Support this wiki",
+    "text": "The wiki is free and stays the same whether you give or not. Nothing is locked, and you will never see a pop-up about this.",
+    "opens": "Opens ko-fi.com in a new tab.",
+    "otherWays": "Other ways to help",
+    "report": "Report a wrong translation",
+    "code": "Help with the code"
+  },
+  "hint": {
+    "title": "The wiki has a new look.",
+    "text": "Your decks are all still here.",
+    "link": "How to use the new site"
+  },
+  "guide": {
+    "title": "How to use the new site",
+    "description": "Find a card, build a deck, share it, and keep a copy. A short tour of the Hololive OCG Wiki.",
+    "intro": "The wiki looks different, and everything you used is still here. This takes two minutes.",
+    "old": {
+      "title": "Where are my old decks?",
+      "text": "Right where they were. Open the menu, then My Decks. Every deck link you ever shared still works too.",
+      "link": "Open My Decks"
+    },
+    "find": {
+      "title": "Find a card",
+      "text": "Search and filters are in the bar at the bottom, near your thumb. Type a name, a card number or words from the card. In the filters, pick what you want and press Apply. The newest set waits at the top of the list.",
+      "link": "Open the card list"
+    },
+    "card": {
+      "title": "Open a card, copy its text",
+      "text": "Tap a card to open it. Tap any text on the page to copy it: a name, a number, the Japanese original. The small copy button takes a whole skill. Drag sideways on a rare card to see its foil.",
+      "link": "Open a card"
+    },
+    "build": {
+      "title": "Build a deck",
+      "text": "Press Deck in the bar and start a new one. Every card now has a + on it, and ×4 or ×20 to fill up in one tap. After that it shows − 2 +. Tap the number to choose an exact amount.",
+      "limits": "More than 4 copies of a card only shows a note. Nothing stops you.",
+      "link": "Open my deck"
+    },
+    "hand": {
+      "title": "Your deck, always in your hand",
+      "text": "While you build, your cards sit above the bar like a hand. Tap one to change its number or take it out. Made a mistake? Undo is on the deck page and in the message after each big change. It remembers your last 20 steps."
+    },
+    "share": {
+      "title": "Share a deck",
+      "text": "Press Share on the deck page. Copy a link, a code or the card list. Whoever opens your link sees the deck first and decides whether to save it. If they already have it, they can keep both."
+    },
+    "backup": {
+      "title": "Keep a backup",
+      "text": "Decks are saved in your browser only. In My Decks you can save them all to one file, and bring them back from it on a new phone or computer. Nothing you have is replaced."
+    },
+    "calm": {
+      "title": "Too much movement?",
+      "text": "Open the menu, then Display. Set Motion to Calm and the page holds still. Dark mode, card names and the Japanese original are in the same place.",
+      "link": "Open Display"
+    },
+    "help": {
+      "title": "Something wrong or missing?",
+      "text": "Tell us on Discord. This is a fan-made site, and it gets better because players write in."
+    }
+  },
   "names": {
     "2人あわせてラムダック！": "Together, the Two of Us Make Ramduck!",
     "35P": "35P",
@@ -438,6 +747,53 @@
     "黄エール": "Yellow Cheer",
     "ﾁｬｷ丸": "Chaki-maru"
   },
+  "sets": {
+    "2nd Anniversary Celebration Set": "2nd Anniversary Celebration Set",
+    "PRカード": "PR Cards",
+    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME Twin Wafers",
+    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[hololive production OFFICIAL SHOP Exclusive] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
+    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Event Merchandise Exclusive] Start Deck Set - 2025 Holo Summer Paradise ver.",
+    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Event Merchandise/hololive production OFFICIAL SHOP Exclusive] Official HoloCa Collection -PC Set-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "[Usable Cards] hGS 2026 Osaka Selection Road",
+    "【使用可能カード】セレクションカップ": "[Usable Cards] Selection Cup",
+    "エクストラブースター サマー・ホログラム": "Extra Booster Summer Hologram",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションA": "Extreamer Cup 25-26 Final Official HoloCa Collection A",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションB": "Extreamer Cup 25-26 Final Official HoloCa Collection B",
+    "オフィシャルホロカコレクション-2025ライブセット-": "Official hololive Card Collection -2025 Live Set-",
+    "クリスマススペシャルセット2026": "Christmas Special Set 2026",
+    "スタートエールセット": "Start Cheer Set",
+    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "Start Deck FLOW GLOW Oshi Koganei Niko",
+    "スタートデッキ FLOW GLOW 推し 輪堂千速": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
+    "スタートデッキ アソビ★まわり隊！推し 熱千めら": "Start Deck Asobi★Mawaritai! Oshi Achichi Mela",
+    "スタートデッキ アソビ★まわり隊！推し 百灯キョーコ": "Start Deck Asobi★Mawaritai! Oshi Hyakuto Kyoko",
+    "スタートデッキ 推し Advent": "Start Deck Oshi Advent",
+    "スタートデッキ 推し Justice": "Start Deck Oshi Justice",
+    "スタートデッキ 白 天音かなた": "Start Deck White Amane Kanata",
+    "スタートデッキ 白 轟はじめ": "Start Deck White Todoroki Hajime",
+    "スタートデッキ 紫 癒月ちょこ": "Start Deck Purple Yuzuki Choco",
+    "スタートデッキ 緑 風真いろは": "Start Deck Green Kazama Iroha",
+    "スタートデッキ 赤 宝鐘マリン": "Start Deck Red Houshou Marine",
+    "スタートデッキ 赤 百鬼あやめ": "Start Deck Red Nakiri Ayame",
+    "スタートデッキ 青 猫又おかゆ": "Start Deck Blue Nekomata Okayu",
+    "スタートデッキ 黄 不知火フレア": "Start Deck Yellow Shiranui Flare",
+    "スタートデッキ「ときのそら＆AZKi」": "Start Deck \"Tokino Sora & AZKi\"",
+    "ブースターパック グローリー・エコー": "Booster Pack Glory Echo",
+    "ブースターパック バウンサーバウンド": "Booster Pack Bouncer Bound",
+    "ブースターパック「アヤカシヴァーミリオン」": "Booster Pack \"Ayakashi Vermilion\"",
+    "ブースターパック「エリートスパーク」": "Booster Pack \"Elite Spark\"",
+    "ブースターパック「エンチャントレガリア」": "Booster Pack \"Enchant Regalia\"",
+    "ブースターパック「キュリアスユニバース」": "Booster Pack \"Curious Universe\"",
+    "ブースターパック「クインテットスペクトラム」": "Booster Pack \"Quintet Spectrum\"",
+    "ブースターパック「ディーヴァフィーバー」": "Booster Pack \"Diva Fever\"",
+    "ブースターパック「ブルーミングレディアンス」": "Booster Pack \"Blooming Radiance\"",
+    "ブースターパック「ボリュームヴォルテックス」": "Booster Pack \"Volume Vortex\"",
+    "ライブスタートデッキ さくらみこ": "Start Deck Sakura Miko",
+    "ライブスタートデッキ 儒烏風亭らでん": "Start Deck Juufuutei Raden",
+    "ライブスタートデッキ 大空スバル": "Start Deck Oozora Subaru",
+    "ライブスタートデッキ 星街すいせい": "Start Deck Hoshimachi Suisei",
+    "ライブスタートデッキ 森カリオペ": "Start Deck Mori Calliope",
+    "ライブスタートデッキ 白上フブキ": "Start Deck Shirakami Fubuki"
+  },
   "tags": {
     "0期生": "0th Gen",
     "1期生": "1st Gen",
@@ -480,207 +836,5 @@
     "語学": "Languages",
     "食べ物": "Food",
     "魔法": "Magic"
-  },
-  "sets": {
-    "PRカード": "PR Cards",
-    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME Twin Wafers",
-    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[hololive production OFFICIAL SHOP Exclusive] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
-    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Event Merchandise Exclusive] Start Deck Set - 2025 Holo Summer Paradise ver.",
-    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Event Merchandise/hololive production OFFICIAL SHOP Exclusive] Official HoloCa Collection -PC Set-",
-    "【使用可能カード】hGS 2026 大阪 セレクションロード": "[Usable Cards] hGS 2026 Osaka Selection Road",
-    "【使用可能カード】セレクションカップ": "[Usable Cards] Selection Cup",
-    "オフィシャルホロカコレクション-2025ライブセット-": "Official hololive Card Collection -2025 Live Set-",
-    "スタートエールセット": "Start Cheer Set",
-    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "Start Deck FLOW GLOW Oshi Koganei Niko",
-    "スタートデッキ FLOW GLOW 推し 輪堂千速": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
-    "スタートデッキ 推し Advent": "Start Deck Oshi Advent",
-    "スタートデッキ 推し Justice": "Start Deck Oshi Justice",
-    "スタートデッキ 白 天音かなた": "Start Deck White Amane Kanata",
-    "スタートデッキ 白 轟はじめ": "Start Deck White Todoroki Hajime",
-    "スタートデッキ 紫 癒月ちょこ": "Start Deck Purple Yuzuki Choco",
-    "スタートデッキ 緑 風真いろは": "Start Deck Green Kazama Iroha",
-    "スタートデッキ 赤 宝鐘マリン": "Start Deck Red Houshou Marine",
-    "スタートデッキ 赤 百鬼あやめ": "Start Deck Red Nakiri Ayame",
-    "スタートデッキ 青 猫又おかゆ": "Start Deck Blue Nekomata Okayu",
-    "スタートデッキ 黄 不知火フレア": "Start Deck Yellow Shiranui Flare",
-    "スタートデッキ「ときのそら＆AZKi」": "Start Deck \"Tokino Sora & AZKi\"",
-    "ブースターパック バウンサーバウンド": "Booster Pack Bouncer Bound",
-    "ブースターパック「アヤカシヴァーミリオン」": "Booster Pack \"Ayakashi Vermilion\"",
-    "ブースターパック「エリートスパーク」": "Booster Pack \"Elite Spark\"",
-    "ブースターパック「エンチャントレガリア」": "Booster Pack \"Enchant Regalia\"",
-    "ブースターパック「キュリアスユニバース」": "Booster Pack \"Curious Universe\"",
-    "ブースターパック「クインテットスペクトラム」": "Booster Pack \"Quintet Spectrum\"",
-    "ブースターパック「ディーヴァフィーバー」": "Booster Pack \"Diva Fever\"",
-    "ブースターパック「ブルーミングレディアンス」": "Booster Pack \"Blooming Radiance\"",
-    "ライブスタートデッキ さくらみこ": "Start Deck Sakura Miko",
-    "ライブスタートデッキ 儒烏風亭らでん": "Start Deck Juufuutei Raden",
-    "ライブスタートデッキ 大空スバル": "Start Deck Oozora Subaru",
-    "ライブスタートデッキ 星街すいせい": "Start Deck Hoshimachi Suisei",
-    "ライブスタートデッキ 森カリオペ": "Start Deck Mori Calliope",
-    "ライブスタートデッキ 白上フブキ": "Start Deck Shirakami Fubuki"
-  },
-  "deck": {
-    "seo": {
-      "descriptionWithAuthor": "Hololive OCG deck \"{deckName}\" created by {author}. View deck composition with {mainCount} main deck cards, {yellCount} yell cards, and {oshiCount} oshi card(s).",
-      "description": "Hololive OCG deck \"{deckName}\". View deck composition with {mainCount} main deck cards, {yellCount} yell cards, and {oshiCount} oshi card(s)."
-    },
-    "addedPartial": "Added {added} of {requested}; {section} is full",
-    "sectionFull": "{section} is full",
-    "nothingToRemove": "There is nothing to remove",
-    "addCopies": "Add {count} of {name}",
-    "removeCopy": "Remove one copy of {name}",
-    "guard": {
-      "selectFirst": "Select a deck first."
-    },
-    "deleted": "Deleted \"{name}\".",
-    "editing": {
-      "on": "Editing",
-      "off": "Not editing",
-      "toggle": "Toggle editing mode"
-    },
-    "panel": {
-      "open": "Open deck",
-      "close": "Close deck",
-      "empty": "No deck selected. Choose one from Decks, or create a new one."
-    },
-    "removeAllCopies": "Remove all copies of {name}",
-    "myDecks": "My Decks",
-    "migration": {
-      "updated": "Updated {count} deck(s) to the latest card numbering.",
-      "unresolvedTitle": "Card not found",
-      "unresolvedDetail": "The official list no longer has this card.",
-      "unresolvedUnknown": "This card could not be identified. It may have come from an edited or non-standard deck code.",
-      "unresolvedBrowseSet": "Browse {set}",
-      "unresolvedRemove": "Remove from deck"
-    }
-  },
-  "status": {
-    "title": "Data Status",
-    "description": "Card database status: which cards are new, updated, or missing from the official source.",
-    "validInDB": "In Database",
-    "lastUpdated": "Last Updated",
-    "builtAt": "Data Built",
-    "summary": "Card data is rebuilt from the official card list and re-seeded into the database. These dates are when that last happened.",
-    "source": {
-      "heading": "In the latest update",
-      "added": "cards added to the official card list",
-      "edited": "cards the official card list changed",
-      "faq": "cards with new or revised Q&A",
-      "quiet": "The official card list published no changes in this update.",
-      "more": "and {count} more"
-    },
-    "reseed": {
-      "none": "No card data was rewritten in this update.",
-      "ours": "We rebuilt {count} cards' data in this update. That is a change on our side, such as re-translating them; the cards themselves are unchanged at the official source.",
-      "mixed": "{count} cards' data was rewritten in this update, which includes the changes above as well as any rebuild on our side."
-    }
-  },
-  "errors": {
-    "retry": "Retry",
-    "cards": {
-      "offline": {
-        "title": "Can't reach the card database",
-        "detail": "Check your connection and try again."
-      },
-      "server": {
-        "title": "The card database isn't responding",
-        "detail": "Something went wrong on our side. Try again in a moment."
-      },
-      "timeout": {
-        "title": "The request timed out",
-        "detail": "The card database took too long to answer. Try again."
-      }
-    },
-    "filterOptions": {
-      "title": "Filter options couldn't be loaded",
-      "detail": "The lists below may be incomplete."
-    },
-    "card": {
-      "notFound": {
-        "title": "Card not found",
-        "detail": "This card doesn't exist. It may have been renumbered, or the link may be wrong."
-      }
-    },
-    "deck": {
-      "noCode": "No deck code provided.",
-      "invalidCode": "This deck code isn't valid",
-      "invalidCodeDetail": "The link may be incomplete or mistyped. Deck codes are case-sensitive.",
-      "routeMissing": "Deck detail page not found."
-    },
-    "status": {
-      "title": "Status isn't available",
-      "detail": "The status report hasn't been published yet, or couldn't be reached."
-    }
-  },
-  "Toggle theme": "Toggle theme",
-  "Change language": "Change language",
-  "Source code on GitHub": "Source code on GitHub",
-  "Join the Discord server": "Join the Discord server",
-  "About this site": "About this site",
-  "Filter (active)": "Filter (filters active)",
-  "density": {
-    "label": "Card density",
-    "comfortable": "Show card names",
-    "compact": "Art only"
-  },
-  "filter": {
-    "modified": "Modified",
-    "clearGroup": "Clear {group}"
-  },
-  "{total} cards": "{total} cards",
-  "Card not found": "Card not found",
-  "Deck": "Deck",
-  "clipboard": {
-    "copied": "Copied deck code URL.",
-    "unsupported": "This browser can't copy to the clipboard.",
-    "failed": "Couldn't copy. Try again, or copy the address bar."
-  },
-  "More": "More",
-  "about": {
-    "title": "About",
-    "description": "A fan-made wiki for the Hololive Official Card Game: card database, search, and deck builder.",
-    "theSite": "The site",
-    "theLab": "Part of tskr/labs",
-    "labBlurb": "A small lab building sharp, no-bloat tools for the web.",
-    "madeBy": "Made by",
-    "contactBlurb": "For questions or business enquiries, reach out any of these ways.",
-    "privacy": "Privacy",
-    "disclaimer": "Disclaimer",
-    "supportKofi": "Support on Ko-fi",
-    "englishOnlyNote": "This section is available in English only, so its meaning stays exact.",
-    "links": {
-      "website": "lichingchester.dev",
-      "instagram": "Instagram",
-      "email": "Email",
-      "kofi": "Support on Ko-fi"
-    }
-  },
-  "changelog": {
-    "title": "What's New",
-    "description": "Release notes for the Hololive OCG Wiki — what changed, and when.",
-    "fullHistory": "The full technical history is on",
-    "kind": {
-      "added": "New",
-      "changed": "Changed",
-      "fixed": "Fixed"
-    }
-  },
-  "eventRules": {
-    "title": "Event Rules",
-    "description": "Deck construction rules for official Hololive OCG events, current and past.",
-    "current": "Current",
-    "past": "Past",
-    "none": "The official card list has no event rules right now.",
-    "nonePast": "No past event rules yet.",
-    "ended": "Ended",
-    "original": "Japanese original",
-    "translation": "Translation",
-    "unofficial": "Translations are unofficial. The Japanese text is the rule.",
-    "untranslated": "Not translated yet. This is the Japanese original.",
-    "seen": "Seen on the official card list: {dates}",
-    "datesNote": "Dates are when this wiki saw the rules on the official card list, not the dates of the event.",
-    "show": "Show the rules",
-    "all": "All event rules",
-    "error": "The event rules couldn't be loaded."
   }
 }

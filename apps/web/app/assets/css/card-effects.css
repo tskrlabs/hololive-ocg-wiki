@@ -1,0 +1,260 @@
+/**
+ * The moving card (ADR 0017): the morph between tile and page, the foil and the depth art.
+ *
+ * **Only `transform` and `opacity` animate.** The foil gradients are still images on layers
+ * larger than the card, and a frame only slides them. No blur, no animated gradient.
+ */
+
+/* ------------------------------------------------------------------ the art */
+
+.card-art {
+  position: relative;
+  aspect-ratio: 400 / 559;
+  /* A sideways drag belongs to the foil. Up and down still scrolls, and two fingers still
+     zoom: the card's own text is small, and zooming in is how people read it. */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Zoomed in, every direction is for moving around the page, and the foil waits. */
+.card-art.zoomed {
+  touch-action: auto;
+}
+
+/* The card breathes as a whole and tilts as a whole, so each has an element of its own. */
+.card-breath {
+  position: absolute;
+  inset: 0;
+}
+[data-motion="full"] .card-breath {
+  animation: card-breathe 7s ease-in-out infinite paused;
+}
+[data-mover="card"] .card-breath {
+  animation-play-state: running;
+}
+@keyframes card-breathe {
+  0%,
+  100% {
+    transform: perspective(900px) translate3d(0, 0, 0);
+  }
+  30% {
+    transform: perspective(900px) translate3d(0, -4px, 0) rotateY(2.2deg);
+  }
+  70% {
+    transform: perspective(900px) translate3d(0, -2px, 0) rotateY(-2.2deg) rotateX(1deg);
+  }
+}
+
+/* Depth art: the character as a layer that leans around the line where the text begins. */
+.card-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.card-depth > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.card-depth > .front {
+  transform-origin: 50% var(--depth-line, 55%);
+}
+
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  /* The printed card's corner, so the foil ends where the card does. */
+  border-radius: 4.6% / 3.3%;
+  background: var(--muted);
+
+  --foil-holo: 0;
+  --foil-glare: 0.75;
+  --foil-shine: 0;
+}
+
+.card-face.lit {
+  will-change: transform;
+}
+
+.card-face > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:is(.card-face, .card-thumb-face)[data-foil="1"] {
+  --foil-holo: 0.18;
+  --foil-shine: 0.35;
+}
+
+:is(.card-face, .card-thumb-face)[data-foil="2"] {
+  --foil-holo: 0.38;
+  --foil-shine: 0.65;
+}
+
+:is(.card-face, .card-thumb-face)[data-foil="3"] {
+  --foil-holo: 0.62;
+  --foil-shine: 1;
+}
+
+.foil-holo,
+.foil-glare {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.foil-holo {
+  inset: -45%;
+  mix-blend-mode: color-dodge;
+  background: repeating-linear-gradient(
+    112deg,
+    #7a2b46 0 3%,
+    #7c6a24 6%,
+    #2a7a4c 9%,
+    #246c86 12%,
+    #4c3a8c 15%,
+    #7a2b46 18%
+  );
+}
+
+.foil-glare {
+  inset: -60%;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(closest-side, #fff 0, #ffffff90 22%, transparent 62%);
+}
+
+.card-thumb-face {
+  --foil-holo: 0;
+  --foil-glare: 0.75;
+}
+
+.card-thumb-face.lit {
+  will-change: transform;
+}
+
+.lit > .foil-holo {
+  opacity: var(--foil-holo);
+}
+
+.lit > .foil-glare {
+  opacity: var(--foil-glare);
+}
+
+/**
+ * Phones: the shine moves with the scroll instead of a mouse.
+ *
+ * Runs off the main thread and only where the browser has scroll timelines (Chrome 115,
+ * Safari 26, Firefox 159). Elsewhere the pass of light on opening is the whole effect.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (hover: none) {
+    [data-motion="full"] .card-face:not([data-foil="0"])::after {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      pointer-events: none;
+      opacity: var(--foil-shine);
+      mix-blend-mode: soft-light;
+      background: linear-gradient(112deg, transparent 42%, #fffc 50%, transparent 58%);
+      animation: card-shine linear both;
+      animation-timeline: scroll(root);
+      /* The art stays at the top of a phone's screen while the text slides over it. */
+      animation-range: 0 420px;
+    }
+  }
+}
+
+@keyframes card-shine {
+  from {
+    transform: translateX(-34%);
+  }
+  to {
+    transform: translateX(34%);
+  }
+}
+
+/* Calm motion: the card stays flat, and a still highlight says it is a foil. */
+[data-motion="calm"] {
+  .card-face:not([data-foil="0"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--foil-shine);
+    mix-blend-mode: soft-light;
+    background: linear-gradient(112deg, transparent 35%, #fff9 48%, transparent 60%);
+  }
+}
+
+/* ---------------------------------------------------------------- the morph */
+
+/* Touch screens: no travelling card (`morphMode`), only a short fade. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .card-page {
+    animation: page-in 0.16s ease-out;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page underneath is live and correct already. This is not enough for a tap to reach it:
+   see `passTapsThrough` in `cardMorph.ts`. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(card-hero) {
+  z-index: 10;
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+::view-transition-old(card-hero),
+::view-transition-new(card-hero) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 0.22s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}
+
+/* The calm rule in `tailwind.css` is on `*`, which does not match these. */
+[data-card-morph="calm"]::view-transition-group(*),
+[data-card-morph="calm"]::view-transition-old(*),
+[data-card-morph="calm"]::view-transition-new(*) {
+  animation-duration: 0.12s;
+}
+
+/**
+ * ⚠️ Really no transitions during a calm swap, not 0.01 ms ones.
+ *
+ * The global rule gives every element a 0.01 ms transition on `all`, so a changed height is an
+ * animation waiting for its first tick. No tick comes while a view transition updates the page:
+ * the grid stayed 0 px tall, and its scroll offset could not be put back.
+ */
+[data-motion="calm"][data-card-morph] *,
+[data-motion="calm"][data-card-morph] *::before,
+[data-motion="calm"][data-card-morph] *::after {
+  transition-duration: 0s !important;
+}
+
+.card-flight {
+  position: fixed;
+  z-index: 60;
+  border-radius: 0.5rem;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}

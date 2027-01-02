@@ -1,25 +1,43 @@
 <!--
-  The app shell.
+  The frame around every page (ADR 0017 D5).
 
-  **A fixed-height flex column, not a `min-h` page that grows** (#44). The distinction is
-  the whole fix: while the shell could grow, the card scroller had no height to inherit
-  and was given `height: 100dvh` — a full viewport, *between* a sticky header and a
-  sticky footer, so ~138px of the list sat permanently underneath the chrome (17% of an
-  800px viewport).
-
-  Now the shell is exactly one viewport tall and the chrome are ordinary flex children.
-  They stay put because nothing scrolls past them, not because they are `sticky`, and the
-  space left between them is a real number the middle region can inherit with `h-full`.
-  No `calc()` and no magic offsets, and it re-derives itself if the chrome height ever
-  changes.
-
-  The consequence for every page using this layout: the page no longer scrolls, so each
-  one owns its own scroll region and must mark it `min-h-0 overflow-y-auto`. `min-h-0` is
-  not optional — a flex child's default `min-height: auto` refuses to shrink below its
-  content, which would push the footer off-screen and restore the bug in a new place.
+  The document scrolls. It used to be a fixed box with a scrolling middle (ADR 0009 D12), which
+  kept a phone's address bar on screen for good and left the page no way to run under the bar.
 -->
 <template>
-  <div class="relative flex h-dvh flex-col overflow-hidden bg-background">
-    <slot />
+  <div class="site">
+    <SpotlightLight />
+    <a href="#content" class="skip">{{ $t("bar.skip") }}</a>
+    <SiteHeader />
+    <main id="content" tabindex="-1"><slot /></main>
+    <SiteDock />
   </div>
 </template>
+
+<style scoped>
+.site {
+  position: relative;
+  z-index: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+main {
+  outline: 0;
+}
+/* Past the header in one Tab. */
+.skip {
+  position: absolute;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 700;
+  translate: 0 -80px;
+}
+.skip:focus {
+  translate: 0 0;
+}
+</style>

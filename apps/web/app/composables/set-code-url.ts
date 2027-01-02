@@ -31,13 +31,14 @@ export function useSetCodeUrl() {
   /** Read the URL into the filter — once, on load. */
   const applyFromUrl = () => {
     const code = codeInUrl();
-    if (!code) return;
+    if (!code) return false;
 
     // Both, for the same reason the search handoff writes both: the applied filter is
     // what fetches, the draft is what the panel shows, and leaving the draft empty would
     // make the next Apply silently clear a filter the user can see is active.
     filter.filter.value.setCode = code;
     filter.draftFilter.value.setCode = code;
+    return true;
   };
 
   /**

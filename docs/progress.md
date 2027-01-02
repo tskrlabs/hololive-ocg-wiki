@@ -4,6 +4,12 @@
 `hololive-ocg-wiki.tskrlabs.com` — one Worker serving the API and the static site from one
 origin (D2), against **3,337 cards** in D1 and images on R2.
 
+🚧 **Spotlight, step 1: the card effects** (built 2027-01-02, not deployed) — a card grows out
+of its tile into the dialog and back, foil by rarity on the opened card, and a calm version
+([ADR 0017](adr/0017-spotlight.md)). Website only: no data, no API. **Paused while the
+maintainer tunes the design**: the layout is not started, and the whole redesign ships as one
+release. It will need card colours, the newest set and its name from the pipeline.
+
 ✅ **v2.5.0: event rules** (live 2026-12-28) — an "Event rules" page and a
 box above the results, over a committed archive of the official rules notices (#103,
 [ADR 0015](adr/0015-event-rules-archive.md)). Three notices the official site had removed

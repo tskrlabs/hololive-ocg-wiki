@@ -305,6 +305,10 @@ export const useCardQuery = () => {
     return card;
   }
 
+  /** The full card if it has been fetched before, without asking for it. */
+  const peekCardByKey = (imageKey: string, locale: Locales): Card | undefined =>
+    byKeyCache.value.get(`key:${imageKey}:${locale}`);
+
   /**
    * Several cards by id, in the order asked for.
    *
@@ -469,6 +473,7 @@ export const useCardQuery = () => {
     loadMore,
     getCardById,
     getCardByKey,
+    peekCardByKey,
     getCardsByIds,
     getCardsByKeys,
     getCardsByCardNumber,

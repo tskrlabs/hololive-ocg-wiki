@@ -1,75 +1,76 @@
 <script setup lang="ts">
 /**
- * A card's own page (ADR 0009 D6, D15; #33, #39).
+ * A card's page (ADR 0009 D6, ADR 0017 D2).
  *
- * `/{locale}/card/{set}/{stem}` — the two segments are `image_key` verbatim. This is the
- * page a link, a refresh or a crawler lands on; clicking a tile in the grid opens the
- * dialog instead and pushes this URL, so the two are the same card in two containers.
- *
- * **This is what Phase 8 exists for.** Before it, a card had no URL at all: the only way
- * to share one was to describe it, and the back gesture on mobile exited the list
- * entirely rather than closing the dialog. Launch is a one-time SEO event and 2,463 card
- * URLs cannot be retrofitted without a second crawl.
+ * `/{locale}/card/{set}/{stem}`: the two segments are `image_key` verbatim. One page however it
+ * is reached. From the list it is drawn at once from what the list knew, and the Q&A follows;
+ * opened cold, it waits for the card.
  */
-import type { Card, Locales } from "@/types/card";
+import type { Card, Locales } from "~/types/card";
 import { cardDescription, cardTitle, cardImageUrl } from "@holo/schema/card-meta";
 
 const route = useRoute();
 const { locale, t } = useI18n();
 const localePath = useLocalePath();
 const cardQuery = useCardQuery();
+const cardImage = useCardImage();
+const { preview } = useCardMorphState();
+const { enabled: showOriginal } = useShowOriginal();
+const { shine } = useLight();
+const { tintOf } = useLook();
 const { siteUrl, imageBaseUrl } = useRuntimeConfig().public;
-
-/**
- * When the same card is already showing as a dialog over the list, this page renders
- * nothing (D15, #39).
- *
- * The URL is one thing and has two presentations: reached by clicking a tile it is an
- * overlay; opened cold it is this page. Both mount — vue-router has already swapped to
- * this route by the time the dialog appears — so exactly one of them must draw.
- */
-const { isOverlay } = useCardRoute();
 
 const set = computed(() => String(route.params.set ?? ""));
 const stem = computed(() => String(route.params.stem ?? ""));
+const key = computed(() => `${set.value}/${stem.value}`);
 
-const card = ref<Card | null>(null);
+/** The card as far as it is known without asking. */
+const known = (): Card | null =>
+  cardQuery.peekCardByKey(key.value, locale.value as Locales)
+  ?? (preview.value?.image_key === key.value && preview.value.locale === locale.value
+    ? preview.value
+    : null);
+
+const card = shallowRef<Card | null>(known());
 /**
- * Three outcomes, not two (#38 §5).
- *
- * A card that does not exist is **permanent** and a fetch that failed is **retryable**,
- * and they need different words: "this card doesn't exist" beside a Retry button is
- * nonsense, and "something went wrong" for a mistyped URL sends someone to reload a page
- * that will never work.
+ * A card that does not exist is **permanent** and a fetch that failed is **retryable**, and they
+ * need different words (#38 §5).
  */
-const status = ref<"loading" | "ready" | "notFound" | "error">("loading");
+const status = ref<"loading" | "ready" | "notFound" | "error">(card.value ? "ready" : "loading");
+/** The list leaves out the Q&A, so until the full card is here it is not "none". */
+const full = ref(false);
 
 async function load() {
-  // The dialog is already fetching and showing this card; a second request and a second
-  // rendering would be pure duplication.
-  if (isOverlay.value) return;
-
-  status.value = "loading";
+  const wanted = key.value;
+  const language = locale.value as Locales;
+  full.value = false;
+  card.value = known();
+  status.value = card.value ? "ready" : "loading";
   try {
-    const found = await cardQuery.getCardByKey(
-      set.value,
-      stem.value,
-      locale.value as Locales,
-    );
+    const found = await cardQuery.getCardByKey(set.value, stem.value, language);
+    // Moved on while this was in flight.
+    if (wanted !== key.value || language !== locale.value) return;
     card.value = found ?? null;
     status.value = found ? "ready" : "notFound";
   } catch {
-    card.value = null;
-    status.value = "error";
+    if (wanted !== key.value) return;
+    // Offline after the list loaded: a card without its Q&A beats no card.
+    if (!card.value) status.value = "error";
   }
+  full.value = true;
 }
 
-await load();
+// ⚠️ Not awaited. The page must exist before anything is fetched, or a card would have nothing
+// to grow into and the screen would stand still for as long as the request takes (ADR 0017 D3).
+void load();
+// The language switches in place, and so does one version of a card for another.
+watch([key, locale], load);
 
-// The key is in the path and the locale switches in place, so both are navigations that
-// keep this component mounted — without this, switching language would leave the previous
-// locale's card on screen.
-watch([set, stem, locale], load);
+watch([key, () => tintOf(key.value)], () => shine(tintOf(key.value)), { immediate: true });
+
+/** `h1` takes the focus, so a screen reader starts at the card's name. */
+const title = ref<HTMLElement | null>(null);
+onMounted(() => title.value?.focus({ preventScroll: true }));
 
 /**
  * The page's `<head>`, from the same function the Worker injects with (D8).
@@ -80,10 +81,9 @@ watch([set, stem, locale], load);
  * mismatch would be cloaking, which is why neither side writes its own tag list.
  */
 watchEffect(() => {
-  if (isOverlay.value) return;
-
   if (!card.value) {
-    useSeoMeta({ title: t("Card not found") });
+    // Only once it is known: while loading, the Worker's own tags are the right ones.
+    if (status.value === "notFound") useSeoMeta({ title: t("Card not found") });
     return;
   }
 
@@ -114,83 +114,141 @@ watchEffect(() => {
 </script>
 
 <template>
-  <!--
-    Nothing at all when the dialog is already showing this card (D15). Both this route
-    and the dialog are mounted after a tile click; exactly one of them draws.
-  -->
-  <template v-if="isOverlay" />
-
-  <template v-else>
-  <AppHeader>
-    <Button variant="ghost" size="sm" as-child>
-      <NuxtLink :to="localePath('/')">{{ $t("Card List") }}</NuxtLink>
-    </Button>
-  </AppHeader>
-
-  <!--
-    The page scrolls its own region, as every page must under the flex-column shell
-    (#44, P3). `min-h-0` is load-bearing: a flex child refuses to shrink below its content
-    without it, which would push the footer off-screen.
-  -->
-  <main class="min-h-0 grow overflow-y-auto">
-    <div class="mx-auto w-full max-w-5xl p-4">
-      <!-- Loading: a detail-shaped skeleton, since there is no grid behind this to dim. -->
-      <div v-if="status === 'loading'" class="flex flex-col gap-4 md:flex-row">
-        <div
-          class="aspect-400/559 w-full animate-pulse rounded-lg bg-muted md:w-[300px] md:shrink-0 lg:w-[400px]"
-        ></div>
-        <div class="flex grow flex-col gap-3">
-          <div class="h-8 w-2/3 animate-pulse rounded bg-muted"></div>
-          <div v-for="n in 5" :key="n" class="h-10 animate-pulse rounded bg-muted"></div>
-        </div>
+  <div v-if="status === 'ready' && card" class="card-page">
+    <div class="left">
+      <div class="hold">
+        <CardArt
+          :src="cardImage(card.image_key)"
+          :alt="card.name ?? card.card_number"
+          :card-key="card.image_key"
+          :rarity="card.rarity_code"
+        />
       </div>
-
-      <!--
-        Permanent, not retryable (#38 §5). The Worker serves this body with a real 404
-        status (commit 10) so a crawler reads it as gone rather than as a soft 200.
-      -->
-      <div
-        v-else-if="status === 'notFound'"
-        class="flex min-h-[50vh] flex-col items-center justify-center text-center"
-      >
-        <p class="text-xl font-medium">{{ $t("Card not found") }}</p>
-        <p class="mt-1 text-sm text-muted-foreground">
-          {{ $t("errors.card.notFound.detail") }}
-        </p>
-        <Button variant="outline" size="sm" class="mt-4" as-child>
-          <NuxtLink :to="localePath('/')">{{ $t("Card List") }}</NuxtLink>
-        </Button>
-      </div>
-
-      <!-- Retryable, and never red — D4 reserves `--destructive` for destructive actions. -->
-      <div
-        v-else-if="status === 'error'"
-        class="flex min-h-[50vh] flex-col items-center justify-center text-center"
-      >
-        <p class="text-xl font-medium">{{ $t("errors.cards.offline.title") }}</p>
-        <p class="mt-1 text-sm text-muted-foreground">
-          {{ $t("errors.cards.offline.detail") }}
-        </p>
-        <Button variant="outline" size="sm" class="mt-4" @click="load">
-          {{ $t("errors.retry") }}
-        </Button>
-      </div>
-
-      <!--
-        The same component the dialog renders (D15). `variant="page"` is what will expand
-        the variants accordion here, where an extra interaction hides content from a
-        crawler on the 86% of cards that have a sibling.
-      -->
-      <CardDetail v-else-if="card" :item="card" variant="page" />
     </div>
-  </main>
 
-  <AppFooter>
-    <AppFooterCurrentDeck />
-    <div class="ml-auto flex items-center gap-2">
-      <AppFooterOptionsButton />
-      <AppFooterDeckButton />
+    <article class="right" data-reading>
+      <h1 ref="title" class="page-title" tabindex="-1">
+        <CopyText :text="card.name ?? card.card_number" />
+      </h1>
+      <p
+        v-if="showOriginal && locale !== 'ja' && card.original?.name"
+        lang="ja"
+        class="original-name"
+      >
+        <CopyText :text="card.original.name" />
+      </p>
+      <p class="numbers">
+        <CopyText :text="card.card_number" />
+        <CopyText :text="$t(`rarity.${card.rarity_code}`)" />
+      </p>
+
+      <CardActions :card="card" class="mt-3 mb-4" />
+      <p class="mb-3.5 text-[13px] text-muted-foreground">{{ $t("card.copyHint") }}</p>
+
+      <CardFacts :card="card" />
+      <CardSkills :card="card" />
+      <CardVersions :card="card" />
+      <CardQna :card="card" :loading="!full" />
+    </article>
+  </div>
+
+  <div v-else-if="status === 'loading'" class="card-page" aria-busy="true">
+    <div class="left"><div class="hold"><div class="art animate-pulse" /></div></div>
+    <div class="right grid content-start gap-3">
+      <div class="h-14 w-2/3 animate-pulse rounded-2xl bg-muted" />
+      <div v-for="n in 4" :key="n" class="h-24 animate-pulse rounded-2xl bg-card" />
     </div>
-  </AppFooter>
-  </template>
+  </div>
+
+  <!-- Gone and not coming back. The Worker answers a real 404 for it, so a crawler agrees. -->
+  <div v-else class="page">
+    <template v-if="status === 'notFound'">
+      <h1 class="page-title">{{ $t("Card not found") }}</h1>
+      <p class="my-3">{{ $t("errors.card.notFound.detail") }}</p>
+      <NuxtLink :to="localePath('/')" class="btn">{{ $t("Card List") }}</NuxtLink>
+    </template>
+    <template v-else>
+      <h1 class="page-title">{{ $t("errors.cards.offline.title") }}</h1>
+      <p class="my-3">{{ $t("errors.cards.offline.detail") }}</p>
+      <button type="button" class="btn" @click="load">{{ $t("errors.retry") }}</button>
+    </template>
+  </div>
 </template>
+
+<style scoped>
+.card-page {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 64px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 32px calc(190px + env(safe-area-inset-bottom));
+}
+.left {
+  position: sticky;
+  /* Below the top bar, which stays too. */
+  top: 72px;
+  grid-area: 1 / 1;
+}
+.hold {
+  width: min(100%, 58dvh);
+  margin: 0 auto;
+}
+.right {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+.page-title:focus {
+  outline: 0;
+}
+.original-name {
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.numbers :deep(.copy) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 1000px) {
+  .card-page {
+    gap: 0 36px;
+  }
+}
+/* A phone: the art stays at the top, and the text slides up over it. */
+@media (max-width: 767px) {
+  .card-page {
+    display: block;
+    padding: 0 0 calc(170px + env(safe-area-inset-bottom));
+  }
+  .left {
+    top: 58px;
+    padding: 0 20px;
+  }
+  .hold {
+    width: min(74vw, 48dvh);
+  }
+  .right {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    padding: 18px 16px 0;
+    border-radius: 24px 24px 0 0;
+    background: var(--background);
+  }
+  .page-title {
+    font-size: clamp(32px, 10vw, 50px);
+  }
+}
+</style>

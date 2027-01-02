@@ -9,6 +9,8 @@
 # What goes in:
 #   filter-options/{locale}.json   fixtures/artifacts/ — generated from the 34 cards
 #   status.json                    fixtures/artifacts/ — a synthesised seeder report
+#   spotlight.json, card-tints.json   fixtures/artifacts/ — the site's look (ADR 0017)
+#   updates.json                   content/ — the committed update history
 #   info.json                      content/ — the real committed editorial copy
 #   notices.json, past-notices.json   split from pipeline/notices/archive.json, committed
 #
@@ -36,6 +38,10 @@ for file in "$ARTIFACTS"/filter-options/*.json; do
     --local --file="$file" >/dev/null
 done
 npx wrangler r2 object put "$BUCKET/status.json" --local --file="$ARTIFACTS/status.json" >/dev/null
+for file in spotlight.json card-tints.json; do
+  npx wrangler r2 object put "$BUCKET/$file" --local --file="$ARTIFACTS/$file" >/dev/null
+done
+npx wrangler r2 object put "$BUCKET/updates.json" --local --file=../../content/updates.json >/dev/null
 npx wrangler r2 object put "$BUCKET/info.json" --local --file=../../content/info.json >/dev/null
 
 # Split here rather than committed as two more fixtures: the archive changes on every card
@@ -47,4 +53,4 @@ for file in notices.json past-notices.json; do
 done
 rm -rf "$NOTICES_DIR"
 
-echo "✓ local R2 seeded — 7 filter-options, info.json, status.json, 2 notice lists"
+echo "✓ local R2 seeded — 7 filter-options, info.json, status.json, 3 look files, 2 notice lists"

@@ -64,6 +64,14 @@ from .notice import (
     NoticeTranslation,
     PastNoticeCollection,
 )
+from .site_data import (
+    DEFAULT_COPY_LIMIT,
+    CardTints,
+    CardUpdate,
+    FeaturedSet,
+    Spotlight,
+    UpdateLog,
+)
 
 SCHEMA_VERSION = 1
 """Bumped when the card shape changes in a way that breaks a consumer."""
@@ -84,6 +92,12 @@ __all__ = [
     "Translation",
     # Non-card entries from the card list (R2 artifact, not D1)
     "ArchivedNotice",
+    "CardTints",
+    "CardUpdate",
+    "DEFAULT_COPY_LIMIT",
+    "FeaturedSet",
+    "Spotlight",
+    "UpdateLog",
     "Notice",
     "NoticeCollection",
     "NoticeTranslation",

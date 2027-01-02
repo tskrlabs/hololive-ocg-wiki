@@ -8,44 +8,23 @@
   "Close": "Tutup",
   "Search": "Cari",
   "Copied": "Disalin",
-  "Expand": "Perluas",
-  "Collapse": "Tutup",
   "Oshi": "Oshi",
   "Main Deck": "Main Deck",
-  "Yell Deck": "Yell Deck",
-  "Select one deck to edit": "Pilih satu deck untuk diedit",
   "Options": "Opsi",
-  "Copy Deck Code URL": "Salin URL Kode Deck",
-  "Go to Detail Page": "Pergi ke Halaman Detail",
   "Delete": "Hapus",
   "Sure?": "Yakin?",
-  "Cancel": "Batal",
-  "Deck name is required.": "Nama deck wajib diisi.",
-  "Deck created successfully!": "Deck berhasil dibuat!",
   "New Deck": "Deck Baru",
   "Deck Name": "Nama Deck",
   "Author": "Penulis",
-  "Create Deck": "Buat Deck",
   "Card List": "Daftar Kartu",
-  "Saved In Local Storage": "Tersimpan di Penyimpanan Lokal",
-  "Can Import/Update This Deck": "Bisa Impor/Perbarui Deck Ini",
-  "Import This Deck": "Impor Deck Ini",
   "Official Site": "Situs Resmi",
-  "No cards to display": "Tidak ada kartu untuk ditampilkan",
-  "Invalid deck code": "Kode deck tidak valid",
   "Deck updated successfully": "Deck berhasil diperbarui",
   "Deck imported successfully": "Deck berhasil diimpor",
-  "Failed to import deck from code": "Gagal mengimpor deck dari kode",
-  "Compact Mode": "Mode Kompak",
   "Applying filters": "Menerapkan filter",
   "Loading cards": "Memuat kartu",
-  "Loading more cards": "Memuat lebih banyak kartu",
   "No cards found": "Tidak ada kartu ditemukan",
-  "Showing {count} of {total} cards": "Menampilkan {count} dari {total} kartu",
   "Try adjusting your filters": "Coba sesuaikan filter Anda",
-  "No filter changes detected, skipping filter application": "Tidak ada perubahan filter yang terdeteksi, melewati penerapan filter",
   "Filter": "Filter",
-  "Filtering": "Memfilter",
   "Loading": "Memuat",
   "Change name": "Ubah nama",
   "Change tag": "Ubah tag",
@@ -54,7 +33,6 @@
   "Apply Filters": "Terapkan Filter",
   "No Changes": "Tidak Ada Perubahan",
   "Same Number Cards": "Kartu Nomor Sama",
-  "No other cards found with the same number": "Tidak ditemukan kartu lain dengan nomor yang sama",
   "Search cards": "Cari kartu",
   "fields": {
     "name": "Nama",
@@ -70,14 +48,10 @@
     "tags": "Tag",
     "extra": "Ekstra",
     "arts": "Arts",
-    "keyword": "Keyword",
     "oshiStageSkill": "Oshi Stage Skill",
     "oshiSkill": "Oshi Skill",
     "spOshiSkill": "SP Oshi Skill",
     "batonTouchCount": "Baton Touch",
-    "cost": "Holo Power",
-    "damage": "Damage",
-    "tokkouColor": "Warna Tokkou",
     "ability": "Teks Ability"
   },
   "keywordType": {
@@ -134,6 +108,341 @@
     "spot": "Spot"
   },
   "Show original names": "Tampilkan nama asli",
+  "deck": {
+    "seo": {
+      "descriptionWithAuthor": "Deck Hololive OCG \"{deckName}\" dibuat oleh {author}. Lihat komposisi deck dengan {mainCount} kartu main deck, {yellCount} kartu yell, dan {oshiCount} kartu oshi.",
+      "description": "Deck Hololive OCG \"{deckName}\". Lihat komposisi deck dengan {mainCount} kartu main deck, {yellCount} kartu yell, dan {oshiCount} kartu oshi."
+    },
+    "addedPartial": "Menambahkan {added} dari {requested}; {section} sudah penuh",
+    "sectionFull": "{section} sudah penuh",
+    "deleted": "Menghapus \"{name}\".",
+    "panel": {
+      "open": "Buka deck",
+      "close": "Tutup deck"
+    },
+    "removeAllCopies": "Hapus semua salinan {name}",
+    "myDecks": "Dek Saya",
+    "migration": {
+      "updated": "Memperbarui {count} dek ke penomoran kartu terbaru.",
+      "unresolvedTitle": "Kartu tidak ditemukan",
+      "unresolvedDetail": "Daftar resmi tidak lagi memuat kartu ini.",
+      "unresolvedUnknown": "Kartu ini tidak dapat diidentifikasi. Mungkin berasal dari kode dek yang diedit atau tidak standar.",
+      "unresolvedBrowseSet": "Jelajahi {set}",
+      "unresolvedRemove": "Hapus dari dek"
+    },
+    "share": "Bagikan",
+    "undo": "Urungkan",
+    "undone": "Sudah diurungkan.",
+    "untitled": "Tanpa nama",
+    "newName": "Deck baru",
+    "started": "Deck baru dibuat. Ketuk + pada kartu.",
+    "nameIt": "Beri nama",
+    "rename": "Ganti nama",
+    "duplicate": "Duplikat",
+    "duplicated": "Disalin sebagai “{name}”.",
+    "stopBuilding": "Tutup deck ini",
+    "clear": "Keluarkan semua kartu",
+    "cleared": "{count} kartu dikeluarkan.",
+    "canUndo": "Bisa diurungkan",
+    "save": "Simpan",
+    "authorHint": "opsional, terlihat saat dibagikan",
+    "openLink": "Buka tautan atau kode",
+    "pasteLink": "Tempel tautan atau kode deck",
+    "look": "Lihat deck",
+    "lookHint": "Anda melihat decknya dulu. Tidak ada yang disimpan sebelum Anda memintanya.",
+    "noneOpen": "Belum ada deck yang dibuka",
+    "noneOpenHint": "Buat deck, lalu tambahkan kartu dengan + di setiap kartu. Namanya bisa nanti.",
+    "none": "Belum ada deck.",
+    "openNow": "Sedang dibuka",
+    "openDeck": "Buka",
+    "empty": "Deck ini kosong.",
+    "addCards": "Tambah kartu",
+    "chooseOshi": "Pilih oshi",
+    "noOshi": "Tanpa oshi",
+    "oshiChanged": "Oshi diganti.",
+    "useThisOne": "Pakai yang ini",
+    "support": "Dukungan",
+    "view": "Tampilan",
+    "viewList": "Daftar",
+    "viewPictures": "Gambar",
+    "complete": "lengkap",
+    "toGo": "kurang {count}",
+    "tooMany": "lebih {count}",
+    "addOne": "Tambah satu",
+    "addMany": "Tambah {count}",
+    "removeOne": "Kurangi satu",
+    "removeCount": "Hapus semua ({count})",
+    "removedAll": "Semua {count} salinan {name} dihapus.",
+    "removed": "Dihapus.",
+    "chooseAmount": "{count} di deck. Pilih jumlah",
+    "startsNew": "Membuat deck baru",
+    "inDeck": "{count} di {name}",
+    "inDeckOf": "{count} dari {limit} di {name}",
+    "withOtherArt": "{count} dari {limit}, termasuk ilustrasi lain",
+    "moreOtherArt": "{count} lagi dengan ilustrasi lain",
+    "limitedToOne": "Maksimal 1 kartu",
+    "noLimit": "Tanpa batas jumlah",
+    "limitLabel": "maks. {limit}",
+    "overLimit": "Melebihi batas jumlah",
+    "overLimitNote": "Melebihi batas: {count} salinan {number}, maksimal {limit}.",
+    "copiesAllowed": "{count} salinan, maksimal {limit}",
+    "officialRules": "Aturan resmi menyusun deck",
+    "shared": "Deck yang dibagikan",
+    "haveOther": "Anda sudah punya versi lain dari deck ini",
+    "nothingChangesYet": "Tidak ada yang berubah sebelum Anda memilih.",
+    "saveCopy": "Simpan sebagai salinan",
+    "replaceMine": "Ganti milik saya",
+    "saveToMine": "Simpan ke deck saya",
+    "alreadySaved": "Sudah tersimpan. Buka",
+    "tryAnother": "Coba tautan atau kode lain",
+    "copyLink": "Salin tautan",
+    "copyCode": "Salin kode",
+    "copyList": "Salin daftar kartu",
+    "linkCopied": "Tautan disalin.",
+    "codeCopied": "Kode disalin.",
+    "listCopied": "Daftar kartu disalin.",
+    "linkHint": "Tautan ini memuat seluruh deck dan tidak pernah kedaluwarsa.",
+    "linkTooLong": "Terlalu panjang untuk satu pesan Discord. Bagikan daftar kartunya, atau kodenya sebagai berkas.",
+    "savePicture": "Simpan gambar",
+    "copyPicture": "Salin gambar",
+    "pictureCopied": "Gambar disalin.",
+    "pictureFailed": "Gambar tidak dapat dibuat.",
+    "pictureOf": "Gambar deck {name}",
+    "backup": "Simpan cadangan",
+    "backupHint": "Deck hanya ada di browser ini. Menghapus data browser akan menghapusnya, dan deck tidak ikut ke perangkat lain. Berkas cadangan bisa mengembalikannya.",
+    "saveBackup": "Simpan berkas cadangan",
+    "restore": "Pulihkan cadangan",
+    "backupSaved": "Cadangan disimpan: {count} deck.",
+    "restored": "{count} deck dipulihkan. Deck lain tidak berubah.",
+    "nothingToRestore": "Semua deck di berkas ini sudah Anda punya.",
+    "notABackup": "Ini bukan berkas cadangan deck."
+  },
+  "status": {
+    "title": "Status Data",
+    "description": "Status basis data kartu: kartu mana yang baru, diperbarui, atau tidak ada dari sumber resmi.",
+    "lastUpdated": "Terakhir Diperbarui",
+    "source": {
+      "added": "kartu ditambahkan ke daftar kartu resmi",
+      "edited": "kartu diubah pada daftar kartu resmi",
+      "faq": "kartu dengan Q&A baru atau direvisi",
+      "quiet": "Daftar kartu resmi tidak menerbitkan perubahan pada pembaruan ini.",
+      "more": "dan {count} lainnya"
+    },
+    "tabCards": "Kartu",
+    "tabSite": "Situs ini",
+    "updates": "Pembaruan kartu",
+    "sameAsOfficial": "kartu di database",
+    "newestSet": "set terbaru, {count} kartu",
+    "inTotal": "Total {count} kartu",
+    "where": "Kartu diambil dari daftar kartu resmi Jepang. Set baru biasanya muncul di sini setelah ditambahkan ke daftar itu.",
+    "officialList": "Daftar kartu resmi"
+  },
+  "errors": {
+    "retry": "Coba lagi",
+    "cards": {
+      "offline": {
+        "title": "Tidak dapat menghubungi basis data kartu",
+        "detail": "Periksa koneksi Anda lalu coba lagi."
+      },
+      "server": {
+        "title": "Basis data kartu tidak merespons",
+        "detail": "Ada masalah di sisi kami. Coba lagi sebentar lagi."
+      },
+      "timeout": {
+        "title": "Permintaan melebihi batas waktu",
+        "detail": "Basis data kartu terlalu lama menjawab. Coba lagi."
+      }
+    },
+    "filterOptions": {
+      "title": "Opsi filter gagal dimuat",
+      "detail": "Daftar di bawah mungkin tidak lengkap."
+    },
+    "card": {
+      "notFound": {
+        "detail": "Kartu ini tidak ada. Mungkin nomornya berubah, atau tautannya salah."
+      }
+    },
+    "deck": {
+      "invalidCode": "Kode deck ini tidak valid",
+      "invalidCodeDetail": "Tautan mungkin tidak lengkap atau salah ketik. Kode deck membedakan huruf besar dan kecil."
+    },
+    "status": {
+      "title": "Status tidak tersedia",
+      "detail": "Laporan status belum dipublikasikan, atau tidak dapat dijangkau."
+    }
+  },
+  "Change language": "Ganti bahasa",
+  "Source code on GitHub": "Kode sumber di GitHub",
+  "Join the Discord server": "Gabung server Discord",
+  "About this site": "Tentang situs ini",
+  "Filter (active)": "Filter (sedang aktif)",
+  "density": {
+    "label": "Kepadatan kartu",
+    "comfortable": "Tampilkan nama kartu",
+    "compact": "Hanya gambar"
+  },
+  "filter": {
+    "modified": "Diubah",
+    "clearGroup": "Hapus {group}",
+    "any": "Semua",
+    "remove": "Hapus filter"
+  },
+  "{total} cards": "{total} kartu",
+  "Card not found": "Kartu tidak ditemukan",
+  "Deck": "Deck",
+  "clipboard": {
+    "failed": "Gagal menyalin. Coba lagi, atau salin dari bilah alamat."
+  },
+  "More": "Lainnya",
+  "about": {
+    "title": "Tentang",
+    "description": "Wiki buatan penggemar untuk Hololive OCG: basis data kartu, pencarian, dan perakit dek.",
+    "labBlurb": "Lab kecil yang membuat perkakas web yang ringkas dan tanpa bloat.",
+    "madeBy": "Dibuat oleh",
+    "contactBlurb": "Untuk pertanyaan atau keperluan bisnis, hubungi lewat salah satu cara berikut.",
+    "privacy": "Privasi",
+    "disclaimer": "Penafian",
+    "supportKofi": "Dukung di Ko-fi",
+    "englishOnlyNote": "Bagian ini hanya tersedia dalam bahasa Inggris agar maknanya tetap tepat.",
+    "free": "Gratis, sumber terbuka, tanpa iklan, dan tanpa akun.",
+    "cardsHeading": "Asal data kartu",
+    "cardsText": "Dari daftar kartu resmi Jepang, diterjemahkan ke 7 bahasa oleh model bahasa. Terjemahannya tidak resmi: kalau berpengaruh pada permainan, teks Jepang yang berlaku.",
+    "mistakeHeading": "Menemukan kesalahan?",
+    "mistakeText": "Beri tahu kami di Discord, atau buka issue di GitHub."
+  },
+  "changelog": {
+    "title": "Yang Baru",
+    "description": "Catatan rilis Hololive OCG Wiki — apa yang berubah, dan kapan.",
+    "kind": {
+      "added": "Baru",
+      "changed": "Diubah",
+      "fixed": "Diperbaiki"
+    },
+    "whatChanged": "Yang berubah",
+    "onGithub": "Riwayat lengkap di GitHub"
+  },
+  "eventRules": {
+    "title": "Aturan Event",
+    "description": "Aturan penyusunan deck untuk event resmi Hololive OCG, yang sekarang dan yang sudah lewat.",
+    "current": "Saat ini",
+    "past": "Sebelumnya",
+    "none": "Saat ini tidak ada aturan event di daftar kartu resmi.",
+    "nonePast": "Belum ada aturan event sebelumnya.",
+    "ended": "Berakhir",
+    "original": "Teks asli bahasa Jepang",
+    "translation": "Terjemahan",
+    "unofficial": "Terjemahan ini tidak resmi. Teks bahasa Jepang adalah aturan yang berlaku.",
+    "untranslated": "Belum diterjemahkan. Ini teks asli bahasa Jepang.",
+    "seen": "Terlihat di daftar kartu resmi: {dates}",
+    "datesNote": "Tanggal menunjukkan kapan wiki ini melihat aturan di daftar kartu resmi, bukan tanggal event.",
+    "show": "Tampilkan aturan",
+    "error": "Aturan event tidak dapat dimuat.",
+    "enlarge": "Perbesar gambar",
+    "showCards": "Lihat kartu yang boleh dipakai"
+  },
+  "bar": {
+    "skip": "Langsung ke isi",
+    "oshi": "Oshi",
+    "main": "Utama",
+    "yell": "Yell",
+    "foldHand": "Tampilkan atau sembunyikan kartu deck",
+    "back": "Kembali"
+  },
+  "card": {
+    "copy": "Salin",
+    "tapToCopy": "Ketuk untuk menyalin",
+    "copyHint": "Ketuk teks mana pun untuk menyalinnya.",
+    "allWithTag": "Semua kartu dengan tag ini",
+    "noQna": "Belum ada Q&A untuk kartu ini.",
+    "officialId": "Nomor di situs resmi",
+    "special": "+{amount} lawan {color}"
+  },
+  "list": {
+    "all": "Semua kartu",
+    "results": "Hasil"
+  },
+  "newest": {
+    "title": "Set terbaru",
+    "count": "Set terbaru, {count} kartu.",
+    "showAll": "Lihat semua",
+    "previous": "Kartu sebelumnya",
+    "next": "Kartu berikutnya"
+  },
+  "display": {
+    "title": "Tampilan",
+    "theme": "Tema",
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap",
+    "on": "Nyala",
+    "off": "Mati",
+    "depth": "Ilustrasi berkedalaman",
+    "depthHint": "Pada beberapa kartu langka, karakternya bergerak sedikit saat kartu dimiringkan.",
+    "motion": "Gerakan",
+    "motionHint": "“Tenang” mematikan cahaya bergerak, kemiringan, dan animasi.",
+    "full": "Penuh",
+    "calm": "Tenang"
+  },
+  "support": {
+    "title": "Dukung wiki ini",
+    "text": "Wiki ini gratis dan tetap sama, baik Anda memberi maupun tidak. Tidak ada yang dikunci, dan tidak akan ada pop-up soal ini.",
+    "opens": "Membuka ko-fi.com di tab baru.",
+    "otherWays": "Cara lain untuk membantu",
+    "report": "Laporkan terjemahan yang salah",
+    "code": "Bantu kodenya"
+  },
+  "hint": {
+    "title": "Wiki ini tampil baru.",
+    "text": "Semua deck Anda masih ada.",
+    "link": "Cara memakai situs baru"
+  },
+  "guide": {
+    "title": "Cara memakai situs baru",
+    "description": "Cari kartu, susun deck, bagikan, dan simpan cadangannya. Tur singkat Hololive OCG Wiki.",
+    "intro": "Tampilannya berubah, tetapi semua yang biasa Anda pakai masih ada. Cukup dua menit.",
+    "old": {
+      "title": "Di mana deck lama saya?",
+      "text": "Tetap di tempatnya. Buka menu, lalu Dek Saya. Semua tautan deck yang pernah Anda bagikan juga masih berfungsi.",
+      "link": "Buka Dek Saya"
+    },
+    "find": {
+      "title": "Mencari kartu",
+      "text": "Pencarian dan filter ada di bilah bawah, dekat jempol Anda. Ketik nama, nomor kartu, atau kata di kartunya. Di filter, pilih yang Anda mau lalu terapkan. Set terbaru ada di atas daftar.",
+      "link": "Buka daftar kartu"
+    },
+    "card": {
+      "title": "Buka kartu, salin teksnya",
+      "text": "Ketuk kartu untuk membukanya. Ketuk teks mana pun di halaman untuk menyalinnya: nama, nomor, teks asli Jepang. Tombol salin kecil mengambil satu skill utuh. Geser kartu langka ke samping untuk melihat foilnya.",
+      "link": "Buka sebuah kartu"
+    },
+    "build": {
+      "title": "Menyusun deck",
+      "text": "Tekan Deck di bilah bawah dan buat yang baru. Setiap kartu kini punya +, dan ×4 atau ×20 untuk mengisinya sekali ketuk. Setelah itu muncul − 2 +. Ketuk angkanya untuk memilih jumlah pasti.",
+      "limits": "Lebih dari 4 salinan hanya memunculkan catatan. Tidak ada yang menghalangi Anda.",
+      "link": "Buka deck"
+    },
+    "hand": {
+      "title": "Deck selalu di tangan",
+      "text": "Saat menyusun, kartu Anda berjajar di atas bilah seperti di tangan. Ketuk satu untuk mengubah jumlahnya atau mengeluarkannya. Salah langkah? Urungkan ada di halaman deck dan di pesan setelah perubahan besar. 20 langkah terakhir diingat."
+    },
+    "share": {
+      "title": "Membagikan deck",
+      "text": "Tekan Bagikan di halaman deck. Salin tautan, kode, atau daftar kartunya. Siapa pun yang membuka tautan Anda melihat decknya dulu, lalu memilih menyimpannya atau tidak. Kalau sudah punya, keduanya bisa disimpan."
+    },
+    "backup": {
+      "title": "Simpan cadangan",
+      "text": "Deck hanya tersimpan di browser Anda. Di Dek Saya, Anda bisa menyimpan semuanya ke satu berkas dan memulihkannya di ponsel atau komputer baru. Deck yang sudah ada tidak diganti."
+    },
+    "calm": {
+      "title": "Terlalu banyak gerakan?",
+      "text": "Buka menu, lalu Tampilan. Atur Gerakan ke Tenang dan halaman akan diam. Mode gelap, nama kartu, dan teks asli Jepang ada di tempat yang sama.",
+      "link": "Buka Tampilan"
+    },
+    "help": {
+      "title": "Ada yang salah atau kurang?",
+      "text": "Beri tahu kami di Discord. Ini situs buatan penggemar, dan jadi lebih baik berkat masukan pemain."
+    }
+  },
   "names": {
     "2人あわせてラムダック！": "Bersama berdua jadi Lamduck!",
     "35P": "35P",
@@ -438,6 +747,53 @@
     "黄エール": "Yell Kuning",
     "ﾁｬｷ丸": "Chaki-maru"
   },
+  "sets": {
+    "2nd Anniversary Celebration Set": "2nd Anniversary Celebration Set",
+    "PRカード": "Kartu PR",
+    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME Twin Wafer",
+    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[Eksklusif hololive production OFFICIAL SHOP] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
+    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Produk Eksklusif Merchandise Event] Set Starter Deck-2025 Holo Summer Paradise ver.",
+    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Merchandise Event/Produk Eksklusif hololive production OFFICIAL SHOP] Koleksi HoloCa Resmi -Set PC-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【Kartu yang Dapat Digunakan】hGS 2026 Osaka Selection Road",
+    "【使用可能カード】セレクションカップ": "【Kartu yang Dapat Digunakan】Selection Cup",
+    "エクストラブースター サマー・ホログラム": "Extra Booster Summer Hologram",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションA": "Extreamer Cup 25-26 Final Official HoloCa Collection A",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションB": "Extreamer Cup 25-26 Final Official HoloCa Collection B",
+    "オフィシャルホロカコレクション-2025ライブセット-": "Koleksi HoloKa Resmi -Set Live 2025-",
+    "クリスマススペシャルセット2026": "Set Spesial Natal 2026",
+    "スタートエールセット": "Set Yell Starter",
+    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "Start Deck FLOW GLOW Oshi Koganei Niko",
+    "スタートデッキ FLOW GLOW 推し 輪堂千速": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
+    "スタートデッキ アソビ★まわり隊！推し 熱千めら": "Start Deck Asobi★Mawaritai! Oshi Achichi Mela",
+    "スタートデッキ アソビ★まわり隊！推し 百灯キョーコ": "Start Deck Asobi★Mawaritai! Oshi Hyakuto Kyoko",
+    "スタートデッキ 推し Advent": "Start Deck Oshi Advent",
+    "スタートデッキ 推し Justice": "Start Deck Oshi Justice",
+    "スタートデッキ 白 天音かなた": "Deck Starter Putih Amane Kanata",
+    "スタートデッキ 白 轟はじめ": "Deck Starter Putih Todoroki Hajime",
+    "スタートデッキ 紫 癒月ちょこ": "Deck Starter Ungu Yuzuki Choco",
+    "スタートデッキ 緑 風真いろは": "Deck Starter Hijau Kazama Iroha",
+    "スタートデッキ 赤 宝鐘マリン": "Deck Starter Merah Houshou Marine",
+    "スタートデッキ 赤 百鬼あやめ": "Deck Starter Merah Nakiri Ayame",
+    "スタートデッキ 青 猫又おかゆ": "Deck Starter Biru Nekomata Okayu",
+    "スタートデッキ 黄 不知火フレア": "Deck Starter Kuning Shiranui Flare",
+    "スタートデッキ「ときのそら＆AZKi」": "Deck Starter \"Tokino Sora & AZKi\"",
+    "ブースターパック グローリー・エコー": "Booster Pack Glory Echo",
+    "ブースターパック バウンサーバウンド": "Booster Pack Bouncer Bound",
+    "ブースターパック「アヤカシヴァーミリオン」": "Booster Pack \"Ayakashi Vermilion\"",
+    "ブースターパック「エリートスパーク」": "Booster Pack \"Elite Spark\"",
+    "ブースターパック「エンチャントレガリア」": "Booster Pack \"Enchant Regalia\"",
+    "ブースターパック「キュリアスユニバース」": "Booster Pack \"Curious Universe\"",
+    "ブースターパック「クインテットスペクトラム」": "Booster Pack \"Quintet Spectrum\"",
+    "ブースターパック「ディーヴァフィーバー」": "Booster Pack \"Diva Fever\"",
+    "ブースターパック「ブルーミングレディアンス」": "Booster Pack \"Blooming Radiance\"",
+    "ブースターパック「ボリュームヴォルテックス」": "Booster Pack \"Volume Vortex\"",
+    "ライブスタートデッキ さくらみこ": "Deck Awal Live Sakura Miko",
+    "ライブスタートデッキ 儒烏風亭らでん": "Deck Awal Live Juufuutei Raden",
+    "ライブスタートデッキ 大空スバル": "Deck Awal Live Oozora Subaru",
+    "ライブスタートデッキ 星街すいせい": "Deck Awal Live Hoshimachi Suisei",
+    "ライブスタートデッキ 森カリオペ": "Deck Awal Live Mori Calliope",
+    "ライブスタートデッキ 白上フブキ": "Deck Awal Live Shirakami Fubuki"
+  },
   "tags": {
     "0期生": "Gen 0",
     "1期生": "Gen 1",
@@ -480,207 +836,5 @@
     "語学": "Bahasa",
     "食べ物": "Makanan",
     "魔法": "Sihir"
-  },
-  "sets": {
-    "PRカード": "Kartu PR",
-    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME Twin Wafer",
-    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "[Eksklusif hololive production OFFICIAL SHOP] hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set",
-    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "[Produk Eksklusif Merchandise Event] Set Starter Deck-2025 Holo Summer Paradise ver.",
-    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "[Merchandise Event/Produk Eksklusif hololive production OFFICIAL SHOP] Koleksi HoloCa Resmi -Set PC-",
-    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【Kartu yang Dapat Digunakan】hGS 2026 Osaka Selection Road",
-    "【使用可能カード】セレクションカップ": "【Kartu yang Dapat Digunakan】Selection Cup",
-    "オフィシャルホロカコレクション-2025ライブセット-": "Koleksi HoloKa Resmi -Set Live 2025-",
-    "スタートエールセット": "Set Yell Starter",
-    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "Start Deck FLOW GLOW Oshi Koganei Niko",
-    "スタートデッキ FLOW GLOW 推し 輪堂千速": "Start Deck FLOW GLOW Oshi Rindo Chihaya",
-    "スタートデッキ 推し Advent": "Start Deck Oshi Advent",
-    "スタートデッキ 推し Justice": "Start Deck Oshi Justice",
-    "スタートデッキ 白 天音かなた": "Deck Starter Putih Amane Kanata",
-    "スタートデッキ 白 轟はじめ": "Deck Starter Putih Todoroki Hajime",
-    "スタートデッキ 紫 癒月ちょこ": "Deck Starter Ungu Yuzuki Choco",
-    "スタートデッキ 緑 風真いろは": "Deck Starter Hijau Kazama Iroha",
-    "スタートデッキ 赤 宝鐘マリン": "Deck Starter Merah Houshou Marine",
-    "スタートデッキ 赤 百鬼あやめ": "Deck Starter Merah Nakiri Ayame",
-    "スタートデッキ 青 猫又おかゆ": "Deck Starter Biru Nekomata Okayu",
-    "スタートデッキ 黄 不知火フレア": "Deck Starter Kuning Shiranui Flare",
-    "スタートデッキ「ときのそら＆AZKi」": "Deck Starter \"Tokino Sora & AZKi\"",
-    "ブースターパック バウンサーバウンド": "Booster Pack Bouncer Bound",
-    "ブースターパック「アヤカシヴァーミリオン」": "Booster Pack \"Ayakashi Vermilion\"",
-    "ブースターパック「エリートスパーク」": "Booster Pack \"Elite Spark\"",
-    "ブースターパック「エンチャントレガリア」": "Booster Pack \"Enchant Regalia\"",
-    "ブースターパック「キュリアスユニバース」": "Booster Pack \"Curious Universe\"",
-    "ブースターパック「クインテットスペクトラム」": "Booster Pack \"Quintet Spectrum\"",
-    "ブースターパック「ディーヴァフィーバー」": "Booster Pack \"Diva Fever\"",
-    "ブースターパック「ブルーミングレディアンス」": "Booster Pack \"Blooming Radiance\"",
-    "ライブスタートデッキ さくらみこ": "Deck Awal Live Sakura Miko",
-    "ライブスタートデッキ 儒烏風亭らでん": "Deck Awal Live Juufuutei Raden",
-    "ライブスタートデッキ 大空スバル": "Deck Awal Live Oozora Subaru",
-    "ライブスタートデッキ 星街すいせい": "Deck Awal Live Hoshimachi Suisei",
-    "ライブスタートデッキ 森カリオペ": "Deck Awal Live Mori Calliope",
-    "ライブスタートデッキ 白上フブキ": "Deck Awal Live Shirakami Fubuki"
-  },
-  "deck": {
-    "seo": {
-      "descriptionWithAuthor": "Deck Hololive OCG \"{deckName}\" dibuat oleh {author}. Lihat komposisi deck dengan {mainCount} kartu main deck, {yellCount} kartu yell, dan {oshiCount} kartu oshi.",
-      "description": "Deck Hololive OCG \"{deckName}\". Lihat komposisi deck dengan {mainCount} kartu main deck, {yellCount} kartu yell, dan {oshiCount} kartu oshi."
-    },
-    "addedPartial": "Menambahkan {added} dari {requested}; {section} sudah penuh",
-    "sectionFull": "{section} sudah penuh",
-    "nothingToRemove": "Tidak ada yang bisa dihapus",
-    "addCopies": "Tambah {count} {name}",
-    "removeCopy": "Hapus satu {name}",
-    "guard": {
-      "selectFirst": "Pilih deck terlebih dahulu."
-    },
-    "deleted": "Menghapus \"{name}\".",
-    "editing": {
-      "on": "Sedang mengedit",
-      "off": "Tidak mengedit",
-      "toggle": "Alihkan mode edit"
-    },
-    "panel": {
-      "open": "Buka deck",
-      "close": "Tutup deck",
-      "empty": "Belum ada deck yang dipilih. Pilih dari Decks, atau buat yang baru."
-    },
-    "removeAllCopies": "Hapus semua salinan {name}",
-    "myDecks": "Dek Saya",
-    "migration": {
-      "updated": "Memperbarui {count} dek ke penomoran kartu terbaru.",
-      "unresolvedTitle": "Kartu tidak ditemukan",
-      "unresolvedDetail": "Daftar resmi tidak lagi memuat kartu ini.",
-      "unresolvedUnknown": "Kartu ini tidak dapat diidentifikasi. Mungkin berasal dari kode dek yang diedit atau tidak standar.",
-      "unresolvedBrowseSet": "Jelajahi {set}",
-      "unresolvedRemove": "Hapus dari dek"
-    }
-  },
-  "status": {
-    "title": "Status Data",
-    "description": "Status basis data kartu: kartu mana yang baru, diperbarui, atau tidak ada dari sumber resmi.",
-    "validInDB": "Dalam Database",
-    "lastUpdated": "Terakhir Diperbarui",
-    "builtAt": "Data Dibangun",
-    "summary": "Data kartu dibangun ulang dari daftar kartu resmi lalu dimuat ke basis data. Tanggal di atas adalah kapan itu terakhir terjadi.",
-    "source": {
-      "heading": "Dalam pembaruan terakhir",
-      "added": "kartu ditambahkan ke daftar kartu resmi",
-      "edited": "kartu diubah pada daftar kartu resmi",
-      "faq": "kartu dengan Q&A baru atau direvisi",
-      "quiet": "Daftar kartu resmi tidak menerbitkan perubahan pada pembaruan ini.",
-      "more": "dan {count} lainnya"
-    },
-    "reseed": {
-      "none": "Tidak ada data kartu yang ditulis ulang pada pembaruan ini.",
-      "ours": "Kami membangun ulang data {count} kartu pada pembaruan ini. Itu perubahan dari sisi kami, seperti menerjemahkan ulang; kartunya sendiri tidak berubah di sumber resmi.",
-      "mixed": "Data {count} kartu ditulis ulang pada pembaruan ini, mencakup perubahan di atas serta pembangunan ulang dari sisi kami."
-    }
-  },
-  "errors": {
-    "retry": "Coba lagi",
-    "cards": {
-      "offline": {
-        "title": "Tidak dapat menghubungi basis data kartu",
-        "detail": "Periksa koneksi Anda lalu coba lagi."
-      },
-      "server": {
-        "title": "Basis data kartu tidak merespons",
-        "detail": "Ada masalah di sisi kami. Coba lagi sebentar lagi."
-      },
-      "timeout": {
-        "title": "Permintaan melebihi batas waktu",
-        "detail": "Basis data kartu terlalu lama menjawab. Coba lagi."
-      }
-    },
-    "filterOptions": {
-      "title": "Opsi filter gagal dimuat",
-      "detail": "Daftar di bawah mungkin tidak lengkap."
-    },
-    "card": {
-      "notFound": {
-        "title": "Kartu tidak ditemukan",
-        "detail": "Kartu ini tidak ada. Mungkin nomornya berubah, atau tautannya salah."
-      }
-    },
-    "deck": {
-      "noCode": "Kode deck tidak tersedia.",
-      "invalidCode": "Kode deck ini tidak valid",
-      "invalidCodeDetail": "Tautan mungkin tidak lengkap atau salah ketik. Kode deck membedakan huruf besar dan kecil.",
-      "routeMissing": "Halaman detail deck tidak ditemukan."
-    },
-    "status": {
-      "title": "Status tidak tersedia",
-      "detail": "Laporan status belum dipublikasikan, atau tidak dapat dijangkau."
-    }
-  },
-  "Toggle theme": "Ganti tema",
-  "Change language": "Ganti bahasa",
-  "Source code on GitHub": "Kode sumber di GitHub",
-  "Join the Discord server": "Gabung server Discord",
-  "About this site": "Tentang situs ini",
-  "Filter (active)": "Filter (sedang aktif)",
-  "density": {
-    "label": "Kepadatan kartu",
-    "comfortable": "Tampilkan nama kartu",
-    "compact": "Hanya gambar"
-  },
-  "filter": {
-    "modified": "Diubah",
-    "clearGroup": "Hapus {group}"
-  },
-  "{total} cards": "{total} kartu",
-  "Card not found": "Kartu tidak ditemukan",
-  "Deck": "Deck",
-  "clipboard": {
-    "copied": "URL kode deck telah disalin.",
-    "unsupported": "Peramban ini tidak dapat menyalin ke papan klip.",
-    "failed": "Gagal menyalin. Coba lagi, atau salin dari bilah alamat."
-  },
-  "More": "Lainnya",
-  "about": {
-    "title": "Tentang",
-    "description": "Wiki buatan penggemar untuk Hololive OCG: basis data kartu, pencarian, dan perakit dek.",
-    "theSite": "Tentang situs ini",
-    "theLab": "Bagian dari tskr/labs",
-    "labBlurb": "Lab kecil yang membuat perkakas web yang ringkas dan tanpa bloat.",
-    "madeBy": "Dibuat oleh",
-    "contactBlurb": "Untuk pertanyaan atau keperluan bisnis, hubungi lewat salah satu cara berikut.",
-    "privacy": "Privasi",
-    "disclaimer": "Penafian",
-    "supportKofi": "Dukung di Ko-fi",
-    "englishOnlyNote": "Bagian ini hanya tersedia dalam bahasa Inggris agar maknanya tetap tepat.",
-    "links": {
-      "website": "lichingchester.dev",
-      "instagram": "Instagram",
-      "email": "Email",
-      "kofi": "Dukung di Ko-fi"
-    }
-  },
-  "changelog": {
-    "title": "Yang Baru",
-    "description": "Catatan rilis Hololive OCG Wiki — apa yang berubah, dan kapan.",
-    "fullHistory": "Riwayat teknis lengkap ada di",
-    "kind": {
-      "added": "Baru",
-      "changed": "Diubah",
-      "fixed": "Diperbaiki"
-    }
-  },
-  "eventRules": {
-    "title": "Aturan Event",
-    "description": "Aturan penyusunan deck untuk event resmi Hololive OCG, yang sekarang dan yang sudah lewat.",
-    "current": "Saat ini",
-    "past": "Sebelumnya",
-    "none": "Saat ini tidak ada aturan event di daftar kartu resmi.",
-    "nonePast": "Belum ada aturan event sebelumnya.",
-    "ended": "Berakhir",
-    "original": "Teks asli bahasa Jepang",
-    "translation": "Terjemahan",
-    "unofficial": "Terjemahan ini tidak resmi. Teks bahasa Jepang adalah aturan yang berlaku.",
-    "untranslated": "Belum diterjemahkan. Ini teks asli bahasa Jepang.",
-    "seen": "Terlihat di daftar kartu resmi: {dates}",
-    "datesNote": "Tanggal menunjukkan kapan wiki ini melihat aturan di daftar kartu resmi, bukan tanggal event.",
-    "show": "Tampilkan aturan",
-    "all": "Semua aturan event",
-    "error": "Aturan event tidak dapat dimuat."
   }
 }

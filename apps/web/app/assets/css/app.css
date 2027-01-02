@@ -1,2 +1,4 @@
 @import "./tailwind";
+@import "./spotlight";
 @import "./main";
+@import "./card-effects";

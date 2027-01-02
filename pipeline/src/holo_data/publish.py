@@ -32,7 +32,7 @@ from pathlib import Path
 from holo_schema import CardCollection
 
 from . import notices as notices_module
-from . import paths, r2
+from . import paths, r2, spotlight
 from .build import load as load_build, load_notices, load_past_notices
 
 
@@ -85,6 +85,8 @@ class PublishPlan:
     past_notices: int = 0
     set_aside: int = 0
     untranslated_notices: dict[str, list[str]] = field(default_factory=dict)
+    look_images: list[str] = field(default_factory=list)
+    incomplete_depth: list[str] = field(default_factory=list)
 
     @property
     def total_uploads(self) -> int:
@@ -220,6 +222,13 @@ def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
         key: path for key, path in local.items() if key in {f"{k}.webp" for k in referenced}
     }
 
+    # Soft copies and depth layers (ADR 0017), under `soft/` and `depth/`.
+    look = spotlight.load()
+    extra = spotlight.published_images(look)
+    plan.look_images = sorted(extra)
+    plan.incomplete_depth = spotlight.incomplete_depth(look, remote_images)
+    publishable.update(extra)
+
     plan.image_uploads, plan.images_unchanged = r2.diff(publishable, remote_images, force)
 
     artifacts: dict[str, Path] = {"cards.json": paths.cards_json()}
@@ -239,6 +248,15 @@ def build_plan(s3, config: r2.R2Config, force: bool = False) -> PublishPlan:
     past_notices = paths.past_notices_json()
     if past_notices.exists():
         artifacts["past-notices.json"] = past_notices
+
+    # The site's look and the update history (ADR 0017). All optional, like the notices.
+    for name, path in (
+        ("spotlight.json", paths.spotlight_json()),
+        ("card-tints.json", paths.card_tints_json()),
+        ("updates.json", paths.updates_json()),
+    ):
+        if path.exists():
+            artifacts[name] = path
 
     # Per-locale dropdown values, read by /api/filter-options straight from R2. Written
     # by `build`, so they are absent on a working directory built before Phase 4 — the

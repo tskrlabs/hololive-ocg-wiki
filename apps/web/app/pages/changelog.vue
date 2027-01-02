@@ -22,12 +22,11 @@
  * all. The chrome (title, back, headings, the note itself) *is* translated, because that
  * is the part a reader needs to navigate rather than to read.
  */
-import { ArrowLeft } from "lucide-vue-next";
+import { GITHUB_URL } from "~/composables/siteLinks";
 
 import changelog from "#content/changelog.json";
 
 const { t, locale } = useI18n();
-const localePath = useLocalePath();
 const { siteUrl } = useRuntimeConfig().public;
 
 useSeoMeta({
@@ -40,7 +39,6 @@ useSeoMeta({
 });
 
 useHead({
-  bodyAttrs: { class: "bg-background" },
   htmlAttrs: { lang: locale.value },
 });
 
@@ -78,19 +76,6 @@ interface Release {
  * `content/README.md` says so.
  */
 const releases = changelog.releases as Release[];
-
-/**
- * The badge for each kind.
- *
- * Colour is *not* the only carrier — the label is a word ("Fixed"), so this stays legible
- * to a reader who cannot distinguish the hues, which is the rule D4 sets for the rest of
- * the site. Translated, because three words is a real translation and the entries are not.
- */
-const KIND_CLASS: Record<ChangeKind, string> = {
-  added: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  changed: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  fixed: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-};
 
 /**
  * The order the three groups appear in, and the only thing that orders them.
@@ -150,109 +135,57 @@ function formatDate(iso: string): string {
 </script>
 
 <template>
-  <!--
-    Its own scroll region (#44). The shell is `h-dvh overflow-hidden`, so a page relying on
-    the document scrolling gets clipped instead. Same construction as `/about` and `/status`.
-  -->
-  <div class="h-full overflow-y-auto bg-background">
-    <div class="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-      <div class="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-3">
-        <Button variant="ghost" size="icon" as-child>
-          <NuxtLink :to="localePath('/')">
-            <ArrowLeft class="h-5 w-5" aria-hidden="true" />
-            <span class="sr-only">{{ $t("Card List") }}</span>
-          </NuxtLink>
-        </Button>
+  <TextPage :title="$t('changelog.title')">
+    <StatusTabs page="changelog" />
+    <p v-if="locale !== 'en'" class="text-[13px] text-muted-foreground italic">
+      {{ $t("about.englishOnlyNote") }}
+    </p>
 
-        <h1 class="grow text-lg font-semibold">{{ $t("changelog.title") }}</h1>
-      </div>
-    </div>
-
-    <div class="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-6">
-      <!--
-        The English-only note, in the reader's language. Stated once at the top rather than
-        per release: it is a property of the page, and repeating it down a growing list
-        would be louder than the content it qualifies.
-      -->
-      <p v-if="locale !== 'en'" class="text-xs italic text-muted-foreground">
-        {{ $t("about.englishOnlyNote") }}
+    <section v-for="(release, i) in releases" :key="release.version" class="release" lang="en">
+      <p class="mt-0! text-[13px] text-muted-foreground">
+        {{ formatDate(release.date) }} · v{{ release.version }}
       </p>
-
-      <section v-for="release in releases" :key="release.version" class="flex flex-col gap-4">
-        <div class="flex flex-col gap-1">
-          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 class="text-base font-semibold">v{{ release.version }}</h2>
-            <time
-              :datetime="release.date"
-              class="text-xs tabular-nums text-muted-foreground"
-            >
-              {{ formatDate(release.date) }}
-            </time>
-          </div>
-
-          <p class="text-sm font-medium">{{ release.title }}</p>
-        </div>
-
-        <p class="text-sm leading-6 text-muted-foreground">{{ release.summary }}</p>
-
-        <!--
-          **One badge per kind, heading the entries that share it.** It used to repeat per
-          entry, so v2.0.0 showed eight badges carrying three distinct words, and the
-          repetition read as decoration rather than as a label.
-
-          **Badge above the text, not beside it** — unchanged, and for the original reason.
-          Side by side, the three labels are three different widths, so every entry's text
-          starts at a different x, and in seven languages there is no width to align to
-          since the labels translate to anything from "New" to "เปลี่ยนแปลง". Stacking gives
-          every entry the same left edge for free, in every locale, and hands the full
-          column width to the sentence that has to be read. Grouping would *permit* a left
-          gutter — one badge no longer has to align with anything — but the seven-locale
-          argument against a fixed gutter width is the same one, so it stays stacked.
-
-          `self-start` is load-bearing: a flex column stretches its children, so without it
-          the badge becomes a full-width bar rather than a tag.
-        -->
-        <div
-          v-for="group in groupChanges(release.changes)"
-          :key="group.kind"
-          class="flex flex-col gap-2"
-        >
-          <!-- The label is a word, not only a colour (D4). -->
-          <span
-            class="self-start rounded px-1.5 py-0.5 text-[11px] font-medium"
-            :class="KIND_CLASS[group.kind]"
-          >
+      <h2 class="page-h2 mt-0.5!">{{ release.title }}</h2>
+      <p class="mt-0!">{{ release.summary }}</p>
+      <details :open="i < 2">
+        <summary class="summary" :lang="locale">{{ $t("changelog.whatChanged") }}</summary>
+        <template v-for="group in groupChanges(release.changes)" :key="group.kind">
+          <h3 class="mt-2 text-[13px] font-bold" :lang="locale">
             {{ $t(`changelog.kind.${group.kind}`) }}
-          </span>
-
-          <!--
-            Still a `<ul>`: the entries are a list, and grouping changed how many lists
-            there are per release rather than whether this is one. A screen reader
-            announcing "list, 3 items" under each heading is the point.
-          -->
-          <ul class="flex flex-col gap-3">
-            <li
-              v-for="(text, index) in group.texts"
-              :key="index"
-              class="text-sm leading-6 text-muted-foreground"
-            >
-              {{ text }}
-            </li>
+          </h3>
+          <ul>
+            <li v-for="text in group.texts" :key="text">{{ text }}</li>
           </ul>
-        </div>
-      </section>
+        </template>
+      </details>
+    </section>
 
-      <p class="border-t pt-6 text-sm text-muted-foreground">
-        {{ $t("changelog.fullHistory") }}
-        <a
-          href="https://github.com/tskrlabs/hololive-ocg-wiki/releases"
-          target="_blank"
-          rel="noopener"
-          class="underline underline-offset-4"
-        >
-          GitHub
-        </a>
-      </p>
+    <div class="link-grid">
+      <a :href="`${GITHUB_URL}/releases`" target="_blank" rel="noopener noreferrer">
+        {{ $t("changelog.onGithub") }}
+      </a>
     </div>
-  </div>
+  </TextPage>
 </template>
+
+<style scoped>
+.release {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.release li {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 16px;
+}
+.release li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9px;
+  background: var(--border-strong);
+}
+</style>

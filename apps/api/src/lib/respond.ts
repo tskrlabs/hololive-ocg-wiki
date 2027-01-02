@@ -52,6 +52,15 @@ export const STATUS_TTL = CARD_TTL;
  */
 export const NOTICES_TTL = FILTER_OPTIONS_TTL;
 
+/**
+ * `/api/spotlight`, `/api/card-tints` and `/api/updates` (ADR 0017).
+ *
+ * An hour, like the cards: they change with the same card update. A missing one is kept for
+ * five minutes only, so the first publish after a release shows up at once.
+ */
+export const LOOK_TTL = CARD_TTL;
+export const LOOK_MISSING_TTL = 300;
+
 export function cached<T>(c: Context, body: T, ttl: number = CARD_TTL): Response {
   c.header("Cache-Control", `public, max-age=${ttl}`);
   return c.json(body as object);

@@ -53,6 +53,17 @@ NOTICES_DIR = _env_path("HOLO_NOTICES_DIR", PIPELINE_ROOT / "notices")
 # Build output: the canonical cards.json that Phase 2 publishes and Phase 3 seeds.
 BUILD_DIR = _env_path("HOLO_BUILD_DIR", PIPELINE_ROOT / "build")
 
+# Blurred copies of the newest set's row, made by `build` and published as `soft/…`.
+SOFT_DIR = IMAGES_DIR / "soft"
+
+# The cards approved for depth art. Committed: an approval is a person's judgement.
+DEPTH_APPROVED_DIR = _env_path("HOLO_DEPTH_APPROVED_DIR", PIPELINE_ROOT / "depth")
+
+# The depth layers themselves, beside the translation jobs and outside any checkout: they
+# are made on one computer by an optional step, and a card update in another checkout still
+# has to find them.
+DEPTH_DIR = _env_path("HOLO_DEPTH_DIR", Path.home() / ".holo-data" / "depth")
+
 # Editorial site copy, committed at the repo root. `info.json` lives here rather than in
 # the pipeline because it is not generated — it is prose the maintainer writes, which
 # `publish` merely uploads (D11). It carries no facts about the data: the card count and
@@ -143,6 +154,30 @@ def set_aside_json() -> Path:
 def notice_archive_json() -> Path:
     """The committed archive that both notice artifacts are written from."""
     return NOTICES_DIR / "archive.json"
+
+
+def spotlight_json() -> Path:
+    """The newest set, the copy limits and the approved depth art. See `spotlight.py`."""
+    return BUILD_DIR / "spotlight.json"
+
+
+def card_tints_json() -> Path:
+    """Two colours per card. Doubles as the cache, since images never change."""
+    return BUILD_DIR / "card-tints.json"
+
+
+def updates_json() -> Path:
+    """What each card update changed. Committed: nothing can rebuild it. See `updates.py`."""
+    return CONTENT_DIR / "updates.json"
+
+
+def copy_limits_json() -> Path:
+    """Cards limited to fewer than 4 copies, by hand from the official rules page."""
+    return PIPELINE_ROOT / "glossary" / "copy-limits.json"
+
+
+def depth_approved_json() -> Path:
+    return DEPTH_APPROVED_DIR / "approved.json"
 
 
 FILTER_OPTIONS_PREFIX = "filter-options"

@@ -5,12 +5,11 @@
  * The official site removes a rules notice when its event ends, so the past half of this
  * page is the only place those rules can still be read.
  */
-import { ArrowLeft } from "lucide-vue-next";
+import { DECK_RULES_URL } from "~/composables/siteLinks";
 
 import { pastOnly } from "~/composables/notices";
 
 const { t, locale } = useI18n();
-const localePath = useLocalePath();
 const { siteUrl } = useRuntimeConfig().public;
 
 useSeoMeta({
@@ -23,7 +22,6 @@ useSeoMeta({
 });
 
 useHead({
-  bodyAttrs: { class: "bg-background" },
   htmlAttrs: { lang: locale.value },
 });
 
@@ -44,8 +42,7 @@ await load();
 
 const pastShown = computed(() => pastOnly(past.value ?? [], current.value ?? []));
 
-// The notices arrive after the browser has tried the `#anchor`, and the scroll region is
-// this page's own element rather than the document (#44), so the jump is made here.
+// The notices arrive after the browser has tried the `#anchor`, so the jump is made here.
 const route = useRoute();
 onMounted(() => {
   const id = route.hash.slice(1);
@@ -54,55 +51,44 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- Its own scroll region (#44), like `/about`, `/status` and `/changelog`. -->
-  <div class="h-full overflow-y-auto bg-background">
-    <div class="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-      <div class="mx-auto flex max-w-4xl flex-wrap items-center gap-3 px-4 py-3">
-        <Button variant="ghost" size="icon" as-child>
-          <NuxtLink :to="localePath('/')">
-            <ArrowLeft class="h-5 w-5" aria-hidden="true" />
-            <span class="sr-only">{{ $t("Card List") }}</span>
-          </NuxtLink>
-        </Button>
-        <h1 class="grow text-lg font-semibold">{{ $t("eventRules.title") }}</h1>
-      </div>
+  <TextPage :title="$t('eventRules.title')">
+    <p class="text-muted-foreground">{{ $t("eventRules.unofficial") }}</p>
+
+    <h2 class="page-h2">
+      {{ $t("eventRules.current") }}<small v-if="current">{{ current.length }}</small>
+    </h2>
+    <div v-if="currentFailed" class="panel">
+      <p class="mt-0!">{{ $t("eventRules.error") }}</p>
+      <button type="button" class="btn mt-2" @click="load">{{ $t("errors.retry") }}</button>
+    </div>
+    <p v-else-if="!current?.length" class="panel">{{ $t("eventRules.none") }}</p>
+    <div v-else class="grid gap-2.5" data-current>
+      <RuleCard
+        v-for="notice in current"
+        :key="notice.id"
+        :notice="notice"
+        current
+        :open="current.length === 1"
+      />
     </div>
 
-    <div class="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-6">
-      <p v-if="locale !== 'ja'" class="text-sm text-muted-foreground">
-        {{ $t("eventRules.unofficial") }}
-      </p>
-
-      <section class="flex flex-col gap-4" data-testid="current-notices">
-        <h2 class="text-base font-semibold">{{ $t("eventRules.current") }}</h2>
-        <NoticeCard v-for="notice in current ?? []" :key="notice.id" :notice="notice" />
-        <div v-if="currentFailed" class="text-sm">
-          {{ $t("eventRules.error") }}
-          <Button variant="outline" size="sm" class="ml-2" @click="load">
-            {{ $t("errors.retry") }}
-          </Button>
-        </div>
-        <p v-else-if="!current?.length" class="text-sm text-muted-foreground">
-          {{ $t("eventRules.none") }}
-        </p>
-      </section>
-
-      <section class="flex flex-col gap-4" data-testid="past-notices">
-        <div>
-          <h2 class="text-base font-semibold">{{ $t("eventRules.past") }}</h2>
-          <p class="mt-1 text-xs text-muted-foreground">{{ $t("eventRules.datesNote") }}</p>
-        </div>
-        <NoticeCard v-for="notice in pastShown" :key="notice.key" :notice="notice" ended />
-        <div v-if="pastFailed" class="text-sm">
-          {{ $t("eventRules.error") }}
-          <Button variant="outline" size="sm" class="ml-2" @click="load">
-            {{ $t("errors.retry") }}
-          </Button>
-        </div>
-        <p v-else-if="pastShown.length === 0" class="text-sm text-muted-foreground">
-          {{ $t("eventRules.nonePast") }}
-        </p>
-      </section>
+    <h2 class="page-h2">
+      {{ $t("eventRules.past") }}<small v-if="past">{{ pastShown.length }}</small>
+    </h2>
+    <div v-if="pastFailed" class="panel">
+      <p class="mt-0!">{{ $t("eventRules.error") }}</p>
+      <button type="button" class="btn mt-2" @click="load">{{ $t("errors.retry") }}</button>
     </div>
-  </div>
+    <p v-else-if="!pastShown.length" class="panel">{{ $t("eventRules.nonePast") }}</p>
+    <div v-else class="grid gap-2.5" data-past>
+      <RuleCard v-for="notice in pastShown" :key="notice.key" :notice="notice" />
+    </div>
+    <p class="text-[13px] text-muted-foreground">{{ $t("eventRules.datesNote") }}</p>
+
+    <div class="link-grid">
+      <a :href="DECK_RULES_URL" target="_blank" rel="noopener noreferrer">
+        {{ $t("deck.officialRules") }}
+      </a>
+    </div>
+  </TextPage>
 </template>

@@ -1,326 +1,364 @@
 /**
- * Deck state (architecture review Candidate 03).
+ * The player's decks: what is stored, which one is open, and how to take a step back.
  *
- * v1's version was 488 lines in which every mutation forked three ways — `addCardToDeck`,
- * `removeCardFromDeck`, `removeAllCardFromDeck` and `getCardCount` each contained the
- * same branch written out once per section, twelve near-identical blocks. It also
- * enforced no limits: `addCardToDeck` pushed unconditionally, and 1 oshi / 50 main /
- * 20 yell existed only as numbers typed into templates.
+ * ⚠️ **The stored shape is frozen** (ADR 0006 Q11, ADR 0014). `hololive-ocg-wiki-decks` holds
+ * `Deck[]` exactly as it did before the redesign, and an older version of the site must be able
+ * to read what this one writes: that is the way back from a bad release. Everything new has a
+ * key of its own, which older versions ignore.
  *
- * The rules now live in `deckSections.ts` and the serialisation in `deckCode.ts`, both
- * pure and both tested. What remains here is the genuinely stateful part: which decks
- * exist, which is being edited, and persistence.
- *
- * **The stored shape is unchanged** (ADR 0006, Q11). Sections are how the deck is
- * reasoned about; `oshiCardIds` / `mainCardIds` / `yellCardIds` remain exactly what goes
- * into `localStorage` and into every shared deck-code URL — neither of which we control.
+ * | key | where | what |
+ * |---|---|---|
+ * | `hololive-ocg-wiki-decks` | localStorage | every deck, unchanged shape |
+ * | `hololive-ocg-wiki-decks.pre-image-key` | localStorage | the original, kept once, before ADR 0014's migration |
+ * | `hololive-ocg-wiki-current-deck` | localStorage | the id of the open deck, new in ADR 0017 |
+ * | `hololive-ocg-wiki-undo` | sessionStorage | the last 20 states, gone with the tab |
  */
 
-import type { Deck } from "~/types/deck";
-import type { CardTypeCode } from "~/types/card";
 import { APP_VERSION } from "~/constants/app";
+import { migrateDeck, migrateDecks } from "~/composables/cardRefs";
 import * as deckCode from "~/composables/deckCode";
-import { migrateDecks } from "~/composables/cardRefs";
-import { toast } from "vue-sonner";
 import {
   SECTIONS,
-  addToSection,
-  copiesOf,
-  removeFromSection,
   sectionForCardType,
-  type SectionField,
+  type SectionSpec,
 } from "~/composables/deckSections";
-import { useTimestamp } from "@vueuse/core";
+import { withCopies } from "~/composables/copyRules";
+import type { CardTypeCode } from "@holo/schema/enums";
+import type { Deck } from "~/types/deck";
 
-/** The v1 key. Changing it would orphan every saved deck (Q11). */
-const STORAGE_KEY = "hololive-ocg-wiki-decks";
+export const STORAGE_KEY = "hololive-ocg-wiki-decks";
+export const BACKUP_KEY = "hololive-ocg-wiki-decks.pre-image-key";
+export const CURRENT_KEY = "hololive-ocg-wiki-current-deck";
+export const UNDO_KEY = "hololive-ocg-wiki-undo";
 
-/**
- * The pre-migration snapshot, written once before decks are first converted to
- * `image_key` (ADR 0014).
- *
- * The migration is eager and touches every saved deck in one pass, which is the thing
- * worth insuring against: a bug here hits all of a user's decks at once, and the data it
- * overwrites is theirs, not ours. Written only if absent, so a later mount cannot
- * overwrite the original with already-migrated data.
- */
-const BACKUP_KEY = "hololive-ocg-wiki-decks.pre-image-key";
+const UNDO_STEPS = 20;
 
-/** `vue-sonner` de-dupes by id, so a remount cannot stack a second copy (see #57). */
-const MIGRATION_TOAST_ID = "deck-refs-migrated";
+interface Snapshot {
+  decks: Deck[];
+  current: string | null;
+}
+
+/** Storage can be full, blocked or absent. None of those may break the page. */
+function read(storage: () => Storage, key: string): string | null {
+  try {
+    return storage().getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function write(storage: () => Storage, key: string, value: string | null): boolean {
+  try {
+    if (value === null) storage().removeItem(key);
+    else storage().setItem(key, value);
+    return true;
+  } catch (error) {
+    console.error(`Failed to save ${key}:`, error);
+    return false;
+  }
+}
+
+const local = () => window.localStorage;
+const session = () => window.sessionStorage;
+
+/** Do two decks hold the same cards under the same name? Order is not compared. */
+export function sameDeck(a: Deck, b: Deck): boolean {
+  const key = (ids: string[]) => JSON.stringify(Object.entries(deckCode.compressCardIds(ids)).sort());
+  return (
+    (a.name ?? "") === (b.name ?? "")
+    && (a.author ?? "") === (b.author ?? "")
+    && SECTIONS.every(({ field }) => key(a[field]) === key(b[field]))
+  );
+}
+
+/** "Deck" to "Deck (2)", and "Deck (2)" to "Deck (3)", skipping names already taken. */
+export function copyName(name: string, taken: readonly string[]): string {
+  const base = name.replace(/ \(\d+\)$/, "");
+  let n = 2;
+  while (taken.includes(`${base} (${n})`)) n++;
+  return `${base} (${n})`.trim();
+}
 
 export const useDecks = () => {
-  const decksState = useState<Deck[]>("decks", () => []);
-  const currentDeckState = useState<Deck | null>("currentDeck", () => null);
-  const isEditingState = useState<boolean>("isEditing", () => false);
+  const decks = useState<Deck[]>("decks", () => []);
+  const currentId = useState<string | null>("currentDeckId", () => null);
+  const undoStack = useState<Snapshot[]>("deckUndo", () => []);
 
-  const { t } = useI18n();
+  const currentDeck = computed<Deck | null>(
+    () => decks.value.find((deck) => deck.id === currentId.value) ?? null,
+  );
 
-  onMounted(() => {
+  /**
+   * Read everything from storage. Called once when the app starts, and again when another tab
+   * has written. Returns how many decks the ADR 0014 migration converted.
+   *
+   * ⚠️ The migration must run before anything reads a deck: a deck in the old id form names
+   * different cards than it means to.
+   */
+  const load = (): number => {
+    const savedCurrent = read(local, CURRENT_KEY);
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (!stored) return;
+      const snapshots = JSON.parse(read(session, UNDO_KEY) ?? "[]") as Snapshot[];
+      undoStack.value = Array.isArray(snapshots) ? snapshots : [];
+    } catch {
+      undoStack.value = [];
+    }
 
-      const loaded = JSON.parse(stored) as Deck[];
-      const { decks, convertedCount } = migrateDecks(loaded);
-      decksState.value = decks;
-
-      // Nothing to migrate is the common case after the first load, and it must not
-      // write, back up, or toast.
-      if (convertedCount === 0) return;
-
-      // Back up before the first mutation, and only if nothing is there — a second mount
-      // must not overwrite the original with data this migration already touched.
-      if (localStorage.getItem(BACKUP_KEY) === null) {
-        localStorage.setItem(BACKUP_KEY, stored);
+    const stored = read(local, STORAGE_KEY);
+    let converted = 0;
+    if (stored) {
+      try {
+        const loaded = JSON.parse(stored) as Deck[];
+        if (!Array.isArray(loaded)) throw new Error("not a list");
+        const result = migrateDecks(loaded);
+        decks.value = result.decks;
+        converted = result.convertedCount;
+        if (converted > 0) {
+          // Back up before the first write, and only once: a later load must not replace the
+          // original with what this migration made of it.
+          if (read(local, BACKUP_KEY) === null) write(local, BACKUP_KEY, stored);
+          write(local, STORAGE_KEY, JSON.stringify(result.decks));
+        }
+      } catch (error) {
+        // Unreadable. Leave it in storage untouched: it is the player's, and a later version
+        // may make sense of it. Nothing is written until they change a deck.
+        console.error("Failed to load decks from localStorage:", error);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(decks));
-
-      // Transparency, not approval (ADR 0014). The mapping is exact, so there is nothing
-      // to confirm and no card list worth reading: after this the deck holds the cards it
-      // always meant to. A stable id keeps a remount from stacking toasts.
-      // A named parameter, not `t(key, count)`: that second form is vue-i18n's
-      // plural-choice syntax and no message in this app uses `|` branches.
-      toast.info(t("deck.migration.updated", { count: convertedCount }), {
-        id: MIGRATION_TOAST_ID,
-      });
-    } catch (error) {
-      console.error("Failed to load decks from localStorage:", error);
+    } else {
+      decks.value = [];
     }
-  });
-
-  const saveDecks = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(decksState.value));
-    } catch (error) {
-      console.error("Failed to save decks to localStorage:", error);
-    }
+    currentId.value = decks.value.some((d) => d.id === savedCurrent) ? savedCurrent : null;
+    return converted;
   };
 
-  const createNewDeck = (name: string, author: string): Deck => ({
-    id: `${name}-${useTimestamp({ offset: 0 }).value.toString()}`,
+  const save = () => {
+    write(local, STORAGE_KEY, JSON.stringify(decks.value));
+    write(local, CURRENT_KEY, currentId.value);
+    write(session, UNDO_KEY, JSON.stringify(undoStack.value));
+  };
+
+  /** Make a change that can be taken back. */
+  const edit = (change: () => void) => {
+    const before: Snapshot = {
+      decks: JSON.parse(JSON.stringify(decks.value)) as Deck[],
+      current: currentId.value,
+    };
+    undoStack.value = [...undoStack.value, before].slice(-UNDO_STEPS);
+    change();
+    save();
+  };
+
+  const undo = (): boolean => {
+    const last = undoStack.value.at(-1);
+    if (!last) return false;
+    undoStack.value = undoStack.value.slice(0, -1);
+    decks.value = last.decks;
+    currentId.value = last.current;
+    save();
+    return true;
+  };
+
+  const createNewDeck = (name: string, author = ""): Deck => ({
+    id: `${name}-${Date.now()}`,
     name,
     author,
     oshiCardIds: [],
     mainCardIds: [],
     yellCardIds: [],
     version: APP_VERSION,
-    // Without this a freshly created deck reads as legacy and would be "migrated" on the
-    // next mount, turning its image_keys into unresolved markers.
+    // Without this a fresh deck reads as legacy, and the next load would "migrate" its
+    // image_keys into unresolved markers.
     cardRefFormat: "image-key",
   });
 
-  const addDeck = (deck: Deck) => {
-    decksState.value.push(deck);
-    saveDecks();
+  const find = (deckId: string) => decks.value.find((deck) => deck.id === deckId) ?? null;
+
+  /** Add a deck and open it. */
+  const addDeck = (deck: Deck): Deck => {
+    edit(() => {
+      decks.value = [...decks.value, deck];
+      currentId.value = deck.id;
+    });
     return deck;
   };
 
   const updateDeck = (deckId: string, updates: Partial<Deck>) => {
-    const index = decksState.value.findIndex((deck) => deck.id === deckId);
-    if (index === -1) return null;
-
-    // The findIndex guard proves this element exists; noUncheckedIndexedAccess cannot
-    // see that.
-    decksState.value[index] = { ...decksState.value[index]!, ...updates };
-    saveDecks();
-    return decksState.value[index];
+    if (!find(deckId)) return;
+    edit(() => {
+      decks.value = decks.value.map((d) => (d.id === deckId ? { ...d, ...updates } : d));
+    });
   };
 
-  const setCurrentDeck = (deck: Deck | null) => {
-    currentDeckState.value = deck;
+  /** Open a deck, or none. Choosing is not a change, so there is nothing to undo. */
+  const setCurrentDeck = (deckId: string | null) => {
+    currentId.value = deckId;
+    save();
   };
 
   const deleteDeck = (deckId: string) => {
-    const index = decksState.value.findIndex((deck) => deck.id === deckId);
-    if (index !== -1) decksState.value.splice(index, 1);
-    saveDecks();
-    setCurrentDeck(null);
+    edit(() => {
+      decks.value = decks.value.filter((deck) => deck.id !== deckId);
+      if (currentId.value === deckId) currentId.value = null;
+    });
   };
 
-  const toggleEditing = () => {
-    isEditingState.value = !isEditingState.value;
+  const duplicateDeck = (deckId: string): Deck | null => {
+    const original = find(deckId);
+    if (!original) return null;
+    const name = copyName(original.name ?? "", decks.value.map((d) => d.name ?? ""));
+    const copy: Deck = { ...original, id: `${name}-${Date.now()}`, name };
+    edit(() => {
+      const at = decks.value.findIndex((d) => d.id === deckId);
+      decks.value = decks.value.toSpliced(at + 1, 0, copy);
+      currentId.value = copy.id;
+    });
+    return copy;
   };
 
-  /** Write one section back to the current deck and persist. */
-  const commit = (field: SectionField, ids: string[]) => {
-    const deck = currentDeckState.value;
-    if (!deck) return;
-    deck[field] = ids;
-    if (deck.id) updateDeck(deck.id, { [field]: ids });
+  /** Take every card out of the open deck. Returns how many there were. */
+  const clearDeck = (): number => {
+    const deck = currentDeck.value;
+    if (!deck) return 0;
+    const count = SECTIONS.reduce((n, { field }) => n + deck[field].length, 0);
+    if (count > 0) {
+      updateDeck(deck.id, { oshiCardIds: [], mainCardIds: [], yellCardIds: [] });
+    }
+    return count;
   };
 
-  /**
-   * Add copies of a card to whichever section its type belongs to.
-   *
-   * One implementation, not three. The section is chosen by card type and the limit is
-   * enforced by the module — v1 did neither, so a 60-card main deck was reachable and
-   * only the badge turned red.
-   *
-   * Returns how many were actually added, which may be fewer than asked for.
-   */
-  const addCardToDeck = ({
-    cardRef,
-    amount,
-    cardTypeCode,
-  }: {
-    /** The card's `image_key`, not its id (ADR 0014). */
-    cardRef: string;
-    amount: number;
-    cardTypeCode: CardTypeCode;
-  }): number => {
-    const deck = currentDeckState.value;
-    const section = sectionForCardType(cardTypeCode);
-    if (!deck || !section) return 0;
-
-    const { ids, added } = addToSection(deck, section, cardRef, amount);
-    if (added > 0) commit(section.field, ids);
-    return added;
-  };
-
-  const removeCardFromDeck = ({
-    cardRef,
-    amount,
-    cardTypeCode,
-  }: {
-    /** The card's `image_key`, not its id (ADR 0014). */
-    cardRef: string;
-    amount: number;
-    cardTypeCode: CardTypeCode;
-  }): number => {
-    const deck = currentDeckState.value;
-    const section = sectionForCardType(cardTypeCode);
-    if (!deck || !section) return 0;
-
-    const { ids, removed } = removeFromSection(deck, section, cardRef, amount);
-    if (removed > 0) commit(section.field, ids);
-    return removed;
-  };
-
-  const removeAllCardFromDeck = (
-    cardRef: string,
-    cardTypeCode: CardTypeCode,
-  ): number => {
-    const deck = currentDeckState.value;
-    const section = sectionForCardType(cardTypeCode);
-    if (!deck || !section) return 0;
-
-    const { ids, removed } = removeFromSection(deck, section, cardRef);
-    if (removed > 0) commit(section.field, ids);
-    return removed;
+  /** Set the copies of one card in the open deck. Returns how many it holds now. */
+  const setCopies = (cardRef: string, section: SectionSpec, want: number): number => {
+    const deck = currentDeck.value;
+    if (!deck) return 0;
+    const { ids, copies } = withCopies(deck, section, cardRef, want);
+    if (ids !== deck[section.field]) updateDeck(deck.id, { [section.field]: ids });
+    return copies;
   };
 
   /**
    * Remove every copy of a reference, without knowing its card type (ADR 0014).
    *
-   * The other mutations route through `sectionForCardType`, which needs a `Card`. An
-   * unresolved slot has none — that is what makes it unresolved — so this searches all
-   * three sections instead. It is the only way a user can get a card they cannot see out
-   * of their deck, and without it a withdrawn card is stuck there permanently.
-   *
-   * Safe to run across sections: a reference appears in exactly one, because the section
-   * was chosen by card type when it was added.
+   * An unresolved slot has no card and so no type, and this is the only way to get it out of a
+   * deck. Searching all three sections is safe: a reference is only ever in one.
    */
-  const removeRefFromDeck = (cardRef: string): number => {
-    const deck = currentDeckState.value;
+  const removeRef = (cardRef: string): number => {
+    const deck = currentDeck.value;
     if (!deck) return 0;
-
-    let total = 0;
-    for (const section of SECTIONS) {
-      const { ids, removed } = removeFromSection(deck, section, cardRef);
-      if (removed > 0) {
-        commit(section.field, ids);
-        total += removed;
-      }
+    let removed = 0;
+    const updates: Partial<Deck> = {};
+    for (const { field } of SECTIONS) {
+      const ids = deck[field].filter((id) => id !== cardRef);
+      removed += deck[field].length - ids.length;
+      if (ids.length !== deck[field].length) updates[field] = ids;
     }
-    return total;
+    if (removed > 0) updateDeck(deck.id, updates);
+    return removed;
   };
 
   const getCardCount = (cardRef: string, cardTypeCode: CardTypeCode): number => {
-    const deck = currentDeckState.value;
     const section = sectionForCardType(cardTypeCode);
-    if (!deck || !section) return 0;
-    return copiesOf(deck, section, cardRef);
+    if (!currentDeck.value || !section) return 0;
+    return currentDeck.value[section.field].filter((id) => id === cardRef).length;
   };
 
-  // --- Sharing -------------------------------------------------------------
-  //
-  // The transform itself is in `deckCode.ts` — pure, and therefore testable without
-  // `window`, `localStorage` or `useI18n`, all three of which v1's version needed.
-
-  const getDeckCode = (deckId: string) => {
-    const deck = decksState.value.find((d) => d.id === deckId);
-    if (!deck) return { code: "", localePath: "", fullUrl: "" };
-
-    const code = deckCode.encode(deck);
-    const path = useLocalePath()({ name: "deck-code", params: { code } });
-    return { code, localePath: path, fullUrl: `${window.location.origin}${path}` };
-  };
-
-  /** Decode a shared code. `false` rather than `null` — v1's callers test for it. */
-  const checkForDeckCode = (code: string): Deck | false =>
-    deckCode.decode(code) ?? false;
-
-  const importDeckByCode = (code: string): { status: boolean; message: string } => {
-    const decoded = deckCode.decode(code);
-    if (!decoded) return { status: false, message: t("Invalid deck code") };
-
-    const index = decksState.value.findIndex((deck) => deck.id === decoded.id);
-    if (index !== -1) {
-      decksState.value[index] = decoded;
-      saveDecks();
-      return { status: true, message: t("Deck updated successfully") };
+  /**
+   * Save a deck that came from a link.
+   *
+   * `replace` overwrites the saved deck with the same id. The old site always did that, without
+   * a word, and a friend's older link could undo an evening's work. Now the player chooses.
+   */
+  const saveShared = (deck: Deck, how: "new" | "copy" | "replace"): Deck => {
+    if (how === "replace" && find(deck.id)) {
+      edit(() => {
+        // Over the saved one, so a field this version does not know survives.
+        decks.value = decks.value.map((d) => (d.id === deck.id ? { ...d, ...deck } : d));
+        currentId.value = deck.id;
+      });
+      return deck;
     }
-
-    decksState.value.push(decoded);
-    saveDecks();
-    return { status: true, message: t("Deck imported successfully") };
+    if (how === "copy") {
+      const name = copyName(deck.name ?? "", decks.value.map((d) => d.name ?? ""));
+      return addDeck({ ...deck, id: `${name}-${Date.now()}`, name });
+    }
+    return addDeck(deck);
   };
 
-  const exportDecks = (): string => JSON.stringify(decksState.value);
+  /** The backup file: the same list as storage, so there is one format to keep alive. */
+  const exportDecks = (): string => JSON.stringify(decks.value, null, 1);
 
-  const importDecks = (jsonData: string): boolean => {
+  /**
+   * Bring decks back from a backup. Adds, and never replaces.
+   *
+   * A deck that is already here unchanged is skipped. One that is here but different comes back
+   * as a copy, because either of the two may be the one worth keeping. Returns how many came
+   * back, or `null` when the file is not a backup.
+   */
+  const restoreDecks = (text: string): number | null => {
+    let incoming: Deck[];
     try {
-      const imported = JSON.parse(jsonData) as Deck[];
-      if (!Array.isArray(imported)) {
-        console.error("Invalid deck data format");
-        return false;
+      const parsed = JSON.parse(text) as unknown;
+      if (!Array.isArray(parsed) || parsed.some((d) => typeof (d as Deck)?.id !== "string")) {
+        return null;
       }
-      decksState.value = imported;
-      saveDecks();
-      return true;
-    } catch (error) {
-      console.error("Failed to import decks:", error);
-      return false;
+      incoming = (parsed as Deck[]).map((deck) =>
+        migrateDeck({
+          ...deck,
+          oshiCardIds: deck.oshiCardIds ?? [],
+          mainCardIds: deck.mainCardIds ?? [],
+          yellCardIds: deck.yellCardIds ?? [],
+        }).deck,
+      );
+    } catch {
+      return null;
     }
+
+    const added: Deck[] = [];
+    for (const deck of incoming) {
+      const have = [...decks.value, ...added].find((d) => d.id === deck.id);
+      if (have && sameDeck(have, deck)) continue;
+      if (!have) {
+        added.push(deck);
+        continue;
+      }
+      const name = copyName(deck.name ?? "", [...decks.value, ...added].map((d) => d.name ?? ""));
+      added.push({ ...deck, id: `${name}-${Date.now()}-${added.length}`, name });
+    }
+    if (added.length > 0) edit(() => { decks.value = [...decks.value, ...added]; });
+    return added.length;
+  };
+
+  /** The link to a deck. The code holds the whole deck, so it never expires. */
+  const deckLink = (deck: Deck): { code: string; path: string; url: string } => {
+    const code = deckCode.encode(deck);
+    const path = useNuxtApp().$localePath({ name: "deck-code", params: { code } });
+    return { code, path, url: `${window.location.origin}${path}` };
   };
 
   return {
-    decks: decksState,
-    currentDeck: currentDeckState,
-    isEditing: isEditingState,
+    decks,
+    currentId,
+    currentDeck,
+    canUndo: computed(() => undoStack.value.length > 0),
 
-    toggleEditing,
+    load,
+    undo,
+    find,
+    createNewDeck,
     addDeck,
     updateDeck,
     deleteDeck,
+    duplicateDeck,
+    clearDeck,
     setCurrentDeck,
-    saveDecks,
-    createNewDeck,
 
-    addCardToDeck,
-    removeCardFromDeck,
-    removeAllCardFromDeck,
-    removeRefFromDeck,
+    setCopies,
+    removeRef,
     getCardCount,
 
-    /** The section rules, for views that render limits and status badges. */
-    sections: SECTIONS,
-
-    getDeckCode,
+    saveShared,
     exportDecks,
-    importDecks,
-    checkForDeckCode,
-    importDeckByCode,
+    restoreDecks,
+    deckLink,
+    sections: SECTIONS,
   };
 };

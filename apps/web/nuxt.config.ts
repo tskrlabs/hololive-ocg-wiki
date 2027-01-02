@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
 import cardUrls from "@holo/schema/card-urls" with { type: "json" };
+import { HINT_KEY } from "./app/constants/app";
 import { cardSitemapUrls } from "./lib/cardUrls";
 
 /**
@@ -205,6 +206,17 @@ export default defineNuxtConfig({
         // handshake is worth starting before the markup asks for an image.
         { rel: "preconnect", href: "https://img.hololive-ocg-wiki.tskrlabs.com" },
       ],
+      script: [
+        {
+          // Who is new here? `nuxt-color-mode` is written on everyone's first visit, by a script
+          // later in this same page. Before that runs, its absence means a first visit, and
+          // `WhatsNewHint.vue` then has nothing to say to them.
+          innerHTML:
+            `try{localStorage.getItem("nuxt-color-mode")===null&&`
+            + `localStorage.getItem("${HINT_KEY}")===null&&`
+            + `localStorage.setItem("${HINT_KEY}","new")}catch{}`,
+        },
+      ],
     },
   },
 
@@ -269,10 +281,8 @@ export default defineNuxtConfig({
    * grid, **87% of it Noto Sans TC**, at roughly **70 KB per extra CJK weight**. Varying
    * only the weights requested: 400/500/700 → 292.8 KB, 400/600 → 224.3 KB, 400 → 156.7 KB.
    *
-   * So Inter carries three weights (it is ~190 KB in total, and Latin is cheap) and each
-   * Noto face carries two. D3's palette has no accent hue, which means weight does real
-   * work here — but 500 *and* 700 on a CJK face is ~70 KB for a distinction nobody can
-   * see at 12px.
+   * So each Noto face carries two weights, 400 and 700. A third on a CJK face is ~70 KB for a
+   * distinction nobody can see at 12px.
    *
    * **No manual subsetting.** Google already splits Noto Sans TC into 105
    * `unicode-range` slices, so a browser fetches only those its glyphs touch — all card
@@ -312,16 +322,21 @@ export default defineNuxtConfig({
    * that slicing is doing its job, since an English page touches no CJK slice at all.
    */
   fonts: {
-    defaults: { weights: [400, 600], styles: ["normal"] },
+    defaults: { weights: [400, 700], styles: ["normal"] },
     families: [
-      // Three weights: 400 body, 500 for a card name on a tile, 600 for headings and the
-      // active state that D4 denies a colour to. First in the stack, so it is discovered
-      // normally and can be preloaded — it is the only face with no `unicode-range`.
-      { name: "Inter", provider: "google", weights: [400, 500, 600] },
-      { name: "Noto Sans TC", provider: "google", weights: [400, 600], global: true },
-      { name: "Noto Sans JP", provider: "google", weights: [400, 600], global: true },
-      { name: "Noto Sans KR", provider: "google", weights: [400, 600], global: true },
-      { name: "Noto Sans Thai", provider: "google", weights: [400, 600], global: true },
+      // One variable file for every weight and width (ADR 0017 D4). The set code and the titles
+      // are wide and very heavy; cut as fixed weights that would be eight files. First in the
+      // stack, so it is discovered normally and can be preloaded.
+      {
+        name: "Mona Sans",
+        provider: "google",
+        weights: ["200 900"],
+        providerOptions: { google: { experimental: { variableAxis: { wdth: [["75", "125"]] } } } },
+      },
+      { name: "Noto Sans TC", provider: "google", weights: [400, 700], global: true },
+      { name: "Noto Sans JP", provider: "google", weights: [400, 700], global: true },
+      { name: "Noto Sans KR", provider: "google", weights: [400, 700], global: true },
+      { name: "Noto Sans Thai", provider: "google", weights: [400, 700], global: true },
     ],
   },
 

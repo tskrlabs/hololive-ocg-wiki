@@ -45,7 +45,7 @@ from .masking import MASKABLE_FIELDS, mask, mask_fields
 from .units import Unit
 
 #: Titles, not rules text: puns and names, where a fixed vocabulary does not apply.
-UNCHECKED_KINDS = frozenset({"card_name", "tag", "art_name", "keyword_name", "skill_name"})
+UNCHECKED_KINDS = frozenset({"card_name", "tag", "art_name", "keyword_name", "skill_name", "set_name"})
 
 # Stands in for removed text, so that what was on either side does not join up.
 _GAP = " ◦ "

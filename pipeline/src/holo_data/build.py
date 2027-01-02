@@ -46,6 +46,7 @@ from .paths import (
     notices_json,
     past_notices_json,
 )
+from .spotlight import set_labels
 from .translate import units
 from .translate.cache import TranslationCache, field_keys
 from .translate.cache_v2 import TranslationCacheV2
@@ -407,7 +408,11 @@ def set_code_of(card_number: str) -> str:
     return card_number.split("-", 1)[0]
 
 
-def filter_options(collection: CardCollection, locale: str) -> dict[str, Any]:
+def filter_options(
+    collection: CardCollection,
+    locale: str,
+    cache: TranslationCacheV2 | None = None,
+) -> dict[str, Any]:
     """The dropdown values for one locale: names, tags, sets and set codes.
 
     Each entry is `{value, label}` — `value` is what the API filters on, `label` is what
@@ -477,6 +482,8 @@ def filter_options(collection: CardCollection, locale: str) -> dict[str, Any]:
         curated = glossaries[kind].entries.get(key)
         if curated is not None and curated.has(locale):
             label = curated.display(locale)
+        elif kind == "sets":
+            label = set_labels(key, cache).get(locale, key)
         else:
             label = _best_label(key, counts) if counts else key
 
@@ -514,7 +521,11 @@ def filter_options(collection: CardCollection, locale: str) -> dict[str, Any]:
     }
 
 
-def save_filter_options(collection: CardCollection, locales: list[str]) -> dict[str, int]:
+def save_filter_options(
+    collection: CardCollection,
+    locales: list[str],
+    cache: TranslationCacheV2 | None = None,
+) -> dict[str, int]:
     """Write `filter-options/{locale}.json` for every locale. Returns byte sizes."""
     ensure_dirs()
     written: dict[str, int] = {}
@@ -522,7 +533,7 @@ def save_filter_options(collection: CardCollection, locales: list[str]) -> dict[
         path = filter_options_json(locale)
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(
-            filter_options(collection, locale), ensure_ascii=False, indent=2
+            filter_options(collection, locale, cache), ensure_ascii=False, indent=2
         ) + "\n"
         path.write_text(text, encoding="utf-8")
         written[locale] = len(text.encode("utf-8"))

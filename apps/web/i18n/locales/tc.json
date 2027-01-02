@@ -1,52 +1,30 @@
 {
   "nuxtSiteConfig": {
     "name": "Hololive OCG Wiki",
-    "description": "一個由粉絲製作的 Hololive OCG Wiki，提供卡片資訊、牌組制作等功能。",
-    "cardList": "卡片列表"
+    "description": "一個由粉絲製作的 Hololive OCG Wiki，提供卡片資訊、牌組制作等功能。"
   },
   "No results found.": "查無結果。",
   "Reset": "重設",
   "Close": "關閉",
   "Search": "搜尋",
   "Copied": "已複製",
-  "Expand": "展開",
-  "Collapse": "收合",
   "Oshi": "推し",
   "Main Deck": "主牌組",
-  "Yell Deck": "應援牌組",
-  "Select one deck to edit": "請選擇一副牌組進行編輯",
   "Options": "選項",
-  "Copy Deck Code URL": "複製牌組代碼網址",
-  "Go to Detail Page": "前往詳細頁面",
   "Delete": "刪除",
   "Sure?": "確定嗎？",
-  "Cancel": "取消",
-  "Deck name is required.": "必須填寫牌組名稱。",
-  "Deck created successfully!": "牌組建立成功！",
   "New Deck": "新建牌組",
   "Deck Name": "牌組名稱",
   "Author": "作者",
-  "Create Deck": "建立牌組",
   "Card List": "卡片列表",
-  "Saved In Local Storage": "已儲存於本地端",
-  "Can Import/Update This Deck": "可匯入／更新此牌組",
-  "Import This Deck": "匯入此牌組",
   "Official Site": "官方網站",
-  "No cards to display": "沒有可顯示的卡片",
-  "Invalid deck code": "無效的牌組代碼",
   "Deck updated successfully": "牌組已成功更新",
   "Deck imported successfully": "牌組已成功匯入",
-  "Failed to import deck from code": "從代碼匯入牌組失敗",
-  "Compact Mode": "精簡模式",
   "Applying filters": "正在套用篩選器",
   "Loading cards": "正在載入卡片",
-  "Loading more cards": "正在載入更多卡片",
   "No cards found": "找不到卡片",
-  "Showing {count} of {total} cards": "顯示 {count} / {total} 張卡片",
   "Try adjusting your filters": "請嘗試調整篩選器",
-  "No filter changes detected, skipping filter application": "未偵測到篩選器變更，跳過篩選器套用",
   "Filter": "篩選器",
-  "Filtering": "正在篩選",
   "Loading": "載入中",
   "Change name": "更改名稱",
   "Change tag": "更改標籤",
@@ -55,7 +33,6 @@
   "Apply Filters": "套用篩選器",
   "No Changes": "無變更",
   "Same Number Cards": "同號卡片",
-  "No other cards found with the same number": "沒有找到其他相同編號的卡片",
   "Search cards": "搜尋卡片",
   "fields": {
     "name": "名稱",
@@ -71,14 +48,10 @@
     "tags": "標籤",
     "extra": "額外說明",
     "arts": "藝能效果",
-    "keyword": "關鍵字效果",
     "oshiStageSkill": "推し舞台技能",
     "oshiSkill": "推し技能",
     "spOshiSkill": "SP推し技能",
     "batonTouchCount": "接力觸碰",
-    "cost": "能量",
-    "damage": "傷害",
-    "tokkouColor": "特攻",
     "ability": "能力"
   },
   "keywordType": {
@@ -135,6 +108,341 @@
     "spot": "Spot"
   },
   "Show original names": "顯示原文名稱",
+  "deck": {
+    "seo": {
+      "descriptionWithAuthor": "Hololive OCG牌組「{deckName}」由{author}製作。查看牌組構成：主牌組{mainCount}張卡片，應援牌組{yellCount}張卡片，推し{oshiCount}張卡片。",
+      "description": "Hololive OCG牌組「{deckName}」。查看牌組構成：主牌組{mainCount}張卡片，應援牌組{yellCount}張卡片，推し{oshiCount}張卡片。"
+    },
+    "addedPartial": "已加入 {added} / {requested} 張，{section}已滿",
+    "sectionFull": "{section}已滿",
+    "deleted": "已刪除「{name}」。",
+    "panel": {
+      "open": "開啟牌組",
+      "close": "關閉牌組"
+    },
+    "removeAllCopies": "移除所有「{name}」",
+    "myDecks": "我的牌組",
+    "migration": {
+      "updated": "已將 {count} 個牌組更新為最新的卡片編號。",
+      "unresolvedTitle": "找不到卡片",
+      "unresolvedDetail": "官方列表中已無這張卡片。",
+      "unresolvedUnknown": "無法辨識這張卡片，可能來自經過編輯或非標準的牌組代碼。",
+      "unresolvedBrowseSet": "瀏覽 {set}",
+      "unresolvedRemove": "從牌組移除"
+    },
+    "share": "分享",
+    "undo": "復原",
+    "undone": "已復原。",
+    "untitled": "未命名",
+    "newName": "新牌組",
+    "started": "已建立新牌組。點按卡片上的 +。",
+    "nameIt": "命名",
+    "rename": "重新命名",
+    "duplicate": "建立副本",
+    "duplicated": "已建立副本「{name}」。",
+    "stopBuilding": "關閉這個牌組",
+    "clear": "清空牌組",
+    "cleared": "已移除 {count} 張卡片。",
+    "canUndo": "可以復原",
+    "save": "儲存",
+    "authorHint": "選填，分享時會顯示",
+    "openLink": "開啟連結或代碼",
+    "pasteLink": "貼上牌組連結或代碼",
+    "look": "查看牌組",
+    "lookHint": "會先顯示牌組，確認後才會儲存。",
+    "noneOpen": "尚未開啟牌組",
+    "noneOpenHint": "建立牌組後，用每張卡片上的 + 加入。稍後再命名即可。",
+    "none": "還沒有牌組。",
+    "openNow": "使用中",
+    "openDeck": "開啟",
+    "empty": "這個牌組是空的。",
+    "addCards": "加入卡片",
+    "chooseOshi": "選擇推し",
+    "noOshi": "尚無推し",
+    "oshiChanged": "已更換推し。",
+    "useThisOne": "改用這張",
+    "support": "支援",
+    "view": "檢視",
+    "viewList": "清單",
+    "viewPictures": "圖片",
+    "complete": "完成",
+    "toGo": "還差 {count} 張",
+    "tooMany": "多了 {count} 張",
+    "addOne": "加入一張",
+    "addMany": "加入 {count} 張",
+    "removeOne": "移除一張",
+    "removeCount": "全部移除（{count} 張）",
+    "removedAll": "已移除 {name} 全部 {count} 張。",
+    "removed": "已移除。",
+    "chooseAmount": "牌組中 {count} 張，選擇張數",
+    "startsNew": "會建立新牌組",
+    "inDeck": "{name}：{count} 張",
+    "inDeckOf": "{name}：{count}/{limit} 張",
+    "withOtherArt": "含其他圖版共 {count}/{limit} 張",
+    "moreOtherArt": "其他圖版另有 {count} 張",
+    "limitedToOne": "限制 1 張",
+    "noLimit": "張數無上限",
+    "limitLabel": "上限 {limit}",
+    "overLimit": "張數超過上限",
+    "overLimitNote": "超過上限：{number} 有 {count} 張，上限 {limit} 張。",
+    "copiesAllowed": "{count} 張，上限 {limit} 張",
+    "officialRules": "官方牌組構築規則",
+    "shared": "分享的牌組",
+    "haveOther": "你已有這個牌組的另一個版本",
+    "nothingChangesYet": "在你選擇之前不會有任何變更。",
+    "saveCopy": "另存副本",
+    "replaceMine": "取代我的",
+    "saveToMine": "儲存到我的牌組",
+    "alreadySaved": "已儲存，開啟",
+    "tryAnother": "改用其他連結或代碼",
+    "copyLink": "複製連結",
+    "copyCode": "複製代碼",
+    "copyList": "複製卡片清單",
+    "linkCopied": "已複製連結。",
+    "codeCopied": "已複製代碼。",
+    "listCopied": "已複製卡片清單。",
+    "linkHint": "連結本身包含整個牌組，永久有效。",
+    "linkTooLong": "長度超過 Discord 單則訊息上限，可改用卡片清單，或將代碼存成檔案分享。",
+    "savePicture": "儲存圖片",
+    "copyPicture": "複製圖片",
+    "pictureCopied": "已複製圖片。",
+    "pictureFailed": "無法產生圖片。",
+    "pictureOf": "牌組「{name}」的圖片",
+    "backup": "保存備份",
+    "backupHint": "牌組只存在這個瀏覽器中。清除瀏覽資料會一併刪除，也不會同步到其他裝置。備份檔可以把它們帶回來。",
+    "saveBackup": "儲存備份檔",
+    "restore": "還原備份",
+    "backupSaved": "已儲存備份：{count} 個牌組。",
+    "restored": "已還原 {count} 個牌組，其他牌組不變。",
+    "nothingToRestore": "檔案中的牌組你都已經有了。",
+    "notABackup": "這不是牌組備份檔。"
+  },
+  "status": {
+    "title": "資料狀態",
+    "description": "卡牌資料庫狀態：哪些卡牌是新增、更新或在官方來源中缺失的。",
+    "lastUpdated": "最後更新",
+    "source": {
+      "added": "張卡牌由官方卡表新增",
+      "edited": "張卡牌由官方卡表修改",
+      "faq": "張卡牌的 Q&A 新增或修訂",
+      "quiet": "本次更新中，官方卡表沒有任何異動。",
+      "more": "另有 {count} 張"
+    },
+    "tabCards": "卡片",
+    "tabSite": "本站",
+    "updates": "卡片更新",
+    "sameAsOfficial": "張卡片",
+    "newestSet": "最新卡包，{count} 張",
+    "inTotal": "共 {count} 張",
+    "where": "卡片資料來自官方日文卡片列表，通常在官方列表新增後才會出現在這裡。",
+    "officialList": "官方卡片列表"
+  },
+  "errors": {
+    "retry": "重試",
+    "cards": {
+      "offline": {
+        "title": "無法連線至卡片資料庫",
+        "detail": "請檢查網路連線後再試一次。"
+      },
+      "server": {
+        "title": "卡片資料庫沒有回應",
+        "detail": "我們這邊出了點問題，請稍後再試。"
+      },
+      "timeout": {
+        "title": "請求逾時",
+        "detail": "卡片資料庫回應時間過長，請再試一次。"
+      }
+    },
+    "filterOptions": {
+      "title": "無法載入篩選選項",
+      "detail": "下方清單可能不完整。"
+    },
+    "card": {
+      "notFound": {
+        "detail": "這張卡片不存在。可能編號已變更，或連結有誤。"
+      }
+    },
+    "deck": {
+      "invalidCode": "此牌組代碼無效",
+      "invalidCodeDetail": "連結可能不完整或有誤。牌組代碼區分大小寫。"
+    },
+    "status": {
+      "title": "無法取得狀態",
+      "detail": "狀態報告尚未發布，或目前無法連線。"
+    }
+  },
+  "Change language": "切換語言",
+  "Source code on GitHub": "GitHub 原始碼",
+  "Join the Discord server": "加入 Discord 伺服器",
+  "About this site": "關於本站",
+  "Filter (active)": "篩選器（已套用）",
+  "density": {
+    "label": "卡片密度",
+    "comfortable": "顯示卡片名稱",
+    "compact": "僅顯示圖片"
+  },
+  "filter": {
+    "modified": "已修改",
+    "clearGroup": "清除{group}",
+    "any": "不限",
+    "remove": "移除篩選"
+  },
+  "{total} cards": "{total} 張卡片",
+  "Card not found": "找不到此卡片",
+  "Deck": "牌組",
+  "clipboard": {
+    "failed": "複製失敗，請再試一次，或直接複製網址列。"
+  },
+  "More": "更多",
+  "about": {
+    "title": "關於",
+    "description": "一個由粉絲製作的 Hololive OCG 維基：卡片資料庫、搜尋與牌組編輯器。",
+    "labBlurb": "一個打造俐落、無冗餘網頁工具的小型工作室。",
+    "madeBy": "製作者",
+    "contactBlurb": "如有疑問或商務合作，歡迎透過以下任一方式聯絡。",
+    "privacy": "隱私權",
+    "disclaimer": "免責聲明",
+    "supportKofi": "在 Ko-fi 上支持",
+    "englishOnlyNote": "本節僅提供英文版本，以確保語意精確。",
+    "free": "免費、開放原始碼、沒有廣告，也不需要帳號。",
+    "cardsHeading": "卡片資料來源",
+    "cardsText": "來自官方日文卡片列表，由語言模型翻譯成 7 種語言。翻譯並非官方版本，若影響對戰，請以日文為準。",
+    "mistakeHeading": "發現錯誤？",
+    "mistakeText": "歡迎在 Discord 告訴我們，或在 GitHub 提出 issue。"
+  },
+  "changelog": {
+    "title": "更新內容",
+    "description": "Hololive OCG Wiki 的更新紀錄——變更了什麼，以及何時變更。",
+    "kind": {
+      "added": "新增",
+      "changed": "變更",
+      "fixed": "修正"
+    },
+    "whatChanged": "變更內容",
+    "onGithub": "GitHub 上的完整紀錄"
+  },
+  "eventRules": {
+    "title": "活動規則",
+    "description": "Hololive OCG 官方活動的牌組構築規則，包括目前及過去的活動。",
+    "current": "目前的規則",
+    "past": "過去的規則",
+    "none": "官方卡片列表目前沒有活動規則。",
+    "nonePast": "尚無過去的活動規則。",
+    "ended": "已結束",
+    "original": "日文原文",
+    "translation": "翻譯",
+    "unofficial": "翻譯並非官方版本，規則以日文原文為準。",
+    "untranslated": "尚未翻譯，以下為日文原文。",
+    "seen": "在官方卡片列表上看到的日期：{dates}",
+    "datesNote": "日期是本站在官方卡片列表上看到規則的日子，並非活動舉行日期。",
+    "show": "顯示規則",
+    "error": "無法載入活動規則。",
+    "enlarge": "放大圖片",
+    "showCards": "顯示可用卡片"
+  },
+  "bar": {
+    "skip": "跳至主要內容",
+    "oshi": "推し",
+    "main": "主牌組",
+    "yell": "應援",
+    "foldHand": "顯示或收起牌組的卡片",
+    "back": "返回"
+  },
+  "card": {
+    "copy": "複製",
+    "tapToCopy": "點按即可複製",
+    "copyHint": "點按任何文字即可複製。",
+    "allWithTag": "所有含此標籤的卡片",
+    "noQna": "此卡片尚無 Q&A。",
+    "officialId": "官方網站編號",
+    "special": "對{color}+{amount}"
+  },
+  "list": {
+    "all": "所有卡片",
+    "results": "搜尋結果"
+  },
+  "newest": {
+    "title": "最新卡包",
+    "count": "最新卡包，共 {count} 張。",
+    "showAll": "全部顯示",
+    "previous": "上一張",
+    "next": "下一張"
+  },
+  "display": {
+    "title": "顯示",
+    "theme": "主題",
+    "system": "跟隨系統",
+    "light": "淺色",
+    "dark": "深色",
+    "on": "開",
+    "off": "關",
+    "depth": "立體卡圖",
+    "depthHint": "傾斜部分稀有卡時，角色會稍微移動。",
+    "motion": "動態效果",
+    "motionHint": "「平靜」會關閉移動的光、傾斜與動畫。",
+    "full": "完整",
+    "calm": "平靜"
+  },
+  "support": {
+    "title": "支持本站",
+    "text": "本站免費，無論是否支持，功能都完全相同。沒有任何限制，也不會跳出提示。",
+    "opens": "將在新分頁開啟 ko-fi.com。",
+    "otherWays": "其他幫忙方式",
+    "report": "回報翻譯錯誤",
+    "code": "協助開發"
+  },
+  "hint": {
+    "title": "網站換新面貌了。",
+    "text": "你的牌組都還在。",
+    "link": "新網站使用說明"
+  },
+  "guide": {
+    "title": "新網站使用說明",
+    "description": "找卡片、組牌組、分享與備份。Hololive OCG Wiki 簡短導覽。",
+    "intro": "網站外觀不同了，但你用過的功能都還在。看完只要兩分鐘。",
+    "old": {
+      "title": "我原本的牌組在哪裡？",
+      "text": "都還在原處。打開選單，選擇「我的牌組」。過去分享的牌組連結也全部有效。",
+      "link": "開啟我的牌組"
+    },
+    "find": {
+      "title": "找卡片",
+      "text": "搜尋與篩選器都在底部的列上，拇指就能按到。可輸入名稱、卡片編號或卡片上的文字。在篩選器中選好條件後按「套用」。最新卡包就在列表上方。",
+      "link": "開啟卡片列表"
+    },
+    "card": {
+      "title": "打開卡片，複製文字",
+      "text": "點按卡片即可打開。頁面上的任何文字都能點按複製：名稱、編號、日文原文。小小的複製按鈕會複製整個技能。在稀有卡上左右拖曳，可以看到閃卡效果。",
+      "link": "打開一張卡片"
+    },
+    "build": {
+      "title": "組牌組",
+      "text": "按底部列的「牌組」，建立新牌組。之後每張卡片上都有 +，還有 ×4 或 ×20 可一次加滿。加入後會變成 − 2 +。點按數字可直接選擇張數。",
+      "limits": "同一張卡超過 4 張時只會提醒，不會阻止你。",
+      "link": "開啟牌組"
+    },
+    "hand": {
+      "title": "牌組一直在手上",
+      "text": "組牌時，卡片會像手牌一樣排在底部列上方。點按任一張可更改張數或移除。弄錯了嗎？牌組頁面上有「復原」，每次大幅變更後的訊息裡也有，會記住最近 20 步。"
+    },
+    "share": {
+      "title": "分享牌組",
+      "text": "在牌組頁面按「分享」，可複製連結、代碼或卡片清單。打開連結的人會先看到牌組，再決定是否儲存。如果對方已有這個牌組，也可以兩份都保留。"
+    },
+    "backup": {
+      "title": "備份牌組",
+      "text": "牌組只儲存在你的瀏覽器中。在「我的牌組」可以把全部牌組存成一個檔案，換手機或電腦時再還原。原有的牌組不會被取代。"
+    },
+    "calm": {
+      "title": "覺得動態太多？",
+      "text": "打開選單，選擇「顯示」。把動態效果設為「平靜」，頁面就會靜止。深色模式、卡片名稱與日文原文也在同一處設定。",
+      "link": "開啟顯示設定"
+    },
+    "help": {
+      "title": "有問題或缺少功能？",
+      "text": "請在 Discord 告訴我們。本站由粉絲製作，因為有玩家回報才能越來越好。"
+    }
+  },
   "names": {
     "2人あわせてラムダック！": "兩人合起來就是拉姆達克！",
     "35P": "35P",
@@ -439,6 +747,53 @@
     "黄エール": "黃色應援",
     "ﾁｬｷ丸": "恰奇丸"
   },
+  "sets": {
+    "2nd Anniversary Celebration Set": "2週年紀念套組",
+    "PRカード": "PR卡",
+    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME 雙子威化餅",
+    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1週年紀念套組",
+    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "【活動販售限定商品】起始牌組套組-2025 Holo夏日樂園ver.",
+    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "【活動販售／hololive production OFFICIAL SHOP限定商品】官方HoloCa收藏 -PC套組-",
+    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【可使用卡牌】hGS 2026 大阪 Selection Road",
+    "【使用可能カード】セレクションカップ": "【可使用卡牌】Selection Cup",
+    "エクストラブースター サマー・ホログラム": "額外補充包 Summer Hologram",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションA": "Extreamer Cup 25-26 Final 官方 HoloCa Collection A",
+    "エクストリーマーカップ25-26 Final オフィシャルホロカコレクションB": "Extreamer Cup 25-26 Final 官方 HoloCa Collection B",
+    "オフィシャルホロカコレクション-2025ライブセット-": "官方holoca收藏-2025演唱會套組-",
+    "クリスマススペシャルセット2026": "2026聖誕特別套組",
+    "スタートエールセット": "起始應援套組",
+    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "起始牌組 FLOW GLOW 推し 虎金妃笑虎",
+    "スタートデッキ FLOW GLOW 推し 輪堂千速": "起始牌組 FLOW GLOW 推し 輪堂千速",
+    "スタートデッキ アソビ★まわり隊！推し 熱千めら": "起始牌組 アソビ★まわり隊！ 推し 熱千梅菈",
+    "スタートデッキ アソビ★まわり隊！推し 百灯キョーコ": "起始牌組 アソビ★まわり隊！ 推し 百燈京子",
+    "スタートデッキ 推し Advent": "起始牌組 推し Advent",
+    "スタートデッキ 推し Justice": "起始牌組 推し Justice",
+    "スタートデッキ 白 天音かなた": "起始牌組 白 天音彼方",
+    "スタートデッキ 白 轟はじめ": "起始牌組 白 轟初芽",
+    "スタートデッキ 紫 癒月ちょこ": "起始牌組 紫 癒月巧可",
+    "スタートデッキ 緑 風真いろは": "起始牌組 綠 風真伊呂波",
+    "スタートデッキ 赤 宝鐘マリン": "起始牌組 紅 寶鐘瑪琳",
+    "スタートデッキ 赤 百鬼あやめ": "起始牌組 紅 百鬼綾目",
+    "スタートデッキ 青 猫又おかゆ": "起始牌組 藍 貓又小粥",
+    "スタートデッキ 黄 不知火フレア": "起始牌組 黃 不知火芙蕾雅",
+    "スタートデッキ「ときのそら＆AZKi」": "起始牌組「時乃空＆AZKi」",
+    "ブースターパック グローリー・エコー": "補充包 Glory Echo",
+    "ブースターパック バウンサーバウンド": "補充包 Bouncer Bound",
+    "ブースターパック「アヤカシヴァーミリオン」": "擴充包「Ayakashi Vermilion」",
+    "ブースターパック「エリートスパーク」": "擴充包「Elite Spark」",
+    "ブースターパック「エンチャントレガリア」": "擴充包「Enchant Regalia」",
+    "ブースターパック「キュリアスユニバース」": "擴充包「Curious Universe」",
+    "ブースターパック「クインテットスペクトラム」": "擴充包「Quintet Spectrum」",
+    "ブースターパック「ディーヴァフィーバー」": "擴充包「Diva Fever」",
+    "ブースターパック「ブルーミングレディアンス」": "擴充包「Blooming Radiance」",
+    "ブースターパック「ボリュームヴォルテックス」": "擴充包「Volume Vortex」",
+    "ライブスタートデッキ さくらみこ": "Live Start牌組 櫻巫女",
+    "ライブスタートデッキ 儒烏風亭らでん": "Live Start牌組 儒烏風亭螺鈿",
+    "ライブスタートデッキ 大空スバル": "Live Start牌組 大空昴",
+    "ライブスタートデッキ 星街すいせい": "Live Start牌組 星街彗星",
+    "ライブスタートデッキ 森カリオペ": "Live Start牌組 森美聲",
+    "ライブスタートデッキ 白上フブキ": "Live Start牌組 白上吹雪"
+  },
   "tags": {
     "0期生": "0期生",
     "1期生": "1期生",
@@ -481,207 +836,5 @@
     "語学": "語言",
     "食べ物": "食物",
     "魔法": "魔法"
-  },
-  "sets": {
-    "PRカード": "PR卡",
-    "hololive OFFICIAL CARD GAME ツインウエハース": "hololive OFFICIAL CARD GAME 雙子威化餅",
-    "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1st Anniversary Celebration Set": "【hololive production OFFICIAL SHOP限定】hololive OFFICIAL CARD GAME 1週年紀念套組",
-    "【イベント物販限定商品】スタートデッキセット-2025 ホロナツパラダイスver.": "【活動販售限定商品】起始牌組套組-2025 Holo夏日樂園ver.",
-    "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-": "【活動販售／hololive production OFFICIAL SHOP限定商品】官方HoloCa收藏 -PC套組-",
-    "【使用可能カード】hGS 2026 大阪 セレクションロード": "【可使用卡牌】hGS 2026 大阪 Selection Road",
-    "【使用可能カード】セレクションカップ": "【可使用卡牌】Selection Cup",
-    "オフィシャルホロカコレクション-2025ライブセット-": "官方holoca收藏-2025演唱會套組-",
-    "スタートエールセット": "起始應援套組",
-    "スタートデッキ FLOW GLOW 推し 虎金妃笑虎": "起始牌組 FLOW GLOW 推し 虎金妃笑虎",
-    "スタートデッキ FLOW GLOW 推し 輪堂千速": "起始牌組 FLOW GLOW 推し 輪堂千速",
-    "スタートデッキ 推し Advent": "起始牌組 推し Advent",
-    "スタートデッキ 推し Justice": "起始牌組 推し Justice",
-    "スタートデッキ 白 天音かなた": "起始牌組 白 天音彼方",
-    "スタートデッキ 白 轟はじめ": "起始牌組 白 轟初芽",
-    "スタートデッキ 紫 癒月ちょこ": "起始牌組 紫 癒月巧可",
-    "スタートデッキ 緑 風真いろは": "起始牌組 綠 風真伊呂波",
-    "スタートデッキ 赤 宝鐘マリン": "起始牌組 紅 寶鐘瑪琳",
-    "スタートデッキ 赤 百鬼あやめ": "起始牌組 紅 百鬼綾目",
-    "スタートデッキ 青 猫又おかゆ": "起始牌組 藍 貓又小粥",
-    "スタートデッキ 黄 不知火フレア": "起始牌組 黃 不知火芙蕾雅",
-    "スタートデッキ「ときのそら＆AZKi」": "起始牌組「時乃空＆AZKi」",
-    "ブースターパック バウンサーバウンド": "補充包 Bouncer Bound",
-    "ブースターパック「アヤカシヴァーミリオン」": "擴充包「Ayakashi Vermilion」",
-    "ブースターパック「エリートスパーク」": "擴充包「Elite Spark」",
-    "ブースターパック「エンチャントレガリア」": "擴充包「Enchant Regalia」",
-    "ブースターパック「キュリアスユニバース」": "擴充包「Curious Universe」",
-    "ブースターパック「クインテットスペクトラム」": "擴充包「Quintet Spectrum」",
-    "ブースターパック「ディーヴァフィーバー」": "擴充包「Diva Fever」",
-    "ブースターパック「ブルーミングレディアンス」": "擴充包「Blooming Radiance」",
-    "ライブスタートデッキ さくらみこ": "Live Start牌組 櫻巫女",
-    "ライブスタートデッキ 儒烏風亭らでん": "Live Start牌組 儒烏風亭螺鈿",
-    "ライブスタートデッキ 大空スバル": "Live Start牌組 大空昴",
-    "ライブスタートデッキ 星街すいせい": "Live Start牌組 星街彗星",
-    "ライブスタートデッキ 森カリオペ": "Live Start牌組 森美聲",
-    "ライブスタートデッキ 白上フブキ": "Live Start牌組 白上吹雪"
-  },
-  "deck": {
-    "seo": {
-      "descriptionWithAuthor": "Hololive OCG牌組「{deckName}」由{author}製作。查看牌組構成：主牌組{mainCount}張卡片，應援牌組{yellCount}張卡片，推し{oshiCount}張卡片。",
-      "description": "Hololive OCG牌組「{deckName}」。查看牌組構成：主牌組{mainCount}張卡片，應援牌組{yellCount}張卡片，推し{oshiCount}張卡片。"
-    },
-    "addedPartial": "已加入 {added} / {requested} 張，{section}已滿",
-    "sectionFull": "{section}已滿",
-    "nothingToRemove": "沒有可移除的卡片",
-    "addCopies": "加入 {count} 張{name}",
-    "removeCopy": "移除一張{name}",
-    "guard": {
-      "selectFirst": "請先選擇一副牌組。"
-    },
-    "deleted": "已刪除「{name}」。",
-    "editing": {
-      "on": "編輯中",
-      "off": "未編輯",
-      "toggle": "切換編輯模式"
-    },
-    "panel": {
-      "open": "開啟牌組",
-      "close": "關閉牌組",
-      "empty": "尚未選擇牌組。請從「牌組」中選擇一副，或建立新的牌組。"
-    },
-    "removeAllCopies": "移除所有「{name}」",
-    "myDecks": "我的牌組",
-    "migration": {
-      "updated": "已將 {count} 個牌組更新為最新的卡片編號。",
-      "unresolvedTitle": "找不到卡片",
-      "unresolvedDetail": "官方列表中已無這張卡片。",
-      "unresolvedUnknown": "無法辨識這張卡片，可能來自經過編輯或非標準的牌組代碼。",
-      "unresolvedBrowseSet": "瀏覽 {set}",
-      "unresolvedRemove": "從牌組移除"
-    }
-  },
-  "status": {
-    "title": "資料狀態",
-    "description": "卡牌資料庫狀態：哪些卡牌是新增、更新或在官方來源中缺失的。",
-    "validInDB": "已收錄",
-    "lastUpdated": "最後更新",
-    "builtAt": "資料建置",
-    "summary": "卡片資料由官方卡表重新建置後寫入資料庫。以上日期為最近一次執行的時間。",
-    "source": {
-      "heading": "最近一次更新",
-      "added": "張卡牌由官方卡表新增",
-      "edited": "張卡牌由官方卡表修改",
-      "faq": "張卡牌的 Q&A 新增或修訂",
-      "quiet": "本次更新中，官方卡表沒有任何異動。",
-      "more": "另有 {count} 張"
-    },
-    "reseed": {
-      "none": "本次更新沒有重建任何卡牌資料。",
-      "ours": "本次更新重建了 {count} 張卡牌的資料，屬於本站這側的變更（例如重新翻譯）。官方卡牌內容本身並未改變。",
-      "mixed": "本次更新重建了 {count} 張卡牌的資料，包含上述異動以及本站這側的重建。"
-    }
-  },
-  "errors": {
-    "retry": "重試",
-    "cards": {
-      "offline": {
-        "title": "無法連線至卡片資料庫",
-        "detail": "請檢查網路連線後再試一次。"
-      },
-      "server": {
-        "title": "卡片資料庫沒有回應",
-        "detail": "我們這邊出了點問題，請稍後再試。"
-      },
-      "timeout": {
-        "title": "請求逾時",
-        "detail": "卡片資料庫回應時間過長，請再試一次。"
-      }
-    },
-    "filterOptions": {
-      "title": "無法載入篩選選項",
-      "detail": "下方清單可能不完整。"
-    },
-    "card": {
-      "notFound": {
-        "title": "找不到此卡片",
-        "detail": "這張卡片不存在。可能編號已變更，或連結有誤。"
-      }
-    },
-    "deck": {
-      "noCode": "未提供牌組代碼。",
-      "invalidCode": "此牌組代碼無效",
-      "invalidCodeDetail": "連結可能不完整或有誤。牌組代碼區分大小寫。",
-      "routeMissing": "找不到牌組詳細頁面。"
-    },
-    "status": {
-      "title": "無法取得狀態",
-      "detail": "狀態報告尚未發布，或目前無法連線。"
-    }
-  },
-  "Toggle theme": "切換主題",
-  "Change language": "切換語言",
-  "Source code on GitHub": "GitHub 原始碼",
-  "Join the Discord server": "加入 Discord 伺服器",
-  "About this site": "關於本站",
-  "Filter (active)": "篩選器（已套用）",
-  "density": {
-    "label": "卡片密度",
-    "comfortable": "顯示卡片名稱",
-    "compact": "僅顯示圖片"
-  },
-  "filter": {
-    "modified": "已修改",
-    "clearGroup": "清除{group}"
-  },
-  "{total} cards": "{total} 張卡片",
-  "Card not found": "找不到此卡片",
-  "Deck": "牌組",
-  "clipboard": {
-    "copied": "已複製牌組代碼網址。",
-    "unsupported": "此瀏覽器無法複製到剪貼簿。",
-    "failed": "複製失敗，請再試一次，或直接複製網址列。"
-  },
-  "More": "更多",
-  "about": {
-    "title": "關於",
-    "description": "一個由粉絲製作的 Hololive OCG 維基：卡片資料庫、搜尋與牌組編輯器。",
-    "theSite": "關於本站",
-    "theLab": "隸屬於 tskr/labs",
-    "labBlurb": "一個打造俐落、無冗餘網頁工具的小型工作室。",
-    "madeBy": "製作者",
-    "contactBlurb": "如有疑問或商務合作，歡迎透過以下任一方式聯絡。",
-    "privacy": "隱私權",
-    "disclaimer": "免責聲明",
-    "supportKofi": "在 Ko-fi 上支持",
-    "englishOnlyNote": "本節僅提供英文版本，以確保語意精確。",
-    "links": {
-      "website": "lichingchester.dev",
-      "instagram": "Instagram",
-      "email": "電子郵件",
-      "kofi": "在 Ko-fi 上支持"
-    }
-  },
-  "changelog": {
-    "title": "更新內容",
-    "description": "Hololive OCG Wiki 的更新紀錄——變更了什麼，以及何時變更。",
-    "fullHistory": "完整的技術紀錄請見",
-    "kind": {
-      "added": "新增",
-      "changed": "變更",
-      "fixed": "修正"
-    }
-  },
-  "eventRules": {
-    "title": "活動規則",
-    "description": "Hololive OCG 官方活動的牌組構築規則，包括目前及過去的活動。",
-    "current": "目前的規則",
-    "past": "過去的規則",
-    "none": "官方卡片列表目前沒有活動規則。",
-    "nonePast": "尚無過去的活動規則。",
-    "ended": "已結束",
-    "original": "日文原文",
-    "translation": "翻譯",
-    "unofficial": "翻譯並非官方版本，規則以日文原文為準。",
-    "untranslated": "尚未翻譯，以下為日文原文。",
-    "seen": "在官方卡片列表上看到的日期：{dates}",
-    "datesNote": "日期是本站在官方卡片列表上看到規則的日子，並非活動舉行日期。",
-    "show": "顯示規則",
-    "all": "所有活動規則",
-    "error": "無法載入活動規則。"
   }
 }
